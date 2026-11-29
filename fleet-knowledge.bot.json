@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-26T02:15:23.673Z",
+  "generatedAt": "2026-11-29T03:06:50.919Z",
   "subreddit": "grantdb",
   "apps": [
     {
@@ -2994,8 +2994,12 @@
       "triggers": [
         "PostSubmit",
         "PostCreate",
+        "PostUpdate",
         "CommentSubmit",
-        "CommentCreate"
+        "CommentCreate",
+        "ModAction",
+        "AppInstall",
+        "AppUpgrade"
       ],
       "menuItems": [],
       "settingsCount": 8,
@@ -3011,7 +3015,7 @@
         "troubleshooting": "Check the Mod360 Pro troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-10-31"
+      "lastUpdated": "2026-11-29"
     },
     {
       "appId": "queueclue",
