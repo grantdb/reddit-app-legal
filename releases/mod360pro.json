@@ -1,16 +1,16 @@
 {
   "slug": "mod360pro",
   "title": "Mod360 Pro",
-  "version": "0.0.61",
+  "version": "0.0.62",
   "date": "2026-11-30",
   "category": "Moderation",
   "description": "Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.",
   "visibility": "Public",
-  "notes": "- Preventive parity: clamp modNote to <=99 chars in safeAddNote to prevent Reddit INVALID_ARGUMENT errors on long removal notes",
-  "postTitle": "[App Update] Mod360 Pro v0.0.61 Released",
-  "postBody": "# Mod360 Pro v0.0.61 is Now Available\n\n> **Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.**\n\n---\n\n### What's New in v0.0.61\n- Preventive parity: clamp modNote to <=99 chars in safeAddNote to prevent Reddit INVALID_ARGUMENT errors on long removal notes\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/mod360pro)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/mod360pro)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Mod360 Pro** and click **Update** (or verify it displays `v0.0.61`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
+  "notes": "- Phase 1 & 2 fleet parity: add postlimiter & piracy-guard to FleetRedundancyChecker, 1-click Panic Pause, optimistic concurrency (baseVersion) + 15-revision Config History & Rollback, plus PostLimiter smart quotas (Auto-Topic/Same-Link cooldown, Per-Flair rolling quotas, Lifecycle slot refund on delete/remove, and Filter + Comment action)",
+  "postTitle": "[App Update] Mod360 Pro v0.0.62 Released",
+  "postBody": "# Mod360 Pro v0.0.62 is Now Available\n\n> **Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.**\n\n---\n\n### What's New in v0.0.62\n- Phase 1 & 2 fleet parity: add postlimiter & piracy-guard to FleetRedundancyChecker, 1-click Panic Pause, optimistic concurrency (baseVersion) + 15-revision Config History & Rollback, plus PostLimiter smart quotas (Auto-Topic/Same-Link cooldown, Per-Flair rolling quotas, Lifecycle slot refund on delete/remove, and Filter + Comment action)\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/mod360pro)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/mod360pro)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Mod360 Pro** and click **Update** (or verify it displays `v0.0.62`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
   "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/mod360pro",
   "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/mod360pro-flowchart.png",
   "directoryUrl": "https://developers.reddit.com/apps/mod360pro",
-  "generatedAt": "2026-11-30T20:33:27.732Z"
+  "generatedAt": "2026-11-30T22:56:55.311Z"
 }
