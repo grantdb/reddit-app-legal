@@ -11,12 +11,13 @@
 <li><strong>Historical Post Cleanup</strong>: Optionally search the subreddit and go back in time to remove past posts from confirmed suspended users.</li>
 <li><strong>Detailed Mod Notes</strong>: Attach custom internal mod notes and user profile notes at every stage of the check.</li>
 <li><strong>Background queue scanning</strong>: Continuously scans posts and comments across modqueue and spam folders.</li>
+<li><strong>Opt-in live submit scanning</strong>: Optionally enable immediate author verification on <code>PostSubmit</code> and/or <code>CommentSubmit</code> (both start OFF by default in settings).</li>
 </ul>
 <hr>
 <h2>How It Works: The 4-Step Operational Pipeline</h2>
 <h3>01 · Scan</h3>
-<blockquote><p><strong>Modqueue and spam discovery</strong></p></blockquote>
-<blockquote><p>- Suspended Remove scans posts and comments across your subreddit's modqueue and spam queue.</p></blockquote>
+<blockquote><p><strong>Modqueue, spam, and optional live submit discovery</strong></p></blockquote>
+<blockquote><p>- Suspended Remove scans posts and comments across your subreddit's modqueue and spam queue, and (when toggled on in settings) checks newly submitted posts and comments immediately on submit.</p></blockquote>
 <hr>
 <h3>02 · Verify</h3>
 <blockquote><p><strong>Author accessibility check</strong></p></blockquote>

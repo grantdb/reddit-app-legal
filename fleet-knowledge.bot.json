@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29T03:06:50.919Z",
+  "generatedAt": "2026-11-30T21:35:58.450Z",
   "subreddit": "grantdb",
   "apps": [
     {
@@ -47,13 +47,15 @@
         "customPost": true
       },
       "triggers": [
+        "PostSubmit",
+        "CommentSubmit",
         "AppInstall",
         "AppUpgrade"
       ],
       "menuItems": [
         "GuardHub: Suspended Remove Queue & Scan"
       ],
-      "settingsCount": 19,
+      "settingsCount": 21,
       "links": {
         "readme": "https://www.reddit.com/r/grantdb/wiki/suspended-remove",
         "wiki": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/suspended-remove",
@@ -66,7 +68,7 @@
         "troubleshooting": "Check the Suspended Remove troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-11-25"
+      "lastUpdated": "2026-11-30"
     },
     {
       "appId": "sticky-pro",

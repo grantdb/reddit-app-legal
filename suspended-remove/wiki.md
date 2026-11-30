@@ -3,7 +3,7 @@
 # Suspended Remove
 
 Category: Security  
-Version: v1.0.100  
+Version: v1.0.101  
 Visibility: Public  
 Summary: High-precision account purification engine. Fleet-wide security infrastructure.
 
@@ -28,13 +28,15 @@ High-precision account purification engine. Fleet-wide security infrastructure.
 Subreddit moderators configure the app in Mod Tools -> App Settings.
 
 - enabled: Enable automated enforcement (boolean, default: true). Turn this off to pause all scan actions without uninstalling the app.
+- scanOnPostSubmit: Scan new posts on submit (boolean, default: false). When enabled, checks the post author immediately on PostSubmit. Active users are cached for 1 hour so repeat posts incur zero extra lookups. Inaccessible accounts enter the configured waiting hold right away.
+- scanOnCommentSubmit: Scan new comments on submit (boolean, default: false). When enabled, checks the comment author immediately on CommentSubmit. Active users are cached for 1 hour so repeat comments incur zero extra lookups. Inaccessible accounts enter the configured waiting hold right away.
 - recheckInterval: Time between rechecks (select, default: legacy). Preferred setting for how long to wait between rechecks before final action (1h, 4h, 12h, or 1-4 days). Leave on "Use legacy" to preserve existing "Days between rechecks" installs.
 - recheckDays: [Legacy] Days between rechecks (number, default: 0). Used only when "Time between rechecks" above is set to "Use legacy". Default: 0 (back-to-back checks). Use "Time between rechecks" above for hourly (1h, 4h, 12h) or daily intervals.
 - confirmChecks: Required verification checks (number, default: 1). Default: 1 for legacy behavior and lowest rollout friction. Increase this if you want the app to confirm the account is still inaccessible more than once before final action.
 - duringWaitAction: What to do during the waiting window (select, default: filter_hide_waiting). Filter & Hide removes the item from public view and places it into the Needs Review / ModQueue queue during checks. Filter & Keep Public keeps the item visible to the public on the subreddit while keeping it in the Needs Review queue. Temporary Remove moves the item out of the review queue and into the removed queue while checks continue. Important: if the app approves a filtered or temporarily removed item later, Reddit may not run AutoModerator and other moderation checks on it again like a brand-new post or comment.
 - addDuringWaitNote: Add mod note to item during waiting window (boolean, default: true). Adds the waiting-period note to the item when the waiting action is applied. Turn this off if you do not want a note on the item during the checking period.
 - duringWaitReason: Waiting-period mod note text (string, default: [WAITING] Suspended account recheck pending.). This note is added to the item when the waiting-period action is applied. The default starts with [WAITING] so moderators can quickly see that this item is already being tracked and does not need manual action yet.
-- approveRecoveredTempRemovals: Auto-approve if account recovers (hidden/temp-removed items) (boolean, default: true). If a later check shows the account is accessible again, the app will automatically approve items that ONLY this app hid via "Filter & Hide" or removed via "Temp Remove". Items already removed by Reddit, AutoModerator, or another moderator are NEVER auto-approved and instead receive a [CHECK COMPLETE - PRIOR REMOVAL] label. When turned off (or in "Filter & Keep Public" mode), items receive a [CHECK COMPLETE] Ready for Review label. Note: approving an item may not re-run AutoModerator or other moderation checks the same way a brand-new submission would.
+- approveRecoveredTempRemovals: Auto-approve if account recovers (hidden/temp-removed items) (boolean, default: true). If a later check shows the account is accessible again, the app will automatically approve items that ONLY this app hid via "Filter & Hide" or removed via "Temp Remove". Items already removed by Reddit, AutoModerator, or another moderator are NEVER auto-approved and are left completely untouched. When turned off (or in "Filter & Keep Public" mode), items held by Suspended Remove receive a [CHECK COMPLETE] Ready for Review label. Note: approving an item may not re-run AutoModerator or other moderation checks the same way a brand-new submission would.
 - returnRecoveredToNeedsReview: Return recovered items to Needs Review (when Auto-approve is off) (boolean, default: false). Used when "Auto-approve if account recovers" above is turned OFF. If a later check shows the account is accessible again, moves temp-removed or hidden items into Needs Review (via filter) with a [CHECK COMPLETE] Ready for Review mod note so a moderator can review and approve them manually.
 - finalAction: Final action after threshold (select, default: remove). This is the preferred setting. Remove is recommended for most subreddits because it does not add spam signals to accounts that may be temporarily suspended by mistake. If both this and the deprecated setting below are configured, this setting is used first.
 - markAsSpam: [Deprecated] Mark final removal as spam (boolean, default: false). This older setting is still shown for compatibility with existing installs. Use "Final action after threshold" above for new setup. If both are set, the new setting is used first.
@@ -74,14 +76,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+1.0.101 — 2026-11-30
+- Add opt-in Live Submit Scanning (PostSubmit and CommentSubmit toggles defaulting to false) with 1h active-user Redis cache fast-path, 15s dedup, non-interference on prior Reddit/AutoMod removals, and immediate waiting-stage hold
+
 1.0.100 — 2026-11-30
 - Fix 3 INVALID_ARGUMENT mod_note >100 char error on prior-removed check-complete items by shortening check-complete note text and adding a hard 99-char clamp in safeAddNote
 
 1.0.99 — 2026-11-27
 - Pass filter reason to item.filter() so Needs Review shows clear check-complete/waiting text instead of blank Filtered by suspended-remove; keep recovered items hidden (keep=false) unless Filter & Keep Public is selected; preserve modqueue sourceQueue over spam and allow returnRecoveredToNeedsReview on prior-removed items while keeping them hidden
-
-1.0.98 — 2026-11-26
-- Prevent auto-approving items already removed by Reddit, AutoModerator, or another moderator; update [WAITING] labels to [CHECK COMPLETE] Ready for Review or [CHECK COMPLETE - PRIOR REMOVAL] Review when account verification completes
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/suspended-remove/TERMS.md)

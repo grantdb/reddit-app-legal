@@ -16,14 +16,15 @@ Suspended Remove safely clears content left behind by suspended, deleted, or sha
 - **Historical Post Cleanup**: Optionally search the subreddit and go back in time to remove past posts from confirmed suspended users.
 - **Detailed Mod Notes**: Attach custom internal mod notes and user profile notes at every stage of the check.
 - **Background queue scanning**: Continuously scans posts and comments across modqueue and spam folders.
+- **Opt-in live submit scanning**: Optionally enable immediate author verification on `PostSubmit` and/or `CommentSubmit` (both start OFF by default in settings).
 
 ---
 
 ## How It Works: The 4-Step Operational Pipeline
 
 ### 01 · Scan
-> **Modqueue and spam discovery**
-> - Suspended Remove scans posts and comments across your subreddit's modqueue and spam queue.
+> **Modqueue, spam, and optional live submit discovery**
+> - Suspended Remove scans posts and comments across your subreddit's modqueue and spam queue, and (when toggled on in settings) checks newly submitted posts and comments immediately on submit.
 
 ---
 
