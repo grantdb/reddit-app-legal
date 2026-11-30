@@ -3,7 +3,7 @@
 # Mod360 Pro
 
 Category: Moderation  
-Version: v0.0.60  
+Version: v0.0.61  
 Visibility: Public  
 Summary: Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.
 
@@ -84,14 +84,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.61 — 2026-11-30
+- Preventive parity: clamp modNote to <=99 chars in safeAddNote to prevent Reddit INVALID_ARGUMENT errors on long removal notes
+
 0.0.60 — 2026-11-29
 - Port suspended-remove (v1.0.99) two-stage verification (default Temp Remove, 2 checks, 1 day into Needs Review, prior-removal protection, real Removal Reason IDs, AUTO user mod notes) and domain-guard (v0.0.175) Silent Temp Remove, edit-recheck recovery, Domain Delta Inspection onPostUpdate, onModAction sync, background recheck scheduler, Tier-1 allowlist URL extraction, and full enforcement safety fixes
 
 0.0.59 — 2026-11-24
 - Hide 7 additional power-user sections in Simple Mode when Advanced tools is toggled off, fix squished Help search input box, and move Help & Manual out of nav bar into top-right header button
-
-0.0.58 — 2026-11-11
-- Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/mod360pro/TERMS.md)

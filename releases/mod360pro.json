@@ -1,16 +1,16 @@
 {
   "slug": "mod360pro",
   "title": "Mod360 Pro",
-  "version": "0.0.60",
-  "date": "2026-11-29",
+  "version": "0.0.61",
+  "date": "2026-11-30",
   "category": "Moderation",
   "description": "Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.",
   "visibility": "Public",
-  "notes": "- Port suspended-remove (v1.0.99) two-stage verification (default Temp Remove, 2 checks, 1 day into Needs Review, prior-removal protection, real Removal Reason IDs, AUTO user mod notes) and domain-guard (v0.0.175) Silent Temp Remove, edit-recheck recovery, Domain Delta Inspection onPostUpdate, onModAction sync, background recheck scheduler, Tier-1 allowlist URL extraction, and full enforcement safety fixes",
-  "postTitle": "[App Update] Mod360 Pro v0.0.60 Released",
-  "postBody": "# Mod360 Pro v0.0.60 is Now Available\n\n> **Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.**\n\n---\n\n### What's New in v0.0.60\n- Port suspended-remove (v1.0.99) two-stage verification (default Temp Remove, 2 checks, 1 day into Needs Review, prior-removal protection, real Removal Reason IDs, AUTO user mod notes) and domain-guard (v0.0.175) Silent Temp Remove, edit-recheck recovery, Domain Delta Inspection onPostUpdate, onModAction sync, background recheck scheduler, Tier-1 allowlist URL extraction, and full enforcement safety fixes\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/mod360pro)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/mod360pro)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Mod360 Pro** and click **Update** (or verify it displays `v0.0.60`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
+  "notes": "- Preventive parity: clamp modNote to <=99 chars in safeAddNote to prevent Reddit INVALID_ARGUMENT errors on long removal notes",
+  "postTitle": "[App Update] Mod360 Pro v0.0.61 Released",
+  "postBody": "# Mod360 Pro v0.0.61 is Now Available\n\n> **Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.**\n\n---\n\n### What's New in v0.0.61\n- Preventive parity: clamp modNote to <=99 chars in safeAddNote to prevent Reddit INVALID_ARGUMENT errors on long removal notes\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/mod360pro)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/mod360pro)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Mod360 Pro** and click **Update** (or verify it displays `v0.0.61`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
   "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/mod360pro",
   "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/mod360pro-flowchart.png",
   "directoryUrl": "https://developers.reddit.com/apps/mod360pro",
-  "generatedAt": "2026-11-29T03:06:50.967Z"
+  "generatedAt": "2026-11-30T20:33:27.732Z"
 }
