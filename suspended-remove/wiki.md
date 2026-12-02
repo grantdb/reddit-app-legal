@@ -3,7 +3,7 @@
 # Suspended Remove
 
 Category: Security  
-Version: v1.0.101  
+Version: v1.0.102  
 Visibility: Public  
 Summary: High-precision account purification engine. Fleet-wide security infrastructure.
 
@@ -76,14 +76,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+1.0.102 — 2026-12-02
+- Leave priorRemovedByOther items untouched at final stage and historical cleanup (no remove/note); deduplicate getPostById/getCommentById with 20s scheduler time-budget guard; fix SubmitScan double-wait (8h->4h) and honor confirmChecks; preload pending_queue, parallelize Part 1 Redis checks, and quiet idle 5m cron logs
+
 1.0.101 — 2026-11-30
 - Add opt-in Live Submit Scanning (PostSubmit and CommentSubmit toggles defaulting to false) with 1h active-user Redis cache fast-path, 15s dedup, non-interference on prior Reddit/AutoMod removals, and immediate waiting-stage hold
 
 1.0.100 — 2026-11-30
 - Fix 3 INVALID_ARGUMENT mod_note >100 char error on prior-removed check-complete items by shortening check-complete note text and adding a hard 99-char clamp in safeAddNote
-
-1.0.99 — 2026-11-27
-- Pass filter reason to item.filter() so Needs Review shows clear check-complete/waiting text instead of blank Filtered by suspended-remove; keep recovered items hidden (keep=false) unless Filter & Keep Public is selected; preserve modqueue sourceQueue over spam and allow returnRecoveredToNeedsReview on prior-removed items while keeping them hidden
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/suspended-remove/TERMS.md)

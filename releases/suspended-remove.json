@@ -1,16 +1,16 @@
 {
   "slug": "suspended-remove",
   "title": "Suspended Remove",
-  "version": "1.0.101",
-  "date": "2026-11-30",
+  "version": "1.0.102",
+  "date": "2026-12-02",
   "category": "Security",
   "description": "High-precision account purification engine. Fleet-wide security infrastructure.",
   "visibility": "Public",
-  "notes": "- Add opt-in Live Submit Scanning (PostSubmit and CommentSubmit toggles defaulting to false) with 1h active-user Redis cache fast-path, 15s dedup, non-interference on prior Reddit/AutoMod removals, and immediate waiting-stage hold",
-  "postTitle": "[App Update] Suspended Remove v1.0.101 Released",
-  "postBody": "# Suspended Remove v1.0.101 is Now Available\n\n> **High-precision account purification engine. Fleet-wide security infrastructure.**\n\n---\n\n### What's New in v1.0.101\n- Add opt-in Live Submit Scanning (PostSubmit and CommentSubmit toggles defaulting to false) with 1h active-user Redis cache fast-path, 15s dedup, non-interference on prior Reddit/AutoMod removals, and immediate waiting-stage hold\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Security\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/suspended-remove)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/suspended-remove)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Suspended Remove** and click **Update** (or verify it displays `v1.0.101`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
+  "notes": "- Leave priorRemovedByOther items untouched at final stage and historical cleanup (no remove/note); deduplicate getPostById/getCommentById with 20s scheduler time-budget guard; fix SubmitScan double-wait (8h->4h) and honor confirmChecks; preload pending_queue, parallelize Part 1 Redis checks, and quiet idle 5m cron logs",
+  "postTitle": "[App Update] Suspended Remove v1.0.102 Released",
+  "postBody": "# Suspended Remove v1.0.102 is Now Available\n\n> **High-precision account purification engine. Fleet-wide security infrastructure.**\n\n---\n\n### What's New in v1.0.102\n- Leave priorRemovedByOther items untouched at final stage and historical cleanup (no remove/note); deduplicate getPostById/getCommentById with 20s scheduler time-budget guard; fix SubmitScan double-wait (8h->4h) and honor confirmChecks; preload pending_queue, parallelize Part 1 Redis checks, and quiet idle 5m cron logs\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Security\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/suspended-remove)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/suspended-remove)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Suspended Remove** and click **Update** (or verify it displays `v1.0.102`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
   "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/suspended-remove",
   "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/suspended-remove-flowchart.png",
   "directoryUrl": "https://developers.reddit.com/apps/suspended-remove",
-  "generatedAt": "2026-11-30T21:35:58.498Z"
+  "generatedAt": "2026-12-02T01:12:11.345Z"
 }

@@ -42,7 +42,7 @@ Suspended Remove safely clears content left behind by suspended, deleted, or sha
 
 ### 04 · Action, Purge or Recover
 > **Final enforcement or automatic recovery**
-> - If the account remains inaccessible after all scheduled checks, the final action executes (and Historical Cleanup runs if enabled); if the account recovers, the item is automatically approved.
+> - If the account remains inaccessible after all scheduled checks, the final action executes (and Historical Cleanup runs if enabled); if the account recovers, items held only by Suspended Remove are automatically approved (or marked ready for review). Items already removed by Reddit, AutoModerator, or another moderator are left completely untouched across waiting, recovery, and final stages (no removal note stamped).
 
 ---
 
