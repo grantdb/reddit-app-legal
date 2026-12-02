@@ -3,7 +3,7 @@
 # Mod360 Pro
 
 Category: Moderation  
-Version: v0.0.63  
+Version: v0.0.64  
 Visibility: Public  
 Summary: Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.
 
@@ -38,7 +38,6 @@ Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ mo
 - PostCreate: Delivered by Reddit event router to endpoint /internal/trigger/post-create.
 - PostUpdate: Delivered by Reddit event router to endpoint /internal/trigger/post-update.
 - CommentSubmit: Delivered by Reddit event router to endpoint /internal/trigger/comment-submit.
-- CommentCreate: Delivered by Reddit event router to endpoint /internal/trigger/comment-create.
 - ModAction: Delivered by Reddit event router to endpoint /internal/trigger/modaction.
 - AppInstall: Delivered by Reddit event router to endpoint /internal/on-app-install.
 - AppUpgrade: Delivered by Reddit event router to endpoint /internal/on-app-install.
@@ -71,7 +70,7 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 
 - Key-Value Strings (deduplication & cooldown markers)
 - Hashes (structured records & alias indices)
-- Key patterns: mod360:dashboard_post_id, mod360:rules:config, node:http, mod360:rules:revisions, mod360:dashboard_creation_lock, mod360:qg:reports
+- Key patterns: mod360:dashboard_post_id, mod360:rules:config, node:http, mod360:emoji_heal_v1_done, mod360:rules:revisions, mod360:dashboard_creation_lock
 
 ## Setup and Usage
 - Install: Add mod360pro to your subreddit from the Reddit App Directory.
@@ -84,14 +83,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.64 — 2026-12-02
+- Merge redundant Policy Mode dropdown into unified Action dropdown; update App Conflicts to GrantDB apps/AutoMod wording with installed-only Subreddit Apps Reference List; migrate automod-easy Subreddit Rule Auto-Enforcement Advisor, 5 Native Reddit Safety Filters guide, Post-Type restrictions (crosspost/gallery/text-only), Rules Hub capability detection, AutoMod Health Linter, Help Manual articles ART-004/030/032/033/038..041; promote Testing & Logs to dedicated Overview & Triage subtab and wrap all per-section Test Benches in collapsed-by-default drawers; expand 1-click Quick Templates into 31 ready-made packs across all 9 policy/enforcement sections with rollback snapshots; optimize server/webview size & speed (-80% server upload, -43% initial webview gzip, -50% comment triggers, 22s scheduler budget)
+
 0.0.63 — 2026-12-02
 - Parity with suspended-remove: leave priorRemovedByOther items untouched at final stage and historical cleanup (no remove/note), skip unnecessary getPostById/getCommentById on prior-removed and intermediate checks, add 20s scheduler time-budget guard, and honor confirmChecks=1 on enqueue
 
 0.0.62 — 2026-11-30
 - Phase 1 & 2 fleet parity: add postlimiter & piracy-guard to FleetRedundancyChecker, 1-click Panic Pause, optimistic concurrency (baseVersion) + 15-revision Config History & Rollback, plus PostLimiter smart quotas (Auto-Topic/Same-Link cooldown, Per-Flair rolling quotas, Lifecycle slot refund on delete/remove, and Filter + Comment action)
-
-0.0.61 — 2026-11-30
-- Preventive parity: clamp modNote to <=99 chars in safeAddNote to prevent Reddit INVALID_ARGUMENT errors on long removal notes
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/mod360pro/TERMS.md)
