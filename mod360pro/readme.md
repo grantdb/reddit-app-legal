@@ -16,13 +16,13 @@ mod360pro replaces fragmented moderation bots and competing sticky comments with
 - **AutoMod Backup Vault & Automations Migration**: Converts legacy AutoModerator rules into modern Reddit Mod Tools Automations recipes (with 1-click token copy) or high-speed mod360pro native rules, demoting AutoMod into a passive 30-snapshot backup vault.
 - **Sub-10ms Pre-AutoMod Gate**: Intercepts rapid-fire submission floods and duplicate content hashes on `onPostSubmit` via atomic Redis before content enters the community.
 - **Deep Multi-Rule Content Engine**: Evaluates author status (suspended/shadowbanned accounts), domain policies, keyword regexes, title format rules, and topic guides on `onPostCreate`.
-- **Timed Quarantine State Machine**: Holds marginal posts in a temporary quarantine (15m–48h) with automated expiration timers and 1-click mod release.
+- **Held Posts & Timed Holds**: Holds borderline posts in a temporary review queue (15m–48h) with automated expiration timers and 1-click mod release.
 - **Single Consolidated Sticky Notice**: Groups all rule violations into exactly one clean markdown notice. Zero bot comment clutter.
-- **0–100 Reputation Safety Score**: Instant algorithmic trust score computed from account age, karma ratio, verified email, and domain history.
+- **0–100 User Trust Score**: Instant trust score computed from account age, karma ratio, verified email, and domain history.
 - **In-Feed Mod Quick Actions**: Instant context menu tools (`Check Reputation` and `Post Sticky Template`) on posts and comments without cluttering native moderator menus.
-- **False-Positive Rescue Hub**: Dedicated triage interface in the dashboard for instant 1-click restoration and rule tuning.
-- **Two-Way Wiki Policy Sync**: Bi-directional rule synchronization with `r/subreddit/wiki/mod360_rules` for effortless team collaboration.
-- **Disaster Recovery Modmail Backups**: 1-click snapshot exporting the entire active configuration directly to mod team Modmail.
+- **Spam Rescue**: Dedicated review list in the dashboard for instant 1-click restoration of Reddit spam-filter false positives.
+- **Two-Way Wiki Sync**: Bi-directional rule synchronization with `r/subreddit/wiki/mod360_rules` for effortless team collaboration.
+- **Backups & Modmail Export**: 1-click snapshot exporting the entire active configuration directly to mod team Modmail or JSON with 1-click version rollback.
 
 ## How It Works: The 5-Step Operational Pipeline
 
@@ -77,7 +77,7 @@ mod360pro replaces fragmented moderation bots and competing sticky comments with
 
 ## Core Features
 
-### High-Speed Spam & Flood Defense
+### High-Speed Spam & Flood Protection
 
 - **Sliding-Window Frequency Limiter**: Configurable post-per-minute counters that clamp burst submissions and coordinated spam floods.
 - **Duplicate Content Fingerprinting**: Per-subreddit hash caching that catches identical link and text spam across multiple accounts.
