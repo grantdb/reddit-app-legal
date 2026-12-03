@@ -3,7 +3,7 @@
 # Mod360 Pro
 
 Category: Moderation  
-Version: v0.0.65  
+Version: v0.0.66  
 Visibility: Public  
 Summary: Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.
 
@@ -83,14 +83,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.66 — 2026-12-03
+- Parity with suspended-remove: distinguish Needs Review automated filters (Reddit/AutoModerator) from human-mod/admin/spam-queue removals, preserve original reason during waiting/recovery, apply configured finalAction settings with [Orig: ...] modNote prefix once confirmed suspended, and gate user mod notes & historical cleanup on untouched items
+
 0.0.65 — 2026-12-02
 - Reorganize 5-tab navigation hierarchy and rewrite all menu tabs, subtabs, section headings, descriptions, 41 Help Manual articles, and README in plain English (zero 'defense' or technical jargon); sync all Help deep-link routes and verify 100% route/article-ID integrity
 
 0.0.64 — 2026-12-02
 - Merge redundant Policy Mode dropdown into unified Action dropdown; update App Conflicts to GrantDB apps/AutoMod wording with installed-only Subreddit Apps Reference List; migrate automod-easy Subreddit Rule Auto-Enforcement Advisor, 5 Native Reddit Safety Filters guide, Post-Type restrictions (crosspost/gallery/text-only), Rules Hub capability detection, AutoMod Health Linter, Help Manual articles ART-004/030/032/033/038..041; promote Testing & Logs to dedicated Overview & Triage subtab and wrap all per-section Test Benches in collapsed-by-default drawers; expand 1-click Quick Templates into 31 ready-made packs across all 9 policy/enforcement sections with rollback snapshots; optimize server/webview size & speed (-80% server upload, -43% initial webview gzip, -50% comment triggers, 22s scheduler budget)
-
-0.0.63 — 2026-12-02
-- Parity with suspended-remove: leave priorRemovedByOther items untouched at final stage and historical cleanup (no remove/note), skip unnecessary getPostById/getCommentById on prior-removed and intermediate checks, add 20s scheduler time-budget guard, and honor confirmChecks=1 on enqueue
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/mod360pro/TERMS.md)
