@@ -29,7 +29,7 @@
 <hr>
 <h3>04 · Action, Purge or Recover</h3>
 <blockquote><p><strong>Final enforcement or automatic recovery</strong></p></blockquote>
-<blockquote><p>- If the account remains inaccessible after all scheduled checks, the final action executes (and Historical Cleanup runs if enabled); if the account recovers, items held only by Suspended Remove are automatically approved (or marked ready for review). Items already removed by Reddit, AutoModerator, or another moderator are left completely untouched across waiting, recovery, and final stages (no removal note stamped).</p></blockquote>
+<blockquote><p>- If the account remains inaccessible after all scheduled checks, the configured final action executes (and Historical Cleanup runs if enabled), including for Needs Review items originally filtered by Reddit or AutoModerator (preserving the original filter reason in the final mod note); if the account recovers, items held only by Suspended Remove are automatically approved (or marked ready for review) while Reddit/AutoModerator-filtered items keep their original reason untouched. Items already removed by a human moderator, admin takedown, or already in the spam/removed queue are always left completely untouched.</p></blockquote>
 <hr>
 <h2>Built for Queue Hygiene & Safe Verification</h2>
 <ul>
