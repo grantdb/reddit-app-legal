@@ -2,7 +2,7 @@
 <h1>GimmeCode Guard</h1>
 
 <p>Category: Moderation<br>
-Version: v0.0.54<br>
+Version: v0.0.55<br>
 Visibility: Unlisted<br>
 Summary: Detects low-effort give me code requests</p>
 
@@ -27,7 +27,7 @@ Summary: Detects low-effort give me code requests</p>
 <h2>Automation Capabilities</h2>
 <ul>
 <li>Submits Automated Comments: Yes — Posts automated comments on target submissions.</li>
-<li>Attaches Removal Notes: No — Does not attach removal notes.</li>
+<li>Attaches Removal Notes: Yes — Attaches removal notes when taking moderation action.</li>
 <li>Approves Content: No — Does not approve content.</li>
 <li>Removes or Filters Content: Yes — Removes or filters non-compliant submissions.</li>
 <li>Dispatches Modmail Alerts: Yes — Sends notifications or summaries to modmail.</li>
@@ -57,12 +57,12 @@ Summary: Detects low-effort give me code requests</p>
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.55 — 2026-12-04<br>
+Queue Attribution Standard: attach visible GimmeCode Guard removal notes (addRemovalNote) on Tier 3 comment removals and unlisted dashboard post</p>
 <p>0.0.54 — 2026-11-24<br>
 Replace broken Collapse button with working Exit button (fix stale isDraggingRef guard, preserve trusted click gesture for exitExpandedMode, remove premature unmount, add html mode classes and viewport zoom compliance)</p>
 <p>0.0.53 — 2026-11-18<br>
 Add single retry for transient gRPC 500 errors during OP post fetch</p>
-<p>0.0.52 — 2026-11-16<br>
-Allow 0-threshold disabled, use atomic hIncrBy stats, fix Tier 1 cooldown logging, add 403 UI gate, and update README/PRIVACY</p>
 
 <h2>Links</h2>
 <ul>

@@ -3,7 +3,7 @@
 # GimmeCode Guard
 
 Category: Moderation  
-Version: v0.0.54  
+Version: v0.0.55  
 Visibility: Unlisted  
 Summary: Detects low-effort give me code requests
 
@@ -32,7 +32,7 @@ Subreddit moderators configure the app in Mod Tools -> App Settings.
 
 ## Automation Capabilities
 - Submits Automated Comments: Yes — Posts automated comments on target submissions.
-- Attaches Removal Notes: No — Does not attach removal notes.
+- Attaches Removal Notes: Yes — Attaches removal notes.
 - Approves Content: No — Does not approve content.
 - Removes or Filters Content: Yes — Removes or filters non-compliant submissions.
 - Dispatches Modmail Alerts: Yes — Sends modmail notifications.
@@ -56,14 +56,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.55 — 2026-12-04
+- Queue Attribution Standard: attach visible GimmeCode Guard removal notes (addRemovalNote) on Tier 3 comment removals and unlisted dashboard post
+
 0.0.54 — 2026-11-24
 - Replace broken Collapse button with working Exit button (fix stale isDraggingRef guard, preserve trusted click gesture for exitExpandedMode, remove premature unmount, add html mode classes and viewport zoom compliance)
 
 0.0.53 — 2026-11-18
 - Add single retry for transient gRPC 500 errors during OP post fetch
-
-0.0.52 — 2026-11-16
-- Allow 0-threshold disabled, use atomic hIncrBy stats, fix Tier 1 cooldown logging, add 403 UI gate, and update README/PRIVACY
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/gimmecode-guard/TERMS.md)
