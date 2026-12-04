@@ -3,7 +3,7 @@
 # Mod360 Pro
 
 Category: Moderation  
-Version: v0.0.68  
+Version: v0.0.69  
 Visibility: Public  
 Summary: Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.
 
@@ -38,6 +38,7 @@ Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ mo
 - PostCreate: Delivered by Reddit event router to endpoint /internal/trigger/post-create.
 - PostUpdate: Delivered by Reddit event router to endpoint /internal/trigger/post-update.
 - CommentSubmit: Delivered by Reddit event router to endpoint /internal/trigger/comment-submit.
+- CommentCreate: Delivered by Reddit event router to endpoint /internal/trigger/comment-create.
 - ModAction: Delivered by Reddit event router to endpoint /internal/trigger/modaction.
 - AppInstall: Delivered by Reddit event router to endpoint /internal/on-app-install.
 - AppUpgrade: Delivered by Reddit event router to endpoint /internal/on-app-install.
@@ -83,6 +84,9 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.69 — 2026-12-04
+- Merge full 5-category Piracy Guard ruleset into mod360pro 1-Click Safety Preset Packs (featured in Rule & Safety Check and Words & Keywords)
+
 0.0.68 — 2026-12-04
 - Add top-level Queue & Tools domain with opt-in lazy-loaded utility add-ons (Needs Review/QueueClue, Team Dispatch/Mod Dispatch, Modmail Cleanup/Archive All MM, Queue Health SLA alerts via fleet-notices, Companion Apps), plus node22 build tuning and trigger fast-path optimization
 - Add top-level Queue & Tools domain with 7 subtabs (`Needs Review`, `Team Dispatch`, `Held Posts`, `Reported Posts`, `Modmail Cleanup`, `Queue Health`, and `Spam Rescue`) and opt-in `addons` config (`queueClue`, `modDispatch`, `modmailCleanup`, `queueAlerts`, all disabled by default for zero overhead)
@@ -93,9 +97,6 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 0.0.67 — 2026-12-04
 - Parity with postlimiter: preserve lightweight rate/flair/auto-topic key metadata on removelink/spamlink so approvelink restores refunded quota slots, skip [Removed by Reddit]/[deleted by user] placeholder titles in RateRuleEvaluator, and redact raw moderator usernames from routine ModAction logs
 - Parity with postlimiter: preserve lightweight rate/flair/auto-topic key metadata on `removelink`/`spamlink` so `approvelink` restores refunded quota slots (`SlidingWindowRateLimiter.restoreSubmission`), skip `[Removed by Reddit]` / `[deleted by user]` placeholder titles in `RateRuleEvaluator`, and redact raw moderator usernames from routine `ModAction` logs
-
-0.0.66 — 2026-12-03
-- Parity with suspended-remove: distinguish Needs Review automated filters (Reddit/AutoModerator) from human-mod/admin/spam-queue removals, preserve original reason during waiting/recovery, apply configured finalAction settings with [Orig: ...] modNote prefix once confirmed suspended, and gate user mod notes & historical cleanup on untouched items
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/mod360pro/TERMS.md)

@@ -2,7 +2,7 @@
 <h1>Mod360 Pro</h1>
 
 <p>Category: Moderation<br>
-Version: v0.0.68<br>
+Version: v0.0.69<br>
 Visibility: Public<br>
 Summary: Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.</p>
 
@@ -42,6 +42,7 @@ Summary: Unified 360-degree moderation engine and waterfall pipeline consolidati
 <li>PostCreate: Delivered by Reddit event router to endpoint /internal/trigger/post-create.</li>
 <li>PostUpdate: Delivered by Reddit event router to endpoint /internal/trigger/post-update.</li>
 <li>CommentSubmit: Delivered by Reddit event router to endpoint /internal/trigger/comment-submit.</li>
+<li>CommentCreate: Delivered by Reddit event router to endpoint /internal/trigger/comment-create.</li>
 <li>ModAction: Delivered by Reddit event router to endpoint /internal/trigger/modaction.</li>
 <li>AppInstall: Delivered by Reddit event router to endpoint /internal/on-app-install.</li>
 <li>AppUpgrade: Delivered by Reddit event router to endpoint /internal/on-app-install.</li>
@@ -95,12 +96,12 @@ Summary: Unified 360-degree moderation engine and waterfall pipeline consolidati
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.69 — 2026-12-04<br>
+Merge full 5-category Piracy Guard ruleset into mod360pro 1-Click Safety Preset Packs (featured in Rule & Safety Check and Words & Keywords)</p>
 <p>0.0.68 — 2026-12-04<br>
 Add top-level Queue & Tools domain with opt-in lazy-loaded utility add-ons (Needs Review/QueueClue, Team Dispatch/Mod Dispatch, Modmail Cleanup/Archive All MM, Queue Health SLA alerts via fleet-notices, Companion Apps), plus node22 build tuning and trigger fast-path optimization; Add top-level Queue & Tools domain with 7 subtabs (`Needs Review`, `Team Dispatch`, `Held Posts`, `Reported Posts`, `Modmail Cleanup`, `Queue Health`, and `Spam Rescue`) and opt-in `addons` config (`queueClue`, `modDispatch`, `modmailCleanup`, `queueAlerts`, all disabled by default for zero overhead); Add lazy-loaded utility subtabs: Needs Review Inspector (`QueueClue`), atomic Redis `SET NX` Team Dispatch claims with `onModAction` auto-release (`Mod Dispatch`), batched Modmail Inbox cleanup (`Archive All MM`), and Queue Health & 24h-deduped archivable SLA alerts (`fleet-notices`); Add Queue Alerts & Active Addons live summary card and unified clickable System Health + recommendations grid on the `Status & Health` page; Optimize server build (`node22` target + tree-shaking) and hot comment trigger (`panicDisabled` fast-path, parallel subreddit/config load, and zero-PII log hygiene)</p>
 <p>0.0.67 — 2026-12-04<br>
 Parity with postlimiter: preserve lightweight rate/flair/auto-topic key metadata on removelink/spamlink so approvelink restores refunded quota slots, skip [Removed by Reddit]/[deleted by user] placeholder titles in RateRuleEvaluator, and redact raw moderator usernames from routine ModAction logs; Parity with postlimiter: preserve lightweight rate/flair/auto-topic key metadata on `removelink`/`spamlink` so `approvelink` restores refunded quota slots (`SlidingWindowRateLimiter.restoreSubmission`), skip `[Removed by Reddit]` / `[deleted by user]` placeholder titles in `RateRuleEvaluator`, and redact raw moderator usernames from routine `ModAction` logs</p>
-<p>0.0.66 — 2026-12-03<br>
-Parity with suspended-remove: distinguish Needs Review automated filters (Reddit/AutoModerator) from human-mod/admin/spam-queue removals, preserve original reason during waiting/recovery, apply configured finalAction settings with [Orig: ...] modNote prefix once confirmed suspended, and gate user mod notes & historical cleanup on untouched items</p>
 
 <h2>Links</h2>
 <ul>
