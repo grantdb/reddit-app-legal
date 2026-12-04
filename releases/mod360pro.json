@@ -1,16 +1,16 @@
 {
   "slug": "mod360pro",
   "title": "Mod360 Pro",
-  "version": "0.0.66",
-  "date": "2026-12-03",
+  "version": "0.0.67",
+  "date": "2026-12-04",
   "category": "Moderation",
   "description": "Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.",
   "visibility": "Public",
-  "notes": "- Parity with suspended-remove: distinguish Needs Review automated filters (Reddit/AutoModerator) from human-mod/admin/spam-queue removals, preserve original reason during waiting/recovery, apply configured finalAction settings with [Orig: ...] modNote prefix once confirmed suspended, and gate user mod notes & historical cleanup on untouched items",
-  "postTitle": "[App Update] Mod360 Pro v0.0.66 Released",
-  "postBody": "# Mod360 Pro v0.0.66 is Now Available\n\n> **Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.**\n\n---\n\n### What's New in v0.0.66\n- Parity with suspended-remove: distinguish Needs Review automated filters (Reddit/AutoModerator) from human-mod/admin/spam-queue removals, preserve original reason during waiting/recovery, apply configured finalAction settings with [Orig: ...] modNote prefix once confirmed suspended, and gate user mod notes & historical cleanup on untouched items\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/mod360pro)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/mod360pro)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Mod360 Pro** and click **Update** (or verify it displays `v0.0.66`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
+  "notes": "- Parity with postlimiter: preserve lightweight rate/flair/auto-topic key metadata on removelink/spamlink so approvelink restores refunded quota slots, skip [Removed by Reddit]/[deleted by user] placeholder titles in RateRuleEvaluator, and redact raw moderator usernames from routine ModAction logs",
+  "postTitle": "[App Update] Mod360 Pro v0.0.67 Released",
+  "postBody": "# Mod360 Pro v0.0.67 is Now Available\n\n> **Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.**\n\n---\n\n### What's New in v0.0.67\n- Parity with postlimiter: preserve lightweight rate/flair/auto-topic key metadata on removelink/spamlink so approvelink restores refunded quota slots, skip [Removed by Reddit]/[deleted by user] placeholder titles in RateRuleEvaluator, and redact raw moderator usernames from routine ModAction logs\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/mod360pro)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/mod360pro)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Mod360 Pro** and click **Update** (or verify it displays `v0.0.67`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
   "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/mod360pro",
   "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/mod360pro-flowchart.png",
   "directoryUrl": "https://developers.reddit.com/apps/mod360pro",
-  "generatedAt": "2026-12-03T22:53:22.640Z"
+  "generatedAt": "2026-12-04T04:06:49.702Z"
 }
