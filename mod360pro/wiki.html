@@ -2,7 +2,7 @@
 <h1>Mod360 Pro</h1>
 
 <p>Category: Moderation<br>
-Version: v0.0.67<br>
+Version: v0.0.68<br>
 Visibility: Public<br>
 Summary: Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.</p>
 
@@ -52,7 +52,7 @@ Summary: Unified 360-degree moderation engine and waterfall pipeline consolidati
 <h2>Settings Reference</h2>
 <p>Subreddit moderators configure the app in Mod Tools -&gt; App Settings.</p>
 <ul>
-<li>Basic Settings: Remove Active Sticky Comment (Unpin & Delete) (keyword, default: -). Remove Active Sticky Comment (Unpin & Delete)</li>
+<li>Basic Settings: Remove Active Sticky Comment (Unpin & Delete) (all, default: -). Remove Active Sticky Comment (Unpin & Delete)</li>
 <li>postStickyForm: Post ID (string, default: -). Post ID</li>
 <li>templateChoice: Choose Action or Template (select, default: [defaultChoice]). Choose Action or Template</li>
 <li>customText: Custom Markdown Message (Optional) (paragraph, default: -). Used if</li>
@@ -77,7 +77,7 @@ Summary: Unified 360-degree moderation engine and waterfall pipeline consolidati
 <ul>
 <li>Key-Value Strings (deduplication & cooldown markers)</li>
 <li>Hashes (structured records & alias indices)</li>
-<li>Key patterns: mod360:dashboard_post_id, mod360:rules:config, node:http, mod360:emoji_heal_v1_done, mod360:rules:revisions, mod360:dashboard_creation_lock</li>
+<li>Key patterns: mod360:dashboard_post_id, mod360:rules:config, node:http, mod360:dispatch:claim:, mod360:dispatch:note:, mod360:emoji_heal_v1_done</li>
 </ul>
 
 <h2>Setup and Usage</h2>
@@ -95,12 +95,12 @@ Summary: Unified 360-degree moderation engine and waterfall pipeline consolidati
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.68 — 2026-12-04<br>
+Add top-level Queue & Tools domain with opt-in lazy-loaded utility add-ons (Needs Review/QueueClue, Team Dispatch/Mod Dispatch, Modmail Cleanup/Archive All MM, Queue Health SLA alerts via fleet-notices, Companion Apps), plus node22 build tuning and trigger fast-path optimization; Add top-level Queue & Tools domain with 7 subtabs (`Needs Review`, `Team Dispatch`, `Held Posts`, `Reported Posts`, `Modmail Cleanup`, `Queue Health`, and `Spam Rescue`) and opt-in `addons` config (`queueClue`, `modDispatch`, `modmailCleanup`, `queueAlerts`, all disabled by default for zero overhead); Add lazy-loaded utility subtabs: Needs Review Inspector (`QueueClue`), atomic Redis `SET NX` Team Dispatch claims with `onModAction` auto-release (`Mod Dispatch`), batched Modmail Inbox cleanup (`Archive All MM`), and Queue Health & 24h-deduped archivable SLA alerts (`fleet-notices`); Add Queue Alerts & Active Addons live summary card and unified clickable System Health + recommendations grid on the `Status & Health` page; Optimize server build (`node22` target + tree-shaking) and hot comment trigger (`panicDisabled` fast-path, parallel subreddit/config load, and zero-PII log hygiene)</p>
 <p>0.0.67 — 2026-12-04<br>
 Parity with postlimiter: preserve lightweight rate/flair/auto-topic key metadata on removelink/spamlink so approvelink restores refunded quota slots, skip [Removed by Reddit]/[deleted by user] placeholder titles in RateRuleEvaluator, and redact raw moderator usernames from routine ModAction logs; Parity with postlimiter: preserve lightweight rate/flair/auto-topic key metadata on `removelink`/`spamlink` so `approvelink` restores refunded quota slots (`SlidingWindowRateLimiter.restoreSubmission`), skip `[Removed by Reddit]` / `[deleted by user]` placeholder titles in `RateRuleEvaluator`, and redact raw moderator usernames from routine `ModAction` logs</p>
 <p>0.0.66 — 2026-12-03<br>
 Parity with suspended-remove: distinguish Needs Review automated filters (Reddit/AutoModerator) from human-mod/admin/spam-queue removals, preserve original reason during waiting/recovery, apply configured finalAction settings with [Orig: ...] modNote prefix once confirmed suspended, and gate user mod notes & historical cleanup on untouched items</p>
-<p>0.0.65 — 2026-12-02<br>
-Reorganize 5-tab navigation hierarchy and rewrite all menu tabs, subtabs, section headings, descriptions, 41 Help Manual articles, and README in plain English (zero 'defense' or technical jargon); sync all Help deep-link routes and verify 100% route/article-ID integrity</p>
 
 <h2>Links</h2>
 <ul>

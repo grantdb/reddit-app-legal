@@ -3,7 +3,7 @@
 # Mod360 Pro
 
 Category: Moderation  
-Version: v0.0.67  
+Version: v0.0.68  
 Visibility: Public  
 Summary: Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.
 
@@ -48,7 +48,7 @@ Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ mo
 ## Settings Reference
 Subreddit moderators configure the app in Mod Tools -> App Settings.
 
-- Basic Settings: Remove Active Sticky Comment (Unpin & Delete) (keyword, default: -). Remove Active Sticky Comment (Unpin & Delete)
+- Basic Settings: Remove Active Sticky Comment (Unpin & Delete) (all, default: -). Remove Active Sticky Comment (Unpin & Delete)
 - postStickyForm: Post ID (string, default: -). Post ID
 - templateChoice: Choose Action or Template (select, default: [defaultChoice]). Choose Action or Template
 - customText: Custom Markdown Message (Optional) (paragraph, default: -). Used if
@@ -70,7 +70,7 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 
 - Key-Value Strings (deduplication & cooldown markers)
 - Hashes (structured records & alias indices)
-- Key patterns: mod360:dashboard_post_id, mod360:rules:config, node:http, mod360:emoji_heal_v1_done, mod360:rules:revisions, mod360:dashboard_creation_lock
+- Key patterns: mod360:dashboard_post_id, mod360:rules:config, node:http, mod360:dispatch:claim:, mod360:dispatch:note:, mod360:emoji_heal_v1_done
 
 ## Setup and Usage
 - Install: Add mod360pro to your subreddit from the Reddit App Directory.
@@ -83,15 +83,19 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.68 — 2026-12-04
+- Add top-level Queue & Tools domain with opt-in lazy-loaded utility add-ons (Needs Review/QueueClue, Team Dispatch/Mod Dispatch, Modmail Cleanup/Archive All MM, Queue Health SLA alerts via fleet-notices, Companion Apps), plus node22 build tuning and trigger fast-path optimization
+- Add top-level Queue & Tools domain with 7 subtabs (`Needs Review`, `Team Dispatch`, `Held Posts`, `Reported Posts`, `Modmail Cleanup`, `Queue Health`, and `Spam Rescue`) and opt-in `addons` config (`queueClue`, `modDispatch`, `modmailCleanup`, `queueAlerts`, all disabled by default for zero overhead)
+- Add lazy-loaded utility subtabs: Needs Review Inspector (`QueueClue`), atomic Redis `SET NX` Team Dispatch claims with `onModAction` auto-release (`Mod Dispatch`), batched Modmail Inbox cleanup (`Archive All MM`), and Queue Health & 24h-deduped archivable SLA alerts (`fleet-notices`)
+- Add Queue Alerts & Active Addons live summary card and unified clickable System Health + recommendations grid on the `Status & Health` page
+- Optimize server build (`node22` target + tree-shaking) and hot comment trigger (`panicDisabled` fast-path, parallel subreddit/config load, and zero-PII log hygiene)
+
 0.0.67 — 2026-12-04
 - Parity with postlimiter: preserve lightweight rate/flair/auto-topic key metadata on removelink/spamlink so approvelink restores refunded quota slots, skip [Removed by Reddit]/[deleted by user] placeholder titles in RateRuleEvaluator, and redact raw moderator usernames from routine ModAction logs
 - Parity with postlimiter: preserve lightweight rate/flair/auto-topic key metadata on `removelink`/`spamlink` so `approvelink` restores refunded quota slots (`SlidingWindowRateLimiter.restoreSubmission`), skip `[Removed by Reddit]` / `[deleted by user]` placeholder titles in `RateRuleEvaluator`, and redact raw moderator usernames from routine `ModAction` logs
 
 0.0.66 — 2026-12-03
 - Parity with suspended-remove: distinguish Needs Review automated filters (Reddit/AutoModerator) from human-mod/admin/spam-queue removals, preserve original reason during waiting/recovery, apply configured finalAction settings with [Orig: ...] modNote prefix once confirmed suspended, and gate user mod notes & historical cleanup on untouched items
-
-0.0.65 — 2026-12-02
-- Reorganize 5-tab navigation hierarchy and rewrite all menu tabs, subtabs, section headings, descriptions, 41 Help Manual articles, and README in plain English (zero 'defense' or technical jargon); sync all Help deep-link routes and verify 100% route/article-ID integrity
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/mod360pro/TERMS.md)
