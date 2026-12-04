@@ -1,15 +1,13 @@
+<blockquote><p><a href="https://www.reddit.com/r/grantdb/wiki/user-board/">Full User Guide</a> | <strong>Technical Reference &amp; Settings Spec</strong></p></blockquote>
 <h1>User Board</h1>
 
 <p>Category: Utility<br>
-Version: v0.0.51<br>
+Version: v0.0.52<br>
 Visibility: Public<br>
 Summary: Interactive subreddit contributor leaderboard and gamification dashboard.</p>
 
 <h2>Overview</h2>
 <p>Interactive subreddit contributor leaderboard and gamification dashboard.</p>
-
-<h2>Flowchart</h2>
-<p><a href="https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/user-board-flowchart.png">View flowchart image</a></p>
 
 <h2>Permissions Used</h2>
 <ul>
@@ -21,6 +19,7 @@ Summary: Interactive subreddit contributor leaderboard and gamification dashboar
 <h3>Event Triggers</h3>
 <ul>
 <li>AppInstall: Delivered by Reddit event router to endpoint /internal/on-app-install.</li>
+<li>AppUpgrade: Delivered by Reddit event router to endpoint /internal/on-app-install.</li>
 </ul>
 <h3>Custom Post Types and Entrypoints</h3>
 <p>Features interactive custom post UI or Block views rendered natively on Reddit. Entrypoint: src/main.ts</p>
@@ -45,10 +44,9 @@ Summary: Interactive subreddit contributor leaderboard and gamification dashboar
 <h2>Setup and Usage</h2>
 <ul>
 <li>Install: Add User Board to your subreddit through the Reddit App Directory.</li>
-<li>Generate Post: In your subreddit mod tools, click Create Subreddit User Board to publish the interactive post.</li>
-<li>Configure Weights: Click Settings in the top-right corner of the generated post to open the Expanded Mode console and adjust multipliers or timeframes.</li>
-<li>Pin: Sticky the generated post to your subreddit to start showcasing top contributors.</li>
-<li>No manual score tallying required. Automated community gamification directly inside Reddit.*</li>
+<li>Create Board: Select Create Subreddit User Board from Subreddit Mod Tools.</li>
+<li>Customize (Optional)**: Click Settings in the board header to pick a scoring preset, accent color, timeframe, or excluded bots list.</li>
+<li>Pin: Sticky the generated post to showcase your top community contributors.</li>
 </ul>
 
 <h2>Troubleshooting</h2>
@@ -58,11 +56,11 @@ Summary: Interactive subreddit contributor leaderboard and gamification dashboar
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.52 — 2026-12-04<br>
+Option A UI overhaul (Top-3 Podium + modern list with score bars, Full Board button for everyone, Expanded Dashboard with live username search, fixed Trends sort, contributor drawer with View Profile, 1-click scoring presets, 5 Accent Color presets, custom excluded users/bots list); fix Devvit Web scheduler endpoint & onAppUpgrade, fix post.numberOfComments bug, quiet PII mod auth logs, and upgrade README to 3-Tier standard; Option A UI overhaul: Top-3 Podium + modern contributor rows with relative score bars, trend pills, skeleton shimmer loader, Full Board button for everyone, Expanded Dashboard with live username search, fixed Trends rank-gain sort, contributor detail drawer with View Profile button, 1-click scoring presets, 5 Accent Color presets, and custom excluded users/bots list; Fix Devvit Web scheduler wiring (`scheduler.tasks.recomputeLeaderboardJob` + `/internal/scheduler/recompute` + `onAppUpgrade` trigger) and remove legacy `@devvit/public-api` scheduler registration; Fix `post.numberOfComments` aggregation bug (was reading undefined `post.numComments`), clamp inline `usersToShow` to 3–6 to prevent clipping, quiet PII-heavy mod auth logs, and upgrade README to 3-Tier Native Markdown standard</p>
 <p>0.0.51 — 2026-11-09<br>
 Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.</p>
 <p>0.0.50 — 2026-10-27<br>
-Standard fleet synchronization and maintenance.</p>
-<p>0.0.49 — 2026-10-26<br>
 Standard fleet synchronization and maintenance.</p>
 
 <h2>Links</h2>

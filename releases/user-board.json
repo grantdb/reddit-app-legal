@@ -1,16 +1,16 @@
 {
   "slug": "user-board",
   "title": "User Board",
-  "version": "0.0.51",
-  "date": "2026-11-09",
+  "version": "0.0.52",
+  "date": "2026-12-04",
   "category": "Utility",
   "description": "Interactive subreddit contributor leaderboard and gamification dashboard.",
   "visibility": "Public",
-  "notes": "- Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.",
-  "postTitle": "[App Update] User Board v0.0.51 Released",
-  "postBody": "# User Board v0.0.51 is Now Available\n\n> **Interactive subreddit contributor leaderboard and gamification dashboard.**\n\n---\n\n### What's New in v0.0.51\n- Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Utility\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/user-board)\n- **Architecture Flowchart**: [View Logic Flowchart](https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/user-board-flowchart.png)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/user-board)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **User Board** and click **Update** (or verify it displays `v0.0.51`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Reply directly to this thread or submit a new post with the `Support` flair.*\n",
+  "notes": "- Option A UI overhaul (Top-3 Podium + modern list with score bars, Full Board button for everyone, Expanded Dashboard with live username search, fixed Trends sort, contributor drawer with View Profile, 1-click scoring presets, 5 Accent Color presets, custom excluded users/bots list); fix Devvit Web scheduler endpoint & onAppUpgrade, fix post.numberOfComments bug, quiet PII mod auth logs, and upgrade README to 3-Tier standard",
+  "postTitle": "[App Update] User Board v0.0.52 Released",
+  "postBody": "# User Board v0.0.52 is Now Available\n\n> **Interactive subreddit contributor leaderboard and gamification dashboard.**\n\n---\n\n### What's New in v0.0.52\n- Option A UI overhaul (Top-3 Podium + modern list with score bars, Full Board button for everyone, Expanded Dashboard with live username search, fixed Trends sort, contributor drawer with View Profile, 1-click scoring presets, 5 Accent Color presets, custom excluded users/bots list); fix Devvit Web scheduler endpoint & onAppUpgrade, fix post.numberOfComments bug, quiet PII mod auth logs, and upgrade README to 3-Tier standard\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Utility\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/user-board)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/user-board)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **User Board** and click **Update** (or verify it displays `v0.0.52`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
   "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/user-board",
   "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/user-board-flowchart.png",
   "directoryUrl": "https://developers.reddit.com/apps/user-board",
-  "generatedAt": "2026-11-09T22:31:18.417Z"
+  "generatedAt": "2026-12-04T01:36:46.299Z"
 }

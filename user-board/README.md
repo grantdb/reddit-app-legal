@@ -2,87 +2,70 @@
 
 # User Board
 
-> **Gamify community engagement and showcase your top contributors in a live, quality-driven leaderboard.**
+> **Gamify community engagement and showcase your top contributors in a live, quality-driven leaderboard with a Top-3 podium, search, and moderator tuning console.**
 
-User Board recognizes and rewards your most valuable community members. Calculating participation scores based on community reception (post upvotes, comment upvotes, and discussion threads) rather than raw post volume, it renders a visual, interactive leaderboard post directly inside your subreddit to encourage constructive participation.
+User Board recognizes and rewards your most valuable community members. Calculating participation scores based on community reception (post upvotes, comment upvotes, post discussions, and replies) rather than raw post volume, it renders an interactive Top-3 podium and contributor leaderboard directly inside your subreddit feed, with an Expanded Dashboard for full standings, live username search, and moderator controls.
 
 ---
 
 ## At a Glance
 
-- **Interactive visual leaderboard**: Display top community contributors in a rich, responsive custom post.
-- **Engagement-first scoring**: Rewards positive community reception (upvotes on posts & comments) and discussion depth rather than spammy post volume.
-- **Full comment ingestion**: Evaluates top commenters, comment upvote scores, and reply threads alongside post authors.
-- **Customizable scoring weights**: Fine-tune independent multipliers for post upvotes, comment upvotes, discussion sparked, and baseline counts.
-- **Automated rank calculations**: Scheduled background jobs keep rankings fresh without manual tallying.
-- **Moderator customization console**: Tune score formulas, tier cutoffs, and timeframes from the Expanded Mode **Settings** cockpit.
-- **Mobile-friendly custom post**: Fast, client-side rendered experience that loads smoothly on all platforms.
-
-## How It Works
-
-![Logic Flowchart](https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/user-board-flowchart.png)
-
-### Your Four-Step Workflow
-
-1. **Deploy**: A moderator selects **Create Subreddit User Board** from Subreddit Mod Tools to spawn the interactive hub.
-2. **Collect**: Background tasks scan recent subreddit submissions and comment threads, indexing upvotes and reply depth.
-3. **Calculate**: The engine evaluates activity stats against your custom point weights to generate contributor ranks based on positive reception.
-4. **Render**: The pinned leaderboard post updates its interactive UI to display the latest top community contributors.
+- **Top-3 Podium & Zero-Scroll Inline Board**: Showcases `#1 Gold`, `#2 Silver`, and `#3 Bronze` contributors above compact ranked rows with relative score bars, trend pills, and clean pagination.
+- **Engagement-first scoring**: Rewards positive community reception (post upvotes, comment upvotes, discussion sparked, and replies received) while clamping downvoted posts to zero.
+- **Expanded Dashboard & Live Search**: Anyone can open **Full Board** to browse 7D/30D/90D standings, filter by username, sort by Type, Level, or Trends, and inspect per-user metric drawers with direct profile links.
+- **1-Click Scoring Presets & Custom Weights**: Moderators can choose *Balanced*, *Quality-First*, *Discussion-Focused*, or *Consistent Regulars* presets—or fine-tune all 7 weights independently.
+- **Themes, Accent Colors & Exclusions**: Supports Dark and Light modes, 5 Accent Color presets (Blue, Emerald, Amber, Violet, Crimson), moderator exclusion, and a custom excluded users/bots list.
+- **Scheduled Background Refresh**: Devvit Web scheduler (`recomputeLeaderboardJob`) automatically refreshes cached Redis snapshots on your configured interval (1h to 24h).
 
 ---
 
-## Built for Vibrant Community Growth
+## How It Works: The 4-Step Operational Pipeline
 
-- **Nuanced Engagement Scoring**: Configure independent point multipliers for post upvotes (3x default), comment upvotes (2x default), comments on posts (2x default), and thread replies (1x default).
-- **Quality-First Anti-Spam Design**: Downvoted submissions receive zero upvote points, preventing spammers from gaming the board through volume alone.
-- **Rich Contributor Badges**: Classifies contributors into recognizable community roles (*Top Poster*, *Commenter*, *Engager*, *Consistent*, and *Rising Star*).
-- **Lightweight Custom Post**: Features rich leaderboard views with user rank badges, avatars, and historical score milestones.
-- **Automated Rank Refreshes**: Scheduled background workers re-calculate scores and update cached rankings automatically.
-- **Zero-Friction Board Generation**: Deploy your leaderboard post with one click using **Create Subreddit User Board** in Subreddit Mod Tools (fully supported in SFW and 18+/NSFW communities).
-- **Moderator Tuning Console**: Adjust point weights, calculation time horizons, and exclusion rules easily from the **Settings** cockpit.
-- **Privacy-Safe Data Hygiene**: Aggregates public subreddit statistics into anonymous Redis score counters without collecting personal data.
+### 01 · Deploy
+> **Generate the community leaderboard post**
+> - A moderator clicks **Create Subreddit User Board** from Subreddit Mod Tools to publish the interactive custom post (automatically respecting SFW and 18+/NSFW subreddit settings).
 
 ---
+
+### 02 · Collect
+> **Scan recent posts and comment threads**
+> - On install, scheduled refresh, or manual recompute, the server scans recent submissions and top comment threads within the active timeframe window while filtering out removed, spam, moderator (optional), and excluded bot accounts.
+
+---
+
+### 03 · Score & Rank
+> **Calculate weighted engagement standings**
+> - Each contributor is scored across post upvotes, comment upvotes, post discussions, replies received, baseline volume, and active days, then assigned a contributor role (*Top Poster*, *Commenter*, *Engager*, *Consistent*, *Rising Star*) and level tier (*Bronze* to *Diamond*).
+
+---
+
+### 04 · Showcase & Tune
+> **Interactive podium, full board, and moderator console**
+> - Visitors browse the Top-3 podium and ranked list directly in the feed or open **Full Board** to search and inspect detailed stats. Moderators click **Settings** to tune weights, apply presets, pick an accent color, or trigger an immediate recount.
 
 ---
 
 ## Quick Setup
 
 1. **Install**: Add **User Board** to your subreddit through the Reddit App Directory.
-2. **Generate Post**: In your subreddit mod tools, click **Create Subreddit User Board** to publish the interactive post.
-3. **Configure Weights**: Click **Settings** in the top-right corner of the generated post to open the Expanded Mode console and adjust multipliers or timeframes.
-4. **Pin**: Sticky the generated post to your subreddit to start showcasing top contributors.
-
-*No manual score tallying required. Automated community gamification directly inside Reddit.*
-
----
-
-## Advanced Capabilities
-
-User Board is engineered for fast score computation and lightweight Custom Post Webview rendering.
-
-- **Weighted Score Pipeline**: Computes author scores using linear combination formulas (`points = w1*posts + w2*comments + w3*karma`).
-- **Redis High-Performance Snapshot Caching**: Stores subreddit contributor rankings and active timeframe slices in Redis for sub-millisecond retrieval.
-- **Zero-Scroll Inline & Expanded Architecture**: Renders a clean 4-item paginated contributor summary in the feed with zero scroll trap, launching deep standings and moderator controls into Expanded Mode.
-- **Automated Ingestion Crons**: Runs scheduled background aggregation cycles to minimize client-side API overhead.
-
----
-
-## Designed to Assist Moderators
-
-User Board provides participation analytics and dynamic leaderboards to assist in community gamification and member recognition. Leaderboard rankings serve as engagement tools—human moderators maintain complete authority over point weights, rules, and community visibility.
+2. **Create Board**: Select **Create Subreddit User Board** from Subreddit Mod Tools.
+3. **Customize (Optional)**: Click **Settings** in the board header to pick a scoring preset, accent color, timeframe, or excluded bots list.
+4. **Pin**: Sticky the generated post to showcase your top community contributors.
 
 ---
 
 ## Support
 
-For help, bug reports, or feature requests, post in r/grantdb.
-Please include the app name, what you expected, what happened, and any error text or screenshots.
+> **Need Help?** Post in [https://www.reddit.com/r/grantdb](https://www.reddit.com/r/grantdb) with the app name, what you expected, what happened, and any error text or screenshots.
+>
+> - **User Guide**: [https://www.reddit.com/r/grantdb/wiki/user-board/](https://www.reddit.com/r/grantdb/wiki/user-board/)
+> - **Technical Reference**: [https://www.reddit.com/r/grantdb/wiki/index/all-apps/user-board/](https://www.reddit.com/r/grantdb/wiki/index/all-apps/user-board/)
+
+---
 
 ## Legal
 
 This application is subject to the following legal agreements:
-
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/user-board/TERMS.md)
 - [Privacy Policy](https://github.com/grantdb/reddit-app-legal/blob/main/user-board/PRIVACY.md)
 

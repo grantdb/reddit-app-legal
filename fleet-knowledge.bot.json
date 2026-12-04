@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T07:20:47.594Z",
+  "generatedAt": "2026-12-04T01:36:46.258Z",
   "subreddit": "grantdb",
   "apps": [
     {
@@ -1601,10 +1601,9 @@
       ],
       "setupSteps": [
         "Install: Add User Board to your subreddit through the Reddit App Directory.",
-        "Generate Post: In your subreddit mod tools, click Create Subreddit User Board to publish the interactive post.",
-        "Configure Weights: Click Settings in the top-right corner of the generated post to open the Expanded Mode console and adjust multipliers or timeframes.",
-        "Pin: Sticky the generated post to your subreddit to start showcasing top contributors.",
-        "No manual score tallying required. Automated community gamification directly inside Reddit.*"
+        "Create Board: Select Create Subreddit User Board from Subreddit Mod Tools.",
+        "Customize (Optional)**: Click Settings in the board header to pick a scoring preset, accent color, timeframe, or excluded bots list.",
+        "Pin: Sticky the generated post to showcase your top community contributors."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -1627,7 +1626,8 @@
         "customPost": true
       },
       "triggers": [
-        "AppInstall"
+        "AppInstall",
+        "AppUpgrade"
       ],
       "menuItems": [],
       "settingsCount": 0,
@@ -1643,7 +1643,7 @@
         "troubleshooting": "Check the User Board troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-10-21"
+      "lastUpdated": "2026-12-04"
     },
     {
       "appId": "queue-guard",
