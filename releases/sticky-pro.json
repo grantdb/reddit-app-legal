@@ -1,16 +1,16 @@
 {
   "slug": "sticky-pro",
   "title": "Sticky-Pro",
-  "version": "1.0.126",
-  "date": "2026-11-16",
+  "version": "1.0.127",
+  "date": "2026-12-04",
   "category": "Moderation",
   "description": "Automated moderator sticky suite with dynamic form population.",
   "visibility": "Public",
-  "notes": "- Fix PostSubmit/PostCreate race with atomic nx lock, commit commentId before distinguish/lock, fix isFiltered, fail closed in isModerator, and fix toast/auth",
-  "postTitle": "[App Update] Sticky-Pro v1.0.126 Released",
-  "postBody": "# Sticky-Pro v1.0.126 is Now Available\n\n> **Automated moderator sticky suite with dynamic form population.**\n\n---\n\n### What's New in v1.0.126\n- Fix PostSubmit/PostCreate race with atomic nx lock, commit commentId before distinguish/lock, fix isFiltered, fail closed in isModerator, and fix toast/auth\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/sticky-pro)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/sticky-pro)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Sticky-Pro** and click **Update** (or verify it displays `v1.0.126`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
+  "notes": "- Queue Attribution Standard: attach visible Sticky-Pro removal note (addRemovalNote) when removing superseded sticky comments",
+  "postTitle": "[App Update] Sticky-Pro v1.0.127 Released",
+  "postBody": "# Sticky-Pro v1.0.127 is Now Available\n\n> **Automated moderator sticky suite with dynamic form population.**\n\n---\n\n### What's New in v1.0.127\n- Queue Attribution Standard: attach visible Sticky-Pro removal note (addRemovalNote) when removing superseded sticky comments\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/sticky-pro)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/sticky-pro)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Sticky-Pro** and click **Update** (or verify it displays `v1.0.127`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
   "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/sticky-pro",
   "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/sticky-pro-flowchart.png",
   "directoryUrl": "https://developers.reddit.com/apps/sticky-pro",
-  "generatedAt": "2026-11-16T19:38:54.491Z"
+  "generatedAt": "2026-12-04T16:45:52.573Z"
 }

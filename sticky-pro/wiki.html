@@ -2,7 +2,7 @@
 <h1>Sticky-Pro</h1>
 
 <p>Category: Moderation<br>
-Version: v1.0.126<br>
+Version: v1.0.127<br>
 Visibility: Public<br>
 Summary: Automated moderator sticky suite with dynamic form population.</p>
 
@@ -30,42 +30,42 @@ Summary: Automated moderator sticky suite with dynamic form population.</p>
 <h2>Triggers and Activation</h2>
 <h3>Event Triggers</h3>
 <ul>
-<li>CommentSubmit: Subscribed in main.ts via Devvit.addTrigger({ event: 'CommentSubmit' }).</li>
-<li>PostSubmit: Subscribed in main.ts via Devvit.addTrigger({ event: 'PostSubmit' }).</li>
-<li>PostCreate: Subscribed in main.ts via Devvit.addTrigger({ event: 'PostCreate' }).</li>
+<li>PostSubmit: Delivered by Reddit event router to endpoint /internal/trigger/post-submit.</li>
+<li>PostCreate: Delivered by Reddit event router to endpoint /internal/trigger/post-create.</li>
+<li>CommentSubmit: Delivered by Reddit event router to endpoint /internal/trigger/comment-submit.</li>
+<li>CommentCreate: Delivered by Reddit event router to endpoint /internal/trigger/comment-create.</li>
 </ul>
 <h3>Menu Actions</h3>
 <ul>
-<li>Sticky Pro: Post, customize, schedule, or remove sticky comments on this submission (Location: post)</li>
+<li>Sticky Pro: Post Sticky: Choose a template or write a custom sticky comment for this post (Location: post)</li>
+<li>Sticky Pro: Remove Sticky: Unpin and remove the active Sticky Pro comment on this post (Location: post)</li>
 </ul>
-<h3>Custom Post Types and Entrypoints</h3>
-<p>Features interactive custom post UI or Block views rendered natively on Reddit. Entrypoint: src/main.ts</p>
 
 <h2>Settings Reference</h2>
 <p>Subreddit moderators configure the app in Mod Tools -&gt; App Settings.</p>
 <ul>
-<li>label1: Custom Toast Name 1 (string, default: FAQ). Sets the display name for Template 1.</li>
+<li>label1: Template 1 Name (string, default: FAQ). Sets the display name for Template 1.</li>
 <li>text1: Sticky Content 1 (paragraph, default: ). Content for Template 1.</li>
-<li>label2: Custom Toast Name 2 (string, default: Rules). Sets the display name for Template 2.</li>
+<li>label2: Template 2 Name (string, default: Rules). Sets the display name for Template 2.</li>
 <li>text2: Sticky Content 2 (paragraph, default: ). Content for Template 2.</li>
-<li>label3: Custom Toast Name 3 (string, default: Custom). Sets the display name for Template 3.</li>
+<li>label3: Template 3 Name (string, default: Custom). Sets the display name for Template 3.</li>
 <li>text3: Sticky Content 3 (paragraph, default: ). Content for Template 3.</li>
 <li>enableAutoSticky: Enable Auto-Sticky on Every Post (boolean, default: false). Automatically sticky a comment when a new post is submitted.</li>
 <li>autoStickyText: Auto-Sticky Content (paragraph, default: ). Content for the automated sticky comment.</li>
-<li>autoPin: Pin Auto-Sticky Comment to Top (boolean, default: true). When enabled, auto-sticky comments are stickied to top of thread. When disabled, comments are distinguished as moderator without pinning.</li>
-<li>delayedProcessingEnabled: Enable Delayed Processing (PostCreate path) (boolean, default: true). When enabled, auto-sticky via PostCreate waits before posting to confirm the post is still live. PostSubmit always fires immediately.</li>
-<li>delayedProcessingSeconds: Processing Delay (seconds) (number, default: 10). How many seconds to wait on the PostCreate path before checking eligibility (min: 5, max: 100). Default: 10.</li>
+<li>autoPin: Pin Auto-Sticky Comment to Top (boolean, default: true). When enabled, auto-sticky comments are stickied to top of thread.</li>
+<li>delayedProcessingEnabled: Enable Delayed Processing (boolean, default: true). Wait briefly before posting auto-sticky to confirm the post is still live.</li>
+<li>delayedProcessingSeconds: Processing Delay (seconds) (number, default: 10). Seconds to wait before checking eligibility (min: 5, max: 100). Default: 10.</li>
 <li>skipIfRemoved: Skip if Post is Removed (boolean, default: true). Skip auto-sticky if the post is removed by the time the delay expires.</li>
-<li>skipIfFiltered: Skip if Post is Filtered (In Modqueue) (boolean, default: false). Skip auto-sticky if awaiting mod approval. Default OFF - mods often want stickies on filtered posts.</li>
+<li>skipIfFiltered: Skip if Post is Filtered (Needs Review) (boolean, default: false). Skip auto-sticky if awaiting mod approval.</li>
 <li>skipIfSpam: Skip if Post is Marked as Spam (boolean, default: true). Skip auto-sticky if the post is marked as spam when the delay expires.</li>
-<li>skipModeratorPosts: Skip Moderator Posts (boolean, default: true). When enabled, auto-sticky comments will not be posted on submissions by subreddit moderators.</li>
-<li>skipAppAndBotPosts: Skip App and Bot Posts (boolean, default: true). When enabled, auto-sticky comments will not be posted on Reddit apps, automod, bot accounts, or Devvit custom posts.</li>
+<li>skipModeratorPosts: Skip Moderator Posts (boolean, default: true). Skip auto-sticky on submissions by subreddit moderators.</li>
+<li>skipAppAndBotPosts: Skip App and Bot Posts (boolean, default: true). Skip auto-sticky on Reddit apps, AutoModerator, bot accounts, or custom posts.</li>
 </ul>
 
 <h2>Automation Capabilities</h2>
 <ul>
 <li>Submits Automated Comments: Yes — Posts automated comments on target submissions.</li>
-<li>Attaches Removal Notes: No — Does not attach removal notes.</li>
+<li>Attaches Removal Notes: Yes — Attaches removal notes when taking moderation action.</li>
 <li>Approves Content: No — Does not approve content.</li>
 <li>Removes or Filters Content: Yes — Removes or filters non-compliant submissions.</li>
 <li>Dispatches Modmail Alerts: No — Does not send modmail notifications.</li>
@@ -76,6 +76,7 @@ Summary: Automated moderator sticky suite with dynamic form population.</p>
 <p>This app utilizes Reddit Redis storage for state management, caching, and rate limiting.</p>
 <ul>
 <li>Key-Value Strings (deduplication & cooldown markers)</li>
+<li>Key patterns: node:http</li>
 </ul>
 
 <h2>Setup and Usage</h2>
@@ -99,12 +100,12 @@ Summary: Automated moderator sticky suite with dynamic form population.</p>
 </ul>
 
 <h2>Version History</h2>
+<p>1.0.127 — 2026-12-04<br>
+Queue Attribution Standard: attach visible Sticky-Pro removal note (addRemovalNote) when removing superseded sticky comments</p>
 <p>1.0.126 — 2026-11-16<br>
 Fix PostSubmit/PostCreate race with atomic nx lock, commit commentId before distinguish/lock, fix isFiltered, fail closed in isModerator, and fix toast/auth</p>
 <p>1.0.125 — 2026-11-12<br>
 Adoption of 3-tier documentation architecture, native markdown pill badges, and sanitization-proof markdown pipeline cards with zero raw HTML.</p>
-<p>1.0.124 — 2026-11-12<br>
-Adoption of 3-tier documentation architecture, button-sized badges, and zero-squish responsive markdown pipeline cards.</p>
 
 <h2>Links</h2>
 <ul>

@@ -3,7 +3,7 @@
 # Sticky-Pro
 
 Category: Moderation  
-Version: v1.0.126  
+Version: v1.0.127  
 Visibility: Public  
 Summary: Automated moderator sticky suite with dynamic form population.
 
@@ -26,34 +26,32 @@ Automated moderator sticky suite with dynamic form population.
 
 ## Triggers and Activation
 ### Menu Actions
-- Sticky Pro: Post, customize, schedule, or remove sticky comments on this submission (Location: post)
-
-### Custom Post Types and Entrypoints
-- Features interactive custom post UI or Block views rendered natively on Reddit. (Entrypoint: src/main.ts)
+- Sticky Pro: Post Sticky: Choose a template or write a custom sticky comment for this post (Location: post)
+- Sticky Pro: Remove Sticky: Unpin and remove the active Sticky Pro comment on this post (Location: post)
 
 ## Settings Reference
 Subreddit moderators configure the app in Mod Tools -> App Settings.
 
-- label1: Custom Toast Name 1 (string, default: FAQ). Sets the display name for Template 1.
+- label1: Template 1 Name (string, default: FAQ). Sets the display name for Template 1.
 - text1: Sticky Content 1 (paragraph, default: ). Content for Template 1.
-- label2: Custom Toast Name 2 (string, default: Rules). Sets the display name for Template 2.
+- label2: Template 2 Name (string, default: Rules). Sets the display name for Template 2.
 - text2: Sticky Content 2 (paragraph, default: ). Content for Template 2.
-- label3: Custom Toast Name 3 (string, default: Custom). Sets the display name for Template 3.
+- label3: Template 3 Name (string, default: Custom). Sets the display name for Template 3.
 - text3: Sticky Content 3 (paragraph, default: ). Content for Template 3.
 - enableAutoSticky: Enable Auto-Sticky on Every Post (boolean, default: false). Automatically sticky a comment when a new post is submitted.
 - autoStickyText: Auto-Sticky Content (paragraph, default: ). Content for the automated sticky comment.
-- autoPin: Pin Auto-Sticky Comment to Top (boolean, default: true). When enabled, auto-sticky comments are stickied to top of thread. When disabled, comments are distinguished as moderator without pinning.
-- delayedProcessingEnabled: Enable Delayed Processing (PostCreate path) (boolean, default: true). When enabled, auto-sticky via PostCreate waits before posting to confirm the post is still live. PostSubmit always fires immediately.
-- delayedProcessingSeconds: Processing Delay (seconds) (number, default: 10). How many seconds to wait on the PostCreate path before checking eligibility (min: 5, max: 100). Default: 10.
+- autoPin: Pin Auto-Sticky Comment to Top (boolean, default: true). When enabled, auto-sticky comments are stickied to top of thread.
+- delayedProcessingEnabled: Enable Delayed Processing (boolean, default: true). Wait briefly before posting auto-sticky to confirm the post is still live.
+- delayedProcessingSeconds: Processing Delay (seconds) (number, default: 10). Seconds to wait before checking eligibility (min: 5, max: 100). Default: 10.
 - skipIfRemoved: Skip if Post is Removed (boolean, default: true). Skip auto-sticky if the post is removed by the time the delay expires.
-- skipIfFiltered: Skip if Post is Filtered (In Modqueue) (boolean, default: false). Skip auto-sticky if awaiting mod approval. Default OFF - mods often want stickies on filtered posts.
+- skipIfFiltered: Skip if Post is Filtered (Needs Review) (boolean, default: false). Skip auto-sticky if awaiting mod approval.
 - skipIfSpam: Skip if Post is Marked as Spam (boolean, default: true). Skip auto-sticky if the post is marked as spam when the delay expires.
-- skipModeratorPosts: Skip Moderator Posts (boolean, default: true). When enabled, auto-sticky comments will not be posted on submissions by subreddit moderators.
-- skipAppAndBotPosts: Skip App and Bot Posts (boolean, default: true). When enabled, auto-sticky comments will not be posted on Reddit apps, automod, bot accounts, or Devvit custom posts.
+- skipModeratorPosts: Skip Moderator Posts (boolean, default: true). Skip auto-sticky on submissions by subreddit moderators.
+- skipAppAndBotPosts: Skip App and Bot Posts (boolean, default: true). Skip auto-sticky on Reddit apps, AutoModerator, bot accounts, or custom posts.
 
 ## Automation Capabilities
 - Submits Automated Comments: Yes — Posts automated comments on target submissions.
-- Attaches Removal Notes: No — Does not attach removal notes.
+- Attaches Removal Notes: Yes — Attaches removal notes.
 - Approves Content: No — Does not approve content.
 - Removes or Filters Content: Yes — Removes or filters non-compliant submissions.
 - Dispatches Modmail Alerts: No — Does not send modmail notifications.
@@ -63,6 +61,7 @@ Subreddit moderators configure the app in Mod Tools -> App Settings.
 This app utilizes Reddit Redis storage for state management, caching, and rate limiting.
 
 - Key-Value Strings (deduplication & cooldown markers)
+- Key patterns: node:http
 
 ## Setup and Usage
 - Install: Add Sticky Pro to your subreddit via the Reddit App Directory.
@@ -81,14 +80,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+1.0.127 — 2026-12-04
+- Queue Attribution Standard: attach visible Sticky-Pro removal note (addRemovalNote) when removing superseded sticky comments
+
 1.0.126 — 2026-11-16
 - Fix PostSubmit/PostCreate race with atomic nx lock, commit commentId before distinguish/lock, fix isFiltered, fail closed in isModerator, and fix toast/auth
 
 1.0.125 — 2026-11-12
 - Adoption of 3-tier documentation architecture, native markdown pill badges, and sanitization-proof markdown pipeline cards with zero raw HTML.
-
-1.0.124 — 2026-11-12
-- Adoption of 3-tier documentation architecture, button-sized badges, and zero-squish responsive markdown pipeline cards.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/sticky-pro/TERMS.md)

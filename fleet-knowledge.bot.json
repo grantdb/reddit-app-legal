@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T12:48:42.227Z",
+  "generatedAt": "2026-12-04T16:45:52.531Z",
   "subreddit": "grantdb",
   "apps": [
     {
@@ -111,15 +111,17 @@
         "redis": true,
         "http": false,
         "scheduler": true,
-        "customPost": true
+        "customPost": false
       },
       "triggers": [
-        "CommentSubmit",
         "PostSubmit",
-        "PostCreate"
+        "PostCreate",
+        "CommentSubmit",
+        "CommentCreate"
       ],
       "menuItems": [
-        "Sticky Pro"
+        "Sticky Pro: Post Sticky",
+        "Sticky Pro: Remove Sticky"
       ],
       "settingsCount": 16,
       "links": {
@@ -134,7 +136,7 @@
         "troubleshooting": "Check the Sticky-Pro troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-11-11"
+      "lastUpdated": "2026-12-04"
     },
     {
       "appId": "canucknews-bot",
@@ -2998,6 +3000,7 @@
         "PostCreate",
         "PostUpdate",
         "CommentSubmit",
+        "CommentCreate",
         "ModAction",
         "AppInstall",
         "AppUpgrade"
@@ -3016,7 +3019,7 @@
         "troubleshooting": "Check the Mod360 Pro troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-02"
+      "lastUpdated": "2026-12-04"
     },
     {
       "appId": "queueclue",
