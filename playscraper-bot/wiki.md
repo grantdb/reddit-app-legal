@@ -3,7 +3,7 @@
 # Playscraper Bot
 
 Category: Metadata  
-Version: v1.0.158  
+Version: v1.0.159  
 Visibility: Unlisted  
 Summary: AI-powered metadata extraction via Gemini 2.5. Eligibility-first processing with configurable delay. Security-hardened moderator gates.
 
@@ -42,6 +42,7 @@ Subreddit moderators configure the app in Mod Tools -> App Settings.
 - skipIfRemoved: Skip if Post is Removed (boolean, default: true). If the post is removed by the time the bot checks, skip processing entirely.
 - skipIfFiltered: Skip if Post is Filtered (In Modqueue) (boolean, default: true). If the post is filtered (awaiting mod approval) when the bot checks, skip processing.
 - skipIfSpam: Skip if Post is Marked as Spam (boolean, default: true). If the post is marked as spam when the bot checks, skip processing.
+- processOnModApprove: Check Approved Posts for Missing Comment (boolean, default: true). When a moderator approves a post (including posts released from the Needs Review queue), verify whether the bot has commented and scan the post if not.
 
 ## Automation Capabilities
 - Submits Automated Comments: Yes — Posts automated comments on target submissions.
@@ -67,14 +68,15 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+1.0.159 — 2026-12-04
+- Fix ModAction post approval trigger (match approvelink), verify live bot comment existence on approved Needs Review posts, clear stale processed markers, add 30s dedup lock and processOnModApprove setting
+- Fix `ModAction` trigger to match Reddit's `approvelink` post approval action (instead of `'approve'`), verify whether a live non-removed bot comment exists on approved posts (including posts released from the Needs Review queue), clear stale `processed:` markers when missing, add a 30s dedup lock, respect `automation_mode`, and expose the `processOnModApprove` setting toggle
+
 1.0.158 — 2026-11-30
 - Fix Gemini HTTP 429 rate-limit bursts by skipping Gemini when HTML/JSON-LD already extracted core fields, gating Google Search grounding to empty-HTML fallback only, trimming HTML context to 12k chars, and escalating 429 cooldown (60s -> 5m -> 15m)
 
 1.0.157 — 2026-11-24
 - Fail fast on Gemini HTTP 429 with immediate Redis cooldown to prevent Devvit job timeouts, fix Play Store downloads HTML regex, and merge HTML-extracted IAP status
-
-1.0.156 — 2026-11-18
-- Migrate Gemini model to gemini-3.5-flash-lite, remove retired 1.5/2.0-flash fallbacks, prevent 429 egress bursting with backoff/cooldown, and fix percent-decoding on literal % characters
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/playscraper-bot/TERMS.md)

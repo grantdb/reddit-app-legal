@@ -24,7 +24,7 @@
   "malp-scout": "a143b1f2d1aee32c",
   "mod-snapshot": "3c2d57854e202a4b",
   "pinned-menuboard": "74db911c43841a89",
-  "playscraper-bot": "a08043e8a5a2ce1c",
+  "playscraper-bot": "b4c848947ebbd0c0",
   "post-title-check": "ffb0ad51a35a9e41",
   "queue-guard": "80cf6fcada0bf6ce",
   "rate-guard": "bd1c3ab01eff84b6",
@@ -53,5 +53,5 @@
   "logscan": "83bc1cb5c7b0abd1",
   "postlimiter": "0f9110b80ebfb0a0",
   "modconnect": "e761580986248582",
-  "bot_knowledge": "c2c518b281317977"
+  "bot_knowledge": "3c6b21a84aadacd7"
 }

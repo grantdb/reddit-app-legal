@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T01:36:46.258Z",
+  "generatedAt": "2026-12-04T02:33:05.422Z",
   "subreddit": "grantdb",
   "apps": [
     {
@@ -247,7 +247,7 @@
         "Playscraper Bot: Enter App Link",
         "Playscraper Bot: Scan Post"
       ],
-      "settingsCount": 10,
+      "settingsCount": 11,
       "links": {
         "readme": "https://www.reddit.com/r/grantdb/wiki/playscraper-bot",
         "wiki": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/playscraper-bot",
@@ -260,7 +260,7 @@
         "troubleshooting": "Check the Playscraper Bot troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-11-16"
+      "lastUpdated": "2026-12-04"
     },
     {
       "appId": "screen-shot-bot",
