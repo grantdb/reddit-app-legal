@@ -3,7 +3,7 @@
 # PostLimiter
 
 Category: Moderation  
-Version: v0.0.5  
+Version: v0.0.6  
 Visibility: Unlisted  
 Summary: Configurable independent per-user, per-subject rolling post quota engine for Reddit moderators.
 
@@ -125,13 +125,18 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Settings size limit: `additionalSubjectsJson` supports up to 16,384 bytes and 50 subject rules.
 
 ## Version History
+0.0.6 — 2026-12-04
+- Fix approvelink restoring topicSignature & overallUserPost, skip [Removed by Reddit] titles, scrub user content on PostDelete, add 24h-throttled cleanup job bootstrap, and apply zero-PII/quiet log hygiene
+- Fix `approvelink` lifecycle handler to restore auto-topic signature (`topicSignature`) and overall cap slot (`overallUserPost`) when a previously removed post is approved inside its rolling window
+- Skip Reddit-removed placeholder titles (`[Removed by Reddit]`, `[deleted by user]`) so pre-filtered posts are not counted against user quotas
+- Scrub deleted post titles and URLs from Redis on `PostDelete` for Reddit User Content Deletion compliance
+- Add 24-hour Redis-throttled lazy bootstrap for the 6-hour scheduled cleanup job on Pure Blocks installs
+- Redact raw author/moderator usernames from routine console logs and quiet duplicate `PostCreate` skip logs
+
 0.0.5 — 2026-11-24
 - Add Filter + Comment (filter_comment) and Filter Only (filter) actions and make filter_comment the default across all PostLimiter removal/exceed actions
 
 0.0.4 — 2026-11-24
-- Initial unlisted release: zero-config auto-topic quotas, max overall posts per user, per-type removal messages, per-flair and custom subject rules, lifecycle handling, and moderator operations hub.
-
-0.0.3 — 2026-11-24
 - Initial unlisted release: zero-config auto-topic quotas, max overall posts per user, per-type removal messages, per-flair and custom subject rules, lifecycle handling, and moderator operations hub.
 
 ## Links
