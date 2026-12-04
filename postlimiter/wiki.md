@@ -3,7 +3,7 @@
 # PostLimiter
 
 Category: Moderation  
-Version: v0.0.6  
+Version: v0.0.7  
 Visibility: Unlisted  
 Summary: Configurable independent per-user, per-subject rolling post quota engine for Reddit moderators.
 
@@ -94,7 +94,7 @@ Subreddit moderators configure the app in Mod Tools -> App Settings.
 
 ## Automation Capabilities
 - Submits Automated Comments: Yes — Posts automated comments on target submissions.
-- Attaches Removal Notes: No — Does not attach removal notes.
+- Attaches Removal Notes: Yes — Attaches removal notes.
 - Approves Content: No — Does not approve content.
 - Removes or Filters Content: Yes — Removes or filters non-compliant submissions.
 - Dispatches Modmail Alerts: Yes — Sends modmail notifications.
@@ -125,6 +125,9 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Settings size limit: `additionalSubjectsJson` supports up to 16,384 bytes and 50 subject rules.
 
 ## Version History
+0.0.7 — 2026-12-04
+- Attach visible PostLimiter removal notes (post.addRemovalNote) on all filter/remove actions for the Removed Queue, and add 60s PostDelete tombstone guard against early PostDelete-before-PostSubmit races
+
 0.0.6 — 2026-12-04
 - Fix approvelink restoring topicSignature & overallUserPost, skip [Removed by Reddit] titles, scrub user content on PostDelete, add 24h-throttled cleanup job bootstrap, and apply zero-PII/quiet log hygiene
 - Fix `approvelink` lifecycle handler to restore auto-topic signature (`topicSignature`) and overall cap slot (`overallUserPost`) when a previously removed post is approved inside its rolling window
@@ -135,9 +138,6 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 
 0.0.5 — 2026-11-24
 - Add Filter + Comment (filter_comment) and Filter Only (filter) actions and make filter_comment the default across all PostLimiter removal/exceed actions
-
-0.0.4 — 2026-11-24
-- Initial unlisted release: zero-config auto-topic quotas, max overall posts per user, per-type removal messages, per-flair and custom subject rules, lifecycle handling, and moderator operations hub.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/postlimiter/TERMS.md)
