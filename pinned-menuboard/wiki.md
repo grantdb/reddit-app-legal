@@ -3,7 +3,7 @@
 # Pinned Menuboard
 
 Category: Moderation  
-Version: v0.0.89  
+Version: v0.0.90  
 Visibility: Public  
 Summary: Centralized interactive showcase for featured community posts, threads, and resources with custom thumbnails and themes.
 
@@ -53,14 +53,18 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.90 — 2026-12-04
+- Modernize inline-only webview UI with adaptive 1-6 card layout (max 6 showing per page, 12 total slots), smart category pills, skeleton shimmer loader, single header pager, 5 Accent Color presets, refreshed Customize modal without nested scroll traps, maxSlots post-trim sync, and quiet routine /api/init logs
+- Modernize inline-only webview UI with adaptive 1-6 card layout (up to 6 visible per page, up to 12 total slots across 2 pages), zero-scroll tall-card fit, and single compact header pagination pill
+- Add smart category pills (`GAME`, `GUIDE`, `UPDATE`, `DISCUSSION`, `RESOURCE`, `FEATURED`), skeleton shimmer loader, keyboard/focus accessibility, and `prefers-reduced-motion` compliance
+- Refresh Customize modal with segmented tabs, modern toggle switch, single canonical scroller (removing nested list scroll & legacy scroll buttons), and 5 Accent Color presets (Blue, Emerald, Amber, Violet, Crimson)
+- Return trimmed `posts` from `/api/settings` when `maxSlots` is reduced and quiet routine `/api/init` fast-cache logs
+
 0.0.89 — 2026-11-16
 - Enforce mod & cross-subreddit checks on menu/manage handlers, make withRedisLock atomic, remove stack trace leak & emoji, scope client cache, and align README
 
 0.0.88 — 2026-11-09
 - Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.
-
-0.0.87 — 2026-10-28
-- Standard fleet synchronization and maintenance.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/pinned-menuboard/TERMS.md)

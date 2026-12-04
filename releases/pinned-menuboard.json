@@ -1,16 +1,16 @@
 {
   "slug": "pinned-menuboard",
   "title": "Pinned Menuboard",
-  "version": "0.0.89",
-  "date": "2026-11-16",
+  "version": "0.0.90",
+  "date": "2026-12-04",
   "category": "Moderation",
   "description": "Centralized interactive showcase for featured community posts, threads, and resources with custom thumbnails and themes.",
   "visibility": "Public",
-  "notes": "- Enforce mod & cross-subreddit checks on menu/manage handlers, make withRedisLock atomic, remove stack trace leak & emoji, scope client cache, and align README",
-  "postTitle": "[App Update] Pinned Menuboard v0.0.89 Released",
-  "postBody": "# Pinned Menuboard v0.0.89 is Now Available\n\n> **Centralized interactive showcase for featured community posts, threads, and resources with custom thumbnails and themes.**\n\n---\n\n### What's New in v0.0.89\n- Enforce mod & cross-subreddit checks on menu/manage handlers, make withRedisLock atomic, remove stack trace leak & emoji, scope client cache, and align README\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/pinned-menuboard)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/pinned-menuboard)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Pinned Menuboard** and click **Update** (or verify it displays `v0.0.89`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
+  "notes": "- Modernize inline-only webview UI with adaptive 1-6 card layout (max 6 showing per page, 12 total slots), smart category pills, skeleton shimmer loader, single header pager, 5 Accent Color presets, refreshed Customize modal without nested scroll traps, maxSlots post-trim sync, and quiet routine /api/init logs",
+  "postTitle": "[App Update] Pinned Menuboard v0.0.90 Released",
+  "postBody": "# Pinned Menuboard v0.0.90 is Now Available\n\n> **Centralized interactive showcase for featured community posts, threads, and resources with custom thumbnails and themes.**\n\n---\n\n### What's New in v0.0.90\n- Modernize inline-only webview UI with adaptive 1-6 card layout (max 6 showing per page, 12 total slots), smart category pills, skeleton shimmer loader, single header pager, 5 Accent Color presets, refreshed Customize modal without nested scroll traps, maxSlots post-trim sync, and quiet routine /api/init logs\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/pinned-menuboard)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/pinned-menuboard)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Pinned Menuboard** and click **Update** (or verify it displays `v0.0.90`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
   "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/pinned-menuboard",
   "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/pinned-menuboard-flowchart.png",
   "directoryUrl": "https://developers.reddit.com/apps/pinned-menuboard",
-  "generatedAt": "2026-11-16T19:27:53.132Z"
+  "generatedAt": "2026-12-04T00:19:09.936Z"
 }
