@@ -2,7 +2,7 @@
 <h1>Piracy Guard</h1>
 
 <p>Category: Moderation<br>
-Version: v0.0.6<br>
+Version: v0.0.7<br>
 Visibility: Unlisted<br>
 Summary: Configurable piracy-content moderation filters for Reddit communities.</p>
 
@@ -19,7 +19,9 @@ Summary: Configurable piracy-content moderation filters for Reddit communities.<
 <h3>Event Triggers</h3>
 <ul>
 <li>PostSubmit: Delivered by Reddit event router to endpoint /internal/on-post-submit.</li>
+<li>PostCreate: Delivered by Reddit event router to endpoint /internal/on-post-create.</li>
 <li>CommentSubmit: Delivered by Reddit event router to endpoint /internal/on-comment-submit.</li>
+<li>CommentCreate: Delivered by Reddit event router to endpoint /internal/on-comment-create.</li>
 <li>AppInstall: Delivered by Reddit event router to endpoint /internal/on-app-install.</li>
 <li>AppUpgrade: Delivered by Reddit event router to endpoint /internal/on-app-install.</li>
 </ul>
@@ -55,7 +57,7 @@ Summary: Configurable piracy-content moderation filters for Reddit communities.<
 <h2>Automation Capabilities</h2>
 <ul>
 <li>Submits Automated Comments: No — Does not submit automated comments.</li>
-<li>Attaches Removal Notes: No — Does not attach removal notes.</li>
+<li>Attaches Removal Notes: Yes — Attaches removal notes when taking moderation action.</li>
 <li>Approves Content: Yes — Automatically approves eligible content.</li>
 <li>Removes or Filters Content: Yes — Removes or filters non-compliant submissions.</li>
 <li>Dispatches Modmail Alerts: No — Does not send modmail notifications.</li>
@@ -84,12 +86,12 @@ Summary: Configurable piracy-content moderation filters for Reddit communities.<
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.7 — 2026-12-04<br>
+Add combined onPostCreate/onCommentCreate triggers behind atomic Redis SET NX lock, skip Reddit placeholder titles, and add zero-PII scan logging</p>
 <p>0.0.6 — 2026-11-26<br>
 Move all core settings (enforcement mode, confidence, scan scope, allowlists) into Webview Control Center backed by Redis, remove legacy Devvit.addSettings registration, unify inline and expanded status badges, bypass stale dashboard cache, and quiet non-mod /api/dashboard log spam</p>
 <p>0.0.5 — 2026-11-09<br>
 Fix TypeError: Invalid URL in UIClient.navigateTo on relative permalink and remove Devvit SDK Limitations Encountered from README.</p>
-<p>0.0.4 — 2026-11-09<br>
-Fix @devvit/web/server Redis camelCase hash methods, remove Phase 5 Roadmap from README, and implement zero-scroll inline status page with Expanded Mode routing for all settings and interactions.</p>
 
 <h2>Links</h2>
 <ul>

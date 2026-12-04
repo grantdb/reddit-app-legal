@@ -3,7 +3,7 @@
 # Piracy Guard
 
 Category: Moderation  
-Version: v0.0.6  
+Version: v0.0.7  
 Visibility: Unlisted  
 Summary: Configurable piracy-content moderation filters for Reddit communities.
 
@@ -47,7 +47,7 @@ Subreddit moderators configure the app in Mod Tools -> App Settings.
 
 ## Automation Capabilities
 - Submits Automated Comments: No — Does not submit automated comments.
-- Attaches Removal Notes: No — Does not attach removal notes.
+- Attaches Removal Notes: Yes — Attaches removal notes.
 - Approves Content: Yes — Approves content.
 - Removes or Filters Content: Yes — Removes or filters non-compliant submissions.
 - Dispatches Modmail Alerts: No — Does not send modmail notifications.
@@ -70,14 +70,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.7 — 2026-12-04
+- Add combined onPostCreate/onCommentCreate triggers behind atomic Redis SET NX lock, skip Reddit placeholder titles, and add zero-PII scan logging
+
 0.0.6 — 2026-11-26
 - Move all core settings (enforcement mode, confidence, scan scope, allowlists) into Webview Control Center backed by Redis, remove legacy Devvit.addSettings registration, unify inline and expanded status badges, bypass stale dashboard cache, and quiet non-mod /api/dashboard log spam
 
 0.0.5 — 2026-11-09
 - Fix TypeError: Invalid URL in UIClient.navigateTo on relative permalink and remove Devvit SDK Limitations Encountered from README.
-
-0.0.4 — 2026-11-09
-- Fix @devvit/web/server Redis camelCase hash methods, remove Phase 5 Roadmap from README, and implement zero-scroll inline status page with Expanded Mode routing for all settings and interactions.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/piracy-guard/TERMS.md)
