@@ -3,7 +3,7 @@
 # DomainGuard
 
 Category: Security  
-Version: v0.0.175  
+Version: v0.0.176  
 Visibility: Unlisted  
 Summary: Professional URL and domain moderation engine with singleton architecture and hardened API gates.
 
@@ -38,7 +38,7 @@ Subreddit moderators configure the app in Mod Tools -> App Settings.
 
 ## Automation Capabilities
 - Submits Automated Comments: Yes — Posts automated comments on target submissions.
-- Attaches Removal Notes: No — Does not attach removal notes.
+- Attaches Removal Notes: Yes — Attaches removal notes.
 - Approves Content: Yes — Approves content.
 - Removes or Filters Content: Yes — Removes or filters non-compliant submissions.
 - Dispatches Modmail Alerts: Yes — Sends modmail notifications.
@@ -62,14 +62,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.176 — 2026-12-04
+- Queue Attribution Standard: attach visible DomainGuard removal notes (addRemovalNote) and attributed filter/report reasons on all moderation actions
+
 0.0.175 — 2026-11-26
 - Add Silent Temp Remove (temp_remove) action with restricted-link ModNote and edit-recheck tracking, route cleaned posts to Needs Review queue as 'Restricted link removed - needs review' when auto-approve is off, add fine-grained lifecycle settings (cleanRecheckAction, cleanReviewModNote, addModNoteOnAction, cleanupNotificationOnClean, unlockOnClean, autoRemoveOnExpire, alwaysAllowedDomains), enforce rule.enabled and per-rule dryRun, and guard dashboard self-heal
 
 0.0.174 — 2026-11-22
 - Add configurable minutes/hours Time Between Checks with Devvit Web scheduler task registration, ignore self-triggered filter spamlink modactions, add subreddit modmail fallback for DM-restricted users, and omit SPAM_WARNING label on non-spam removals
-
-0.0.173 — 2026-11-18
-- Guarantee approved and auto-approved posts are never marked as spam, fix comment triggers evaluating parent post, remove duplicate post menu launcher, and retry transient gRPC 500 on mod check
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/domain-guard/TERMS.md)
