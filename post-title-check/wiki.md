@@ -3,7 +3,7 @@
 # Post Title Check
 
 Category: Validation  
-Version: v0.0.92  
+Version: v0.0.93  
 Visibility: Public  
 Summary: Real-time title validation against community guidelines. Now with support for customizable removal reasons per rule.
 
@@ -47,7 +47,7 @@ Subreddit moderators configure the app in Mod Tools -> App Settings.
 
 ## Automation Capabilities
 - Submits Automated Comments: Yes — Posts automated comments on target submissions.
-- Attaches Removal Notes: No — Does not attach removal notes.
+- Attaches Removal Notes: Yes — Attaches removal notes.
 - Approves Content: No — Does not approve content.
 - Removes or Filters Content: Yes — Removes or filters non-compliant submissions.
 - Dispatches Modmail Alerts: No — Does not send modmail notifications.
@@ -69,14 +69,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.93 — 2026-12-05
+- Queue Attribution Standard: attach visible Post Title Check removal note (addRemovalNote) immediately after post removal
+
 0.0.92 — 2026-11-16
 - Remove clipboard emoji, release lock on early exits, fail open on Redis lock error, use replaceAll, validate empty titles, and align README
 
 0.0.91 — 2026-11-11
 - Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.
-
-0.0.90 — 2026-10-26
-- Standard fleet synchronization and maintenance.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/post-title-check/TERMS.md)
