@@ -3,7 +3,7 @@
 # Mod360 Pro
 
 Category: Moderation  
-Version: v0.0.69  
+Version: v0.0.70  
 Visibility: Public  
 Summary: Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.
 
@@ -56,7 +56,7 @@ Subreddit moderators configure the app in Mod Tools -> App Settings.
 - pinToTop: Pin Comment to Top (Distinguish & Sticky) (boolean, default: true). Pin Comment to Top (Distinguish & Sticky)
 - lockComment: Lock Comment (Prevent Replies) (boolean, default: true). Lock Comment (Prevent Replies)
 - duration: Auto-Unsticky Expiration Timer (select, default: -). Automatically unpins and removes this sticky comment when duration expires.
-- mod360_unsticky_timer: All (${totalRules}) (devvit-internal, default: -). All (${totalRules})
+- mod360_unsticky_timer: Doxxing & PII Protection (all, default: -). Doxxing & PII Protection
 
 ## Automation Capabilities
 - Submits Automated Comments: Yes — Posts automated comments on target submissions.
@@ -84,6 +84,9 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.70 — 2026-12-06
+- Parity with suspended-remove: scan Needs Review (modqueue) and Spam queues on scheduler ticks, act on all suspended/inaccessible accounts per waiting and final settings with Mod360 Pro-prefixed [Orig: ...] attribution, and never auto-approve prior-filtered or spam items on recovery
+
 0.0.69 — 2026-12-04
 - Merge full 5-category Piracy Guard ruleset into mod360pro 1-Click Safety Preset Packs (featured in Rule & Safety Check and Words & Keywords)
 
@@ -93,10 +96,6 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Add lazy-loaded utility subtabs: Needs Review Inspector (`QueueClue`), atomic Redis `SET NX` Team Dispatch claims with `onModAction` auto-release (`Mod Dispatch`), batched Modmail Inbox cleanup (`Archive All MM`), and Queue Health & 24h-deduped archivable SLA alerts (`fleet-notices`)
 - Add Queue Alerts & Active Addons live summary card and unified clickable System Health + recommendations grid on the `Status & Health` page
 - Optimize server build (`node22` target + tree-shaking) and hot comment trigger (`panicDisabled` fast-path, parallel subreddit/config load, and zero-PII log hygiene)
-
-0.0.67 — 2026-12-04
-- Parity with postlimiter: preserve lightweight rate/flair/auto-topic key metadata on removelink/spamlink so approvelink restores refunded quota slots, skip [Removed by Reddit]/[deleted by user] placeholder titles in RateRuleEvaluator, and redact raw moderator usernames from routine ModAction logs
-- Parity with postlimiter: preserve lightweight rate/flair/auto-topic key metadata on `removelink`/`spamlink` so `approvelink` restores refunded quota slots (`SlidingWindowRateLimiter.restoreSubmission`), skip `[Removed by Reddit]` / `[deleted by user]` placeholder titles in `RateRuleEvaluator`, and redact raw moderator usernames from routine `ModAction` logs
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/mod360pro/TERMS.md)
