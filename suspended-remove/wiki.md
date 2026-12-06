@@ -3,7 +3,7 @@
 # Suspended Remove
 
 Category: Security  
-Version: v1.0.103  
+Version: v1.0.104  
 Visibility: Public  
 Summary: High-precision account purification engine. Fleet-wide security infrastructure.
 
@@ -36,7 +36,7 @@ Subreddit moderators configure the app in Mod Tools -> App Settings.
 - duringWaitAction: What to do during the waiting window (select, default: filter_hide_waiting). Filter & Hide removes the item from public view and places it into the Needs Review / ModQueue queue during checks. Filter & Keep Public keeps the item visible to the public on the subreddit while keeping it in the Needs Review queue. Temporary Remove moves the item out of the review queue and into the removed queue while checks continue. Important: if the app approves a filtered or temporarily removed item later, Reddit may not run AutoModerator and other moderation checks on it again like a brand-new post or comment.
 - addDuringWaitNote: Add mod note to item during waiting window (boolean, default: true). Adds the waiting-period note to the item when the waiting action is applied. Turn this off if you do not want a note on the item during the checking period.
 - duringWaitReason: Waiting-period mod note text (string, default: [WAITING] Suspended account recheck pending.). This note is added to the item when the waiting-period action is applied. The default starts with [WAITING] so moderators can quickly see that this item is already being tracked and does not need manual action yet.
-- approveRecoveredTempRemovals: Auto-approve if account recovers (hidden/temp-removed items) (boolean, default: true). If a later check shows the account is accessible again, the app will automatically approve items that ONLY this app hid via "Filter & Hide" or removed via "Temp Remove". Items filtered into Needs Review by Reddit or AutoModerator keep their original reason during waiting and recovery (NEVER auto-approved), and follow your configured Final Action settings once the account is confirmed suspended. Items already removed by a human moderator or Reddit admin takedown are always left completely untouched. When turned off (or in "Filter & Keep Public" mode), items held by Suspended Remove receive a [CHECK COMPLETE] Ready for Review label. Note: approving an item may not re-run AutoModerator or other moderation checks the same way a brand-new submission would.
+- approveRecoveredTempRemovals: Auto-approve if account recovers (hidden/temp-removed items) (boolean, default: true). If a later check shows the account is accessible again, the app will automatically approve items that ONLY this app hid via "Filter & Hide" or removed via "Temp Remove". Items already filtered into Needs Review or Spam by Reddit, AutoModerator, or another app/moderator follow your configured Waiting and Final Action settings while preserving the original reason ([Orig: ...]), and are NEVER auto-approved on recovery. Reddit admin/legal takedowns are always left untouched. When turned off (or in "Filter & Keep Public" mode), items held by Suspended Remove receive a [CHECK COMPLETE] Ready for Review label. Note: approving an item may not re-run AutoModerator or other moderation checks the same way a brand-new submission would.
 - returnRecoveredToNeedsReview: Return recovered items to Needs Review (when Auto-approve is off) (boolean, default: false). Used when "Auto-approve if account recovers" above is turned OFF. If a later check shows the account is accessible again, moves temp-removed or hidden items into Needs Review (via filter) with a [CHECK COMPLETE] Ready for Review mod note so a moderator can review and approve them manually.
 - finalAction: Final action after threshold (select, default: remove). This is the preferred setting. Remove is recommended for most subreddits because it does not add spam signals to accounts that may be temporarily suspended by mistake. If both this and the deprecated setting below are configured, this setting is used first.
 - markAsSpam: [Deprecated] Mark final removal as spam (boolean, default: false). This older setting is still shown for compatibility with existing installs. Use "Final action after threshold" above for new setup. If both are set, the new setting is used first.
@@ -76,6 +76,9 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+1.0.104 — 2026-12-06
+- Act on all suspended/inaccessible accounts in Needs Review (modqueue) and Spam queues regardless of prior filter status: follow waiting and final action settings, attach app-prefixed removal/temp-remove notes preserving [Orig: ...], and never auto-approve prior-filtered or spam items on recovery
+
 1.0.103 — 2026-12-03
 - Analyze Needs Review (modqueue) items filtered by Reddit/AutoModerator: preserve original reason during waiting/recovery, apply configured finalAction settings with [Orig: ...] modNote prefix once confirmed suspended, keep human-mod/admin/spam-queue items untouched (including gating userNote/historicalCleanup), and fast-path cached suspended users in scanModqueueJob
 - Distinguish Needs Review (`modqueue`) automated filters (Reddit/AutoModerator) from human-mod/admin removals and spam-queue-only items via `priorRemovalKind`, `sourceQueue`, and `originalReason`
@@ -85,9 +88,6 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 
 1.0.102 — 2026-12-02
 - Leave priorRemovedByOther items untouched at final stage and historical cleanup (no remove/note); deduplicate getPostById/getCommentById with 20s scheduler time-budget guard; fix SubmitScan double-wait (8h->4h) and honor confirmChecks; preload pending_queue, parallelize Part 1 Redis checks, and quiet idle 5m cron logs
-
-1.0.101 — 2026-11-30
-- Add opt-in Live Submit Scanning (PostSubmit and CommentSubmit toggles defaulting to false) with 1h active-user Redis cache fast-path, 15s dedup, non-interference on prior Reddit/AutoMod removals, and immediate waiting-stage hold
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/suspended-remove/TERMS.md)
