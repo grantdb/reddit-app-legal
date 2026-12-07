@@ -3,7 +3,7 @@
 # Suspended Remove
 
 Category: Security  
-Version: v1.0.104  
+Version: v1.0.105  
 Visibility: Public  
 Summary: High-precision account purification engine. Fleet-wide security infrastructure.
 
@@ -19,7 +19,7 @@ High-precision account purification engine. Fleet-wide security infrastructure.
 
 ## Triggers and Activation
 ### Menu Actions
-- GuardHub: Suspended Remove Queue & Scan: View items waiting for recheck and optionally run an immediate modqueue scan (Location: subreddit)
+- Suspended Remove: Waiting Queue & Scan: View items waiting for recheck and optionally run an immediate modqueue scan (Location: subreddit)
 
 ### Custom Post Types and Entrypoints
 - Features interactive custom post UI or Block views rendered natively on Reddit. (Entrypoint: src/main.ts)
@@ -42,15 +42,25 @@ Subreddit moderators configure the app in Mod Tools -> App Settings.
 - markAsSpam: [Deprecated] Mark final removal as spam (boolean, default: false). This older setting is still shown for compatibility with existing installs. Use "Final action after threshold" above for new setup. If both are set, the new setting is used first.
 - addFinalNote: Add mod note to item on final action (boolean, default: true). Adds the final-action note to the item when it is removed. Turn this off if you do not want a note on the item at removal time.
 - finalReason: Final-action mod note text (string, default: Suspended account content removed — account inaccessible at time of removal.). This note is added to the item when the final action is applied.
+- lockRemovedPosts: Lock removed posts on final action (boolean, default: false). When enabled, locks posts when the final removal action is applied so no new comments can be added. Does not lock comments.
+- postRemovalComment: Post a removal reason comment on final action (boolean, default: false). When enabled, posts a removal reason comment on the removed item when final removal fires.
+- removalCommentScope: Apply removal comment to (select, default: posts_only). Choose whether to post the removal reason comment on removed posts only, or on both removed posts and removed comments.
+- removalCommentPriorGuard: When item was already filtered or removed by another system (select, default: skip_other_mod_or_app). Controls whether to post a removal comment when the item was already filtered or removed before Suspended Remove acted. Skipping other mod/app removals prevents double-commenting.
+- stickyRemovalComment: Distinguish and sticky removal comment (posts) (boolean, default: true). Distinguishes the removal comment as a moderator reply and pins it to the top of removed posts. Replies on removed comments are distinguished as moderator replies.
+- lockRemovalComment: Lock the removal comment (boolean, default: true). Locks the removal reason comment so users cannot reply to it.
+- removalCommentText: Removal reason message (paragraph, default: Your {itemType} in r/{subreddit} was automatically removed by Suspended Remove because the account u/{author} appears to be suspended or shadowbanned.
+
+If you believe this was a mistake, please check your account status at https://www.reddit.com/appeal and contact the moderators once your account is accessible again.). Message posted on final removal. Supported placeholders: {author}, {subreddit}, {itemType}.
 - addUserNote: Add mod note to user on final action (boolean, default: true). Adds a note to the user's mod history when the final action fires. Only runs once, at final action time. Does not run during the waiting period.
 - userNoteLabel: User note label (select, default: AUTO). Badge shown on the mod note in the user's profile. Match final action omits spam labels on normal removals and applies Spam Warning only when final action is Remove as spam.
 - userNoteText: User note text (string, default: Account is suspended or shadowbanned. Item automatically removed.). User note text
 - removeHistoricalPosts: Remove historical posts from suspended accounts (boolean, default: false). When enabled, when an account reaches final action and is confirmed suspended, the app searches the subreddit to go back in time and remove previous posts submitted by that user. Default: Disabled.
 - historicalPostLimit: Maximum historical posts to remove per user (number, default: 10). Maximum number of past posts by this suspended author to search and remove in one pass (1–25). Default: 10.
+- lockHistoricalPosts: Lock removed historical posts (boolean, default: false). When enabled alongside historical post cleanup, also locks past posts removed from confirmed suspended accounts. Default: Disabled.
 - legalDocs: Terms & Privacy (string, default: See help text for official documentation links.). legal.legal_docs_url
 
 ## Automation Capabilities
-- Submits Automated Comments: No — Does not submit automated comments.
+- Submits Automated Comments: Yes — Posts automated comments on target submissions.
 - Attaches Removal Notes: Yes — Attaches removal notes.
 - Approves Content: Yes — Approves content.
 - Removes or Filters Content: Yes — Removes or filters non-compliant submissions.
@@ -65,7 +75,7 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 
 ## Setup and Usage
 - Install: Add Suspended Remove to your subreddit through the Reddit App Directory.
-- Configure Pipeline: Open Mod Tools > App Settings > Suspended Remove.
+- Configure Pipeline: Open Mod Tools > Installed Apps > Suspended Remove.
 - Choose Waiting Mode: Select your preferred waiting-stage action (*Filter & Hide* recommended).
 - Historical Cleanup (Optional)**: Enable "Remove historical posts from suspended accounts" if you wish to purge older submissions from suspended users.
 - Save: Background queue scanning activates immediately with zero manual maintenance.
@@ -76,6 +86,9 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+1.0.105 — 2026-12-07
+- Add optional user-facing removal reason comment (distinguished/stickied/locked, scope & prior-removal guard, customizable template), optional post locking on final action and historical cleanup, fix GuardHub menu label, attributed historical/check-complete notes, atomic submit dedup, and README pipeline accuracy
+
 1.0.104 — 2026-12-06
 - Act on all suspended/inaccessible accounts in Needs Review (modqueue) and Spam queues regardless of prior filter status: follow waiting and final action settings, attach app-prefixed removal/temp-remove notes preserving [Orig: ...], and never auto-approve prior-filtered or spam items on recovery
 
@@ -85,9 +98,6 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Preserve original filter reason during waiting and recovery stages for Needs Review items, and execute configured Final Action settings (`finalAction`, `addFinalNote` with `[Orig: ...]` prefix, `addUserNote`, `removeHistoricalPosts`) once the author is confirmed suspended
 - Gate `addUserNote` and `removeHistoricalPosts` so skipped human-mod/admin/spam-queue items remain completely untouched
 - Fast-path cached suspended users in `scanModqueueJob` instead of skipping repeat items for 24h, clean up contradictory waiting-stage logs, and remove dead `shouldReturnPriorRemovedToQueue` variable
-
-1.0.102 — 2026-12-02
-- Leave priorRemovedByOther items untouched at final stage and historical cleanup (no remove/note); deduplicate getPostById/getCommentById with 20s scheduler time-budget guard; fix SubmitScan double-wait (8h->4h) and honor confirmChecks; preload pending_queue, parallelize Part 1 Redis checks, and quiet idle 5m cron logs
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/suspended-remove/TERMS.md)

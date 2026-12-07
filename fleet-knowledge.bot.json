@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T16:45:52.531Z",
+  "generatedAt": "2026-12-07T14:07:05.441Z",
   "subreddit": "grantdb",
   "apps": [
     {
@@ -21,7 +21,7 @@
       ],
       "setupSteps": [
         "Install: Add Suspended Remove to your subreddit through the Reddit App Directory.",
-        "Configure Pipeline: Open Mod Tools > App Settings > Suspended Remove.",
+        "Configure Pipeline: Open Mod Tools > Installed Apps > Suspended Remove.",
         "Choose Waiting Mode: Select your preferred waiting-stage action (*Filter & Hide* recommended).",
         "Historical Cleanup (Optional)**: Enable \"Remove historical posts from suspended accounts\" if you wish to purge older submissions from suspended users.",
         "Save: Background queue scanning activates immediately with zero manual maintenance."
@@ -53,9 +53,9 @@
         "AppUpgrade"
       ],
       "menuItems": [
-        "GuardHub: Suspended Remove Queue & Scan"
+        "Suspended Remove: Waiting Queue & Scan"
       ],
-      "settingsCount": 21,
+      "settingsCount": 29,
       "links": {
         "readme": "https://www.reddit.com/r/grantdb/wiki/suspended-remove",
         "wiki": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/suspended-remove",
@@ -68,7 +68,7 @@
         "troubleshooting": "Check the Suspended Remove troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-11-30"
+      "lastUpdated": "2026-12-07"
     },
     {
       "appId": "sticky-pro",

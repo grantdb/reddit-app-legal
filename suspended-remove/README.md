@@ -13,7 +13,8 @@ Suspended Remove safely clears content left behind by suspended, deleted, or sha
 - **Two-stage verification**: Hold suspected items during a configurable confirmation window (`confirmChecks >= 2`) before applying permanent removal.
 - **Three waiting-stage modes**: Choose between Filter & Hide, Filter & Keep Public, or Temporary Remove.
 - **Automated account recovery**: Automatically restore and approve content if an account becomes accessible again.
-- **Historical Post Cleanup**: Optionally search the subreddit and go back in time to remove past posts from confirmed suspended users.
+- **Historical Post Cleanup**: Optionally search the subreddit and go back in time to remove (and optionally lock) past posts from confirmed suspended users.
+- **User Removal Reason & Post Locking**: Optionally post a moderator-distinguished (and stickied/locked) removal comment on final action with configurable scope and prior-removal guards, and optionally lock removed posts.
 - **Detailed Mod Notes**: Attach custom internal mod notes and user profile notes at every stage of the check.
 - **Background queue scanning**: Continuously scans posts and comments across modqueue and spam folders.
 - **Opt-in live submit scanning**: Optionally enable immediate author verification on `PostSubmit` and/or `CommentSubmit` (both start OFF by default in settings).
@@ -42,7 +43,7 @@ Suspended Remove safely clears content left behind by suspended, deleted, or sha
 
 ### 04 · Action, Purge or Recover
 > **Final enforcement or automatic recovery**
-> - If the account remains inaccessible after all scheduled checks, the configured final action executes (and Historical Cleanup runs if enabled), including for Needs Review items originally filtered by Reddit or AutoModerator (preserving the original filter reason in the final mod note); if the account recovers, items held only by Suspended Remove are automatically approved (or marked ready for review) while Reddit/AutoModerator-filtered items keep their original reason untouched. Items already removed by a human moderator, admin takedown, or already in the spam/removed queue are always left completely untouched.
+> - If the account remains inaccessible after all scheduled checks, the configured final action executes (along with optional user-facing removal comment, post lock, and Historical Cleanup), including for items originally filtered or removed by Reddit, AutoModerator, or another moderator/app (preserving the original reason in the final mod note); if the account recovers, items held only by Suspended Remove are automatically approved (or marked ready for review) while prior-filtered items keep their original reason untouched. Reddit admin/legal takedowns are always left completely untouched.
 
 ---
 
@@ -54,7 +55,9 @@ Suspended Remove safely clears content left behind by suspended, deleted, or sha
   - *Filter & Keep Public*: Keeps items visible on the subreddit while tracking them in Needs Review.
   - *Temporary Remove*: Moves items to the removed queue during multi-day checks.
 - **Automatic Account Recovery**: If an account is unsuspended or verified accessible on a subsequent check, Suspended Remove can automatically approve the item.
-- **Optional Historical Content Cleanup**: When enabled in Mod Settings, the app searches subreddit archives to remove past posts submitted by confirmed suspended authors.
+- **Optional User Removal Reason Comment**: Optionally post a distinguished, stickied, and locked removal reason comment on final action (Posts only or Posts & comments) with customizable `{author}`, `{subreddit}`, and `{itemType}` placeholders and a prior-removal guard to prevent double-commenting.
+- **Optional Post Locking**: Independently toggle locking removed posts on final action and locking removed historical posts.
+- **Optional Historical Content Cleanup**: When enabled in Mod Settings, the app searches subreddit archives to remove (and optionally lock) past posts submitted by confirmed suspended authors.
 - **Granular Mod Notes**: Independently toggle and customize internal mod notes attached during the waiting stage and final removal.
 - **Automated Retention Capping**: Items in the verification pipeline are automatically expired and pruned after 14 days.
 - **Native Settings Control**: Configure confirmation check counts, waiting modes, removal actions, and historical cleanup directly in Subreddit Mod Tools.
@@ -64,7 +67,7 @@ Suspended Remove safely clears content left behind by suspended, deleted, or sha
 ## Quick Setup
 
 1. **Install**: Add **Suspended Remove** to your subreddit through the Reddit App Directory.
-2. **Configure Pipeline**: Open **Mod Tools > App Settings > Suspended Remove**.
+2. **Configure Pipeline**: Open **Mod Tools > Installed Apps > Suspended Remove**.
 3. **Choose Waiting Mode**: Select your preferred waiting-stage action (*Filter & Hide* recommended).
 4. **Historical Cleanup (Optional)**: Enable "Remove historical posts from suspended accounts" if you wish to purge older submissions from suspended users.
 5. **Save**: Background queue scanning activates immediately with zero manual maintenance.

@@ -1,16 +1,16 @@
 {
   "slug": "suspended-remove",
   "title": "Suspended Remove",
-  "version": "1.0.104",
-  "date": "2026-12-06",
+  "version": "1.0.105",
+  "date": "2026-12-07",
   "category": "Security",
   "description": "High-precision account purification engine. Fleet-wide security infrastructure.",
   "visibility": "Public",
-  "notes": "- Act on all suspended/inaccessible accounts in Needs Review (modqueue) and Spam queues regardless of prior filter status: follow waiting and final action settings, attach app-prefixed removal/temp-remove notes preserving [Orig: ...], and never auto-approve prior-filtered or spam items on recovery",
-  "postTitle": "[App Update] Suspended Remove v1.0.104 Released",
-  "postBody": "# Suspended Remove v1.0.104 is Now Available\n\n> **High-precision account purification engine. Fleet-wide security infrastructure.**\n\n---\n\n### What's New in v1.0.104\n- Act on all suspended/inaccessible accounts in Needs Review (modqueue) and Spam queues regardless of prior filter status: follow waiting and final action settings, attach app-prefixed removal/temp-remove notes preserving [Orig: ...], and never auto-approve prior-filtered or spam items on recovery\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Security\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/suspended-remove)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/suspended-remove)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Suspended Remove** and click **Update** (or verify it displays `v1.0.104`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
+  "notes": "- Add optional user-facing removal reason comment (distinguished/stickied/locked, scope & prior-removal guard, customizable template), optional post locking on final action and historical cleanup, fix GuardHub menu label, attributed historical/check-complete notes, atomic submit dedup, and README pipeline accuracy",
+  "postTitle": "[App Update] Suspended Remove v1.0.105 Released",
+  "postBody": "# Suspended Remove v1.0.105 is Now Available\n\n> **High-precision account purification engine. Fleet-wide security infrastructure.**\n\n---\n\n### What's New in v1.0.105\n- Add optional user-facing removal reason comment (distinguished/stickied/locked, scope & prior-removal guard, customizable template), optional post locking on final action and historical cleanup, fix GuardHub menu label, attributed historical/check-complete notes, atomic submit dedup, and README pipeline accuracy\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Security\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/suspended-remove)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/suspended-remove)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Suspended Remove** and click **Update** (or verify it displays `v1.0.105`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
   "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/suspended-remove",
   "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/suspended-remove-flowchart.png",
   "directoryUrl": "https://developers.reddit.com/apps/suspended-remove",
-  "generatedAt": "2026-12-06T17:51:11.926Z"
+  "generatedAt": "2026-12-07T14:07:05.484Z"
 }
