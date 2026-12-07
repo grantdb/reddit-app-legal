@@ -1,16 +1,16 @@
 {
   "slug": "mod360pro",
   "title": "Mod360 Pro",
-  "version": "0.0.70",
-  "date": "2026-12-06",
+  "version": "0.0.71",
+  "date": "2026-12-07",
   "category": "Moderation",
   "description": "Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.",
   "visibility": "Public",
-  "notes": "- Parity with suspended-remove: scan Needs Review (modqueue) and Spam queues on scheduler ticks, act on all suspended/inaccessible accounts per waiting and final settings with Mod360 Pro-prefixed [Orig: ...] attribution, and never auto-approve prior-filtered or spam items on recovery",
-  "postTitle": "[App Update] Mod360 Pro v0.0.70 Released",
-  "postBody": "# Mod360 Pro v0.0.70 is Now Available\n\n> **Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.**\n\n---\n\n### What's New in v0.0.70\n- Parity with suspended-remove: scan Needs Review (modqueue) and Spam queues on scheduler ticks, act on all suspended/inaccessible accounts per waiting and final settings with Mod360 Pro-prefixed [Orig: ...] attribution, and never auto-approve prior-filtered or spam items on recovery\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/mod360pro)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/mod360pro)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Mod360 Pro** and click **Update** (or verify it displays `v0.0.70`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
+  "notes": "- Parity with suspended-remove: add optional user-facing removal reason comment (scope, prior-removal guard, sticky/lock comment, custom template) and optional post locking on final action and historical cleanup in Suspended Accounts",
+  "postTitle": "[App Update] Mod360 Pro v0.0.71 Released",
+  "postBody": "# Mod360 Pro v0.0.71 is Now Available\n\n> **Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.**\n\n---\n\n### What's New in v0.0.71\n- Parity with suspended-remove: add optional user-facing removal reason comment (scope, prior-removal guard, sticky/lock comment, custom template) and optional post locking on final action and historical cleanup in Suspended Accounts\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/mod360pro)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/mod360pro)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Mod360 Pro** and click **Update** (or verify it displays `v0.0.71`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
   "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/mod360pro",
   "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/mod360pro-flowchart.png",
   "directoryUrl": "https://developers.reddit.com/apps/mod360pro",
-  "generatedAt": "2026-12-06T17:55:21.169Z"
+  "generatedAt": "2026-12-07T14:09:00.829Z"
 }

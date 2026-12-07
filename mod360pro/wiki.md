@@ -3,7 +3,7 @@
 # Mod360 Pro
 
 Category: Moderation  
-Version: v0.0.70  
+Version: v0.0.71  
 Visibility: Public  
 Summary: Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.
 
@@ -84,18 +84,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.71 — 2026-12-07
+- Parity with suspended-remove: add optional user-facing removal reason comment (scope, prior-removal guard, sticky/lock comment, custom template) and optional post locking on final action and historical cleanup in Suspended Accounts
+
 0.0.70 — 2026-12-06
 - Parity with suspended-remove: scan Needs Review (modqueue) and Spam queues on scheduler ticks, act on all suspended/inaccessible accounts per waiting and final settings with Mod360 Pro-prefixed [Orig: ...] attribution, and never auto-approve prior-filtered or spam items on recovery
 
 0.0.69 — 2026-12-04
 - Merge full 5-category Piracy Guard ruleset into mod360pro 1-Click Safety Preset Packs (featured in Rule & Safety Check and Words & Keywords)
-
-0.0.68 — 2026-12-04
-- Add top-level Queue & Tools domain with opt-in lazy-loaded utility add-ons (Needs Review/QueueClue, Team Dispatch/Mod Dispatch, Modmail Cleanup/Archive All MM, Queue Health SLA alerts via fleet-notices, Companion Apps), plus node22 build tuning and trigger fast-path optimization
-- Add top-level Queue & Tools domain with 7 subtabs (`Needs Review`, `Team Dispatch`, `Held Posts`, `Reported Posts`, `Modmail Cleanup`, `Queue Health`, and `Spam Rescue`) and opt-in `addons` config (`queueClue`, `modDispatch`, `modmailCleanup`, `queueAlerts`, all disabled by default for zero overhead)
-- Add lazy-loaded utility subtabs: Needs Review Inspector (`QueueClue`), atomic Redis `SET NX` Team Dispatch claims with `onModAction` auto-release (`Mod Dispatch`), batched Modmail Inbox cleanup (`Archive All MM`), and Queue Health & 24h-deduped archivable SLA alerts (`fleet-notices`)
-- Add Queue Alerts & Active Addons live summary card and unified clickable System Health + recommendations grid on the `Status & Health` page
-- Optimize server build (`node22` target + tree-shaking) and hot comment trigger (`panicDisabled` fast-path, parallel subreddit/config load, and zero-PII log hygiene)
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/mod360pro/TERMS.md)
