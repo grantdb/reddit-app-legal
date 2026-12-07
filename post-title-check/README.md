@@ -13,8 +13,9 @@ Post Title Check ensures your subreddit feed stays readable, informative, and cl
 - **Enforce title requirements**: Mandate required category brackets (e.g. `[News]`, `[OC]`, `[Guide]`).
 - **Set minimum word counts**: Prevent lazy, vague titles like "Help" or "Look at this".
 - **Block clickbait phrases**: Automatically filter clickbait terms, spoilers, or prohibited phrases.
-- **Copy & Resubmit guidance**: Provide authors with their original text and clear instructions to fix formatting.
-- **Distinguished sticky notices**: Leave clear, public removal comments explaining community guidelines.
+- **Optional simple body check**: Validate minimum body character count, minimum body word count, and banned phrases on text posts (or all posts).
+- **Flexible exceptions**: Exempt moderators, approved users, specific user flair template IDs, or specific post flair template IDs.
+- **Optional locking & Copy & Resubmit**: Optionally lock removed posts and/or lock the app's distinguished sticky removal comment, while giving authors their original title and body to fix and resubmit.
 
 ---
 
@@ -27,14 +28,14 @@ Post Title Check ensures your subreddit feed stays readable, informative, and cl
 ---
 
 ### 02 · Evaluate
-> **Title rule validation**
-> - Post Title Check evaluates the title against active formatting, word count, bracket tag, and banned phrase rules.
+> **Exceptions, title, and optional body validation**
+> - Post Title Check first checks exemptions (moderators, approved users, user flair template IDs, and post flair template IDs), then evaluates the title and optional body rules (length, word count, bracket tags, English/ASCII, and banned phrases).
 
 ---
 
 ### 03 · Action
-> **Automated removal and sticky notice**
-> - If a violation is detected, the post is removed and a distinguished sticky comment is published.
+> **Automated removal, sticky notice, and optional locking**
+> - If a violation is detected, the post is removed with a queue removal note, a distinguished sticky comment is published, and the post and/or removal comment can optionally be locked.
 
 ---
 
@@ -47,7 +48,7 @@ Post Title Check ensures your subreddit feed stays readable, informative, and cl
 ## Quick Setup
 
 1. **Install**: Add **Post Title Check** to your subreddit through the Reddit App Directory.
-2. **Configure Rules**: Open **Mod Tools > App Settings > Post Title Check** to set word counts and required tags.
+2. **Configure Rules**: Open **Mod Tools > Installed Apps > Post Title Check** to configure title rules, optional body checks, exemptions, and locking options.
 3. **Add Banned Words**: Enter prohibited clickbait phrases separated by commas.
 4. **Save**: Automated title validation begins immediately on all incoming community submissions.
 

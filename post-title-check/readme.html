@@ -8,8 +8,9 @@
 <li><strong>Enforce title requirements</strong>: Mandate required category brackets (e.g. <code>[News]</code>, <code>[OC]</code>, <code>[Guide]</code>).</li>
 <li><strong>Set minimum word counts</strong>: Prevent lazy, vague titles like "Help" or "Look at this".</li>
 <li><strong>Block clickbait phrases</strong>: Automatically filter clickbait terms, spoilers, or prohibited phrases.</li>
-<li><strong>Copy & Resubmit guidance</strong>: Provide authors with their original text and clear instructions to fix formatting.</li>
-<li><strong>Distinguished sticky notices</strong>: Leave clear, public removal comments explaining community guidelines.</li>
+<li><strong>Optional simple body check</strong>: Validate minimum body character count, minimum body word count, and banned phrases on text posts (or all posts).</li>
+<li><strong>Flexible exceptions</strong>: Exempt moderators, approved users, specific user flair template IDs, or specific post flair template IDs.</li>
+<li><strong>Optional locking & Copy & Resubmit</strong>: Optionally lock removed posts and/or lock the app's distinguished sticky removal comment, while giving authors their original title and body to fix and resubmit.</li>
 </ul>
 <hr>
 <h2>How It Works: The 4-Step Operational Pipeline</h2>
@@ -18,12 +19,12 @@
 <blockquote><p>- A user submits a new post to the subreddit.</p></blockquote>
 <hr>
 <h3>02 · Evaluate</h3>
-<blockquote><p><strong>Title rule validation</strong></p></blockquote>
-<blockquote><p>- Post Title Check evaluates the title against active formatting, word count, bracket tag, and banned phrase rules.</p></blockquote>
+<blockquote><p><strong>Exceptions, title, and optional body validation</strong></p></blockquote>
+<blockquote><p>- Post Title Check first checks exemptions (moderators, approved users, user flair template IDs, and post flair template IDs), then evaluates the title and optional body rules (length, word count, bracket tags, English/ASCII, and banned phrases).</p></blockquote>
 <hr>
 <h3>03 · Action</h3>
-<blockquote><p><strong>Automated removal and sticky notice</strong></p></blockquote>
-<blockquote><p>- If a violation is detected, the post is removed and a distinguished sticky comment is published.</p></blockquote>
+<blockquote><p><strong>Automated removal, sticky notice, and optional locking</strong></p></blockquote>
+<blockquote><p>- If a violation is detected, the post is removed with a queue removal note, a distinguished sticky comment is published, and the post and/or removal comment can optionally be locked.</p></blockquote>
 <hr>
 <h3>04 · Guide</h3>
 <blockquote><p><strong>Copy & Resubmit author PM</strong></p></blockquote>
@@ -32,7 +33,7 @@
 <h2>Quick Setup</h2>
 <ol>
 <li><strong>Install</strong>: Add <strong>Post Title Check</strong> to your subreddit through the Reddit App Directory.</li>
-<li><strong>Configure Rules</strong>: Open <strong>Mod Tools > App Settings > Post Title Check</strong> to set word counts and required tags.</li>
+<li><strong>Configure Rules</strong>: Open <strong>Mod Tools > Installed Apps > Post Title Check</strong> to configure title rules, optional body checks, exemptions, and locking options.</li>
 <li><strong>Add Banned Words</strong>: Enter prohibited clickbait phrases separated by commas.</li>
 <li><strong>Save</strong>: Automated title validation begins immediately on all incoming community submissions.</li>
 </ol>
