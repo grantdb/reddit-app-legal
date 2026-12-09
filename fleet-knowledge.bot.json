@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T03:40:12.722Z",
+  "generatedAt": "2026-12-09T04:09:15.208Z",
   "subreddit": "grantdb",
   "apps": [
     {
@@ -3066,7 +3066,7 @@
         "QueueClue: Why filtered?",
         "QueueClue: Why filtered?"
       ],
-      "settingsCount": 5,
+      "settingsCount": 7,
       "links": {
         "readme": "https://www.reddit.com/r/grantdb/wiki/queueclue",
         "wiki": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/queueclue",
@@ -3079,7 +3079,7 @@
         "troubleshooting": "Check the QueueClue troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-11-13"
+      "lastUpdated": "2026-12-09"
     },
     {
       "appId": "piracy-guard",

@@ -2,7 +2,7 @@
 <h1>QueueClue</h1>
 
 <p>Category: Utility<br>
-Version: v0.0.25<br>
+Version: v0.0.26<br>
 Visibility: Public<br>
 Summary: Find the available source and reason behind a queue item.</p>
 
@@ -35,7 +35,9 @@ Summary: Find the available source and reason behind a queue item.</p>
 <ul>
 <li>SETTING_ENABLE_POSTS: Enable for posts (boolean, default: true). Allow moderators to open QueueClue on posts.</li>
 <li>SETTING_ENABLE_COMMENTS: Enable for comments (boolean, default: true). Allow moderators to open QueueClue on comments.</li>
-<li>SETTING_SHOW_AUTHOR_CONTEXT: Show author signals for unstated rules (boolean, default: true). Display author account age and karma when AutoModerator filters without providing an explicit action reason.</li>
+<li>SETTING_SHOW_AUTHOR_CONTEXT: Show author signals and recent mod notes (boolean, default: true). Display author account age, karma, and recent user mod notes during inspection.</li>
+<li>SETTING_SHOW_AUTHOR_HISTORY: Show author's previous posts & comments in this community (boolean, default: true). On-demand lookup of the author’s recent posts and comments in this subreddit (never stored in Redis).</li>
+<li>SETTING_MODLOG_SCAN_LIMIT: Moderation Log Scan Depth (select, default: 50). How many recent moderation log entries to scan on-demand (higher depth helps busier communities).</li>
 <li>SETTING_TIMEZONE: Community Time Zone (select, default: UTC). Select your community’s primary time zone to display local dates and times alongside UTC.</li>
 <li>SETTING_CUSTOM_TIMEZONE: Custom IANA Time Zone Identifier (string, default: ). Only used if Community Time Zone is set to "Custom". Enter any valid IANA identifier (e.g. America/Sao_Paulo).</li>
 </ul>
@@ -70,12 +72,12 @@ Summary: Find the available source and reason behind a queue item.</p>
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.26 — 2026-12-09<br>
+Phases 1-3: display 5 most recent user mod notes (text/label/mod/time), on-demand author previous posts & comments in subreddit (with removed/live status & toggle), parallelized fetchAuthorContext, configurable mod log scan depth (50/100), plain-English Review Summary label, and optional Quick Add User Mod Note in modal</p>
 <p>0.0.25 — 2026-11-24<br>
 Retry thrown 'redis: transaction failed' optimistic-lock conflicts in saveModActionEvidence</p>
 <p>0.0.24 — 2026-11-16<br>
 Guard JSON.parse in getAutoModFilterEvidence, bound getModNotes to get(100), and fix 7-day ModAction TTL in README</p>
-<p>0.0.23 — 2026-11-13<br>
-Unlogged / Removed by Reddit diagnostic branch, Author context in fallback, and 3-tier wiki/README sync.</p>
 
 <h2>Links</h2>
 <ul>

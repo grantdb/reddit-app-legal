@@ -1,16 +1,16 @@
 {
   "slug": "queueclue",
   "title": "QueueClue",
-  "version": "0.0.25",
-  "date": "2026-11-24",
+  "version": "0.0.26",
+  "date": "2026-12-09",
   "category": "Utility",
   "description": "Find the available source and reason behind a queue item.",
   "visibility": "Public",
-  "notes": "- Retry thrown 'redis: transaction failed' optimistic-lock conflicts in saveModActionEvidence",
-  "postTitle": "[App Update] QueueClue v0.0.25 Released",
-  "postBody": "# QueueClue v0.0.25 is Now Available\n\n> **Find the available source and reason behind a queue item.**\n\n---\n\n### What's New in v0.0.25\n- Retry thrown 'redis: transaction failed' optimistic-lock conflicts in saveModActionEvidence\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Utility\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/queueclue)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/queueclue)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **QueueClue** and click **Update** (or verify it displays `v0.0.25`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
+  "notes": "- Phases 1-3: display 5 most recent user mod notes (text/label/mod/time), on-demand author previous posts & comments in subreddit (with removed/live status & toggle), parallelized fetchAuthorContext, configurable mod log scan depth (50/100), plain-English Review Summary label, and optional Quick Add User Mod Note in modal",
+  "postTitle": "[App Update] QueueClue v0.0.26 Released",
+  "postBody": "# QueueClue v0.0.26 is Now Available\n\n> **Find the available source and reason behind a queue item.**\n\n---\n\n### What's New in v0.0.26\n- Phases 1-3: display 5 most recent user mod notes (text/label/mod/time), on-demand author previous posts & comments in subreddit (with removed/live status & toggle), parallelized fetchAuthorContext, configurable mod log scan depth (50/100), plain-English Review Summary label, and optional Quick Add User Mod Note in modal\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Utility\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/queueclue)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/queueclue)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **QueueClue** and click **Update** (or verify it displays `v0.0.26`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
   "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/queueclue",
   "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/queueclue-flowchart.png",
   "directoryUrl": "https://developers.reddit.com/apps/queueclue",
-  "generatedAt": "2026-11-24T04:09:20.106Z"
+  "generatedAt": "2026-12-09T04:09:15.260Z"
 }

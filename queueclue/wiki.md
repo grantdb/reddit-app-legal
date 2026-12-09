@@ -3,7 +3,7 @@
 # QueueClue
 
 Category: Utility  
-Version: v0.0.25  
+Version: v0.0.26  
 Visibility: Public  
 Summary: Find the available source and reason behind a queue item.
 
@@ -30,7 +30,9 @@ Subreddit moderators configure the app in Mod Tools -> App Settings.
 
 - SETTING_ENABLE_POSTS: Enable for posts (boolean, default: true). Allow moderators to open QueueClue on posts.
 - SETTING_ENABLE_COMMENTS: Enable for comments (boolean, default: true). Allow moderators to open QueueClue on comments.
-- SETTING_SHOW_AUTHOR_CONTEXT: Show author signals for unstated rules (boolean, default: true). Display author account age and karma when AutoModerator filters without providing an explicit action reason.
+- SETTING_SHOW_AUTHOR_CONTEXT: Show author signals and recent mod notes (boolean, default: true). Display author account age, karma, and recent user mod notes during inspection.
+- SETTING_SHOW_AUTHOR_HISTORY: Show author's previous posts & comments in this community (boolean, default: true). On-demand lookup of the author’s recent posts and comments in this subreddit (never stored in Redis).
+- SETTING_MODLOG_SCAN_LIMIT: Moderation Log Scan Depth (select, default: 50). How many recent moderation log entries to scan on-demand (higher depth helps busier communities).
 - SETTING_TIMEZONE: Community Time Zone (select, default: UTC). Select your community’s primary time zone to display local dates and times alongside UTC.
 - SETTING_CUSTOM_TIMEZONE: Custom IANA Time Zone Identifier (string, default: ). Only used if Community Time Zone is set to "Custom". Enter any valid IANA identifier (e.g. America/Sao_Paulo).
 
@@ -57,14 +59,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.26 — 2026-12-09
+- Phases 1-3: display 5 most recent user mod notes (text/label/mod/time), on-demand author previous posts & comments in subreddit (with removed/live status & toggle), parallelized fetchAuthorContext, configurable mod log scan depth (50/100), plain-English Review Summary label, and optional Quick Add User Mod Note in modal
+
 0.0.25 — 2026-11-24
 - Retry thrown 'redis: transaction failed' optimistic-lock conflicts in saveModActionEvidence
 
 0.0.24 — 2026-11-16
 - Guard JSON.parse in getAutoModFilterEvidence, bound getModNotes to get(100), and fix 7-day ModAction TTL in README
-
-0.0.23 — 2026-11-13
-- Unlogged / Removed by Reddit diagnostic branch, Author context in fallback, and 3-tier wiki/README sync.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/queueclue/TERMS.md)
