@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T03:36:35.357Z",
+  "generatedAt": "2026-12-09T03:40:12.722Z",
   "subreddit": "grantdb",
   "apps": [
     {
@@ -904,10 +904,9 @@
       ],
       "setupSteps": [
         "Install: Add AI Checker to your subreddit through the Reddit App Directory.",
-        "Configure Provider: Open Mod Tools > App Settings > AI Checker and add your provider API key.",
-        "Set Preferences: Choose between on-demand menu auditing or automated background scanning.",
-        "Save: Start evaluating synthetic content directly from your native moderation workflow.",
-        "No external browser extensions required. Multi-model AI detection right inside Reddit.*"
+        "Choose Mode: Open Mod Tools > Installed Apps > AI Checker and select Smart Hybrid (recommended) or Local Forensics Only (no API keys required).",
+        "Configure Output: Set your Minimum AI Score to Post Public Comment (default `6/10`) and Manual Scan Output Mode.",
+        "Optional API Keys: Add one or more provider API keys (Gemini, Sightengine, Hive, or GPTZero) for escalated consensus on inconclusive posts."
       ],
       "commonIssues": [],
       "troubleshooting": {

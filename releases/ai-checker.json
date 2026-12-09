@@ -1,16 +1,16 @@
 {
   "slug": "ai-checker",
   "title": "AI Checker",
-  "version": "0.0.91",
-  "date": "2026-11-11",
+  "version": "0.0.92",
+  "date": "2026-12-09",
   "category": "Security",
   "description": "Moderator-triggered AI detection engine. Upgraded to native Gemini 1.5 Flash for high-speed analysis.",
   "visibility": "Public",
-  "notes": "- Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.",
-  "postTitle": "[App Update] AI Checker v0.0.91 Released",
-  "postBody": "# AI Checker v0.0.91 is Now Available\n\n> **Moderator-triggered AI detection engine. Upgraded to native Gemini 1.5 Flash for high-speed analysis.**\n\n---\n\n### What's New in v0.0.91\n- Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Security\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/ai-checker)\n- **Architecture Flowchart**: [View Logic Flowchart](https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/ai-checker-flowchart.png)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/ai-checker)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **AI Checker** and click **Update** (or verify it displays `v0.0.91`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Reply directly to this thread or submit a new post with the `Support` flair.*\n",
+  "notes": "- Add zero-API LocalForensicAdapter (C2PA, Stable Diffusion/ComfyUI/Midjourney/Firefly metadata, authentic camera EXIF, native diffusion dims, invisible Unicode watermarks, LLM stylometry), Smart Hybrid mode (Local First -> API only when uncertain) + Local Only mode, minScoreToComment + manualScanOutputMode, 3-image gallery scanning, 8s timeout + 4MB guard & removal of URL-text hallucination fallback in gemini.ts, and quiet idle PostCreate logs",
+  "postTitle": "[App Update] AI Checker v0.0.92 Released",
+  "postBody": "# AI Checker v0.0.92 is Now Available\n\n> **Moderator-triggered AI detection engine. Upgraded to native Gemini 1.5 Flash for high-speed analysis.**\n\n---\n\n### What's New in v0.0.92\n- Add zero-API LocalForensicAdapter (C2PA, Stable Diffusion/ComfyUI/Midjourney/Firefly metadata, authentic camera EXIF, native diffusion dims, invisible Unicode watermarks, LLM stylometry), Smart Hybrid mode (Local First -> API only when uncertain) + Local Only mode, minScoreToComment + manualScanOutputMode, 3-image gallery scanning, 8s timeout + 4MB guard & removal of URL-text hallucination fallback in gemini.ts, and quiet idle PostCreate logs\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Security\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/ai-checker)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/ai-checker)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **AI Checker** and click **Update** (or verify it displays `v0.0.92`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
   "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/ai-checker",
   "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/ai-checker-flowchart.png",
   "directoryUrl": "https://developers.reddit.com/apps/ai-checker",
-  "generatedAt": "2026-11-11T17:18:52.803Z"
+  "generatedAt": "2026-12-09T03:40:12.771Z"
 }

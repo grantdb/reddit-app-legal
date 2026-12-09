@@ -1,70 +1,62 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/ai-checker">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
 <h1>AI Checker</h1>
-<blockquote><p><strong>Detect AI-generated text and synthetic images with multi-model confidence scores.</strong></p></blockquote>
-<p>AI Checker helps moderation teams identify and evaluate synthetic text and AI-generated imagery across subreddit submissions. Combining multi-provider vision and language models (including native Google Gemini 3.5 Flash-Lite) with unified scoring, it supports both manual post menu audits and automated background queues.</p>
-<p>---</p>
+<blockquote><p><strong>Zero-API local forensics and smart hybrid AI content detection for Reddit moderators.</strong></p></blockquote>
+<p>AI Checker helps subreddit moderators identify AI-generated images and text using built-in zero-API local forensics (C2PA Content Credentials, Stable Diffusion/ComfyUI/Midjourney/Firefly metadata, camera EXIF, invisible Unicode watermarks, and LLM stylometry) with optional Smart Hybrid or Multi-AI Consensus escalation to external detection providers.</p>
+<hr>
 <h2>At a Glance</h2>
 <ul>
-<li><strong>Multi-model detection</strong>: Connect to Google Gemini (3.5 Flash-Lite for text & vision), GPTZero, Sightengine, or Hive Moderation.</li>
-<li><strong>Text & image analysis</strong>: Scan written submissions as well as synthetic image attachments.</li>
-<li><strong>Unified 1–10 scoring scale</strong>: Normalize complex provider metrics into clear, standardized ratings.</li>
-<li><strong>On-demand & auto-scan</strong>: Audit specific posts via menu actions or scan new submissions automatically.</li>
-<li><strong>Customizable mod feedback</strong>: Publish distinguished sticky replies with score breakdowns and modmail alerts.</li>
+<li><strong>Zero-API Local Forensics</strong>: Works out of the box with no API keys by inspecting C2PA metadata, generator parameters, camera EXIF counter-signals, native diffusion dimensions, invisible Unicode watermarks, and LLM stylometry.</li>
+<li><strong>Smart Hybrid Escalation</strong>: Runs free local forensics first and only calls configured external APIs when inconclusive, cutting API usage by 50-80%.</li>
+<li><strong>Multi-AI Consensus</strong>: Supports Gemini, Sightengine, Hive, and GPTZero cross-validation with divergence alerts.</li>
+<li><strong>Gallery & Threshold Controls</strong>: Scans up to 3 images per gallery post, respects a configurable minimum AI score to comment publicly, and supports private Modmail + toast manual scans.</li>
+<li><strong>Privacy & Anonymity</strong>: Never reveals specific AI provider names in public comments and delivers full breakdowns to archivable Modmail Inbox.</li>
 </ul>
-<h2>How It Works</h2>
-<p><a href="https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/ai-checker-flowchart.png">Logic Flowchart</a></p>
-<h3>Your Five-Step Workflow</h3>
-<p>1. <strong>Ingress Gate</strong>: A moderator clicks <strong>AI Checker: Scan Post</strong> from a post menu, or the background trigger schedules an automatic audit on new submissions.</p>
-<p>2. <strong>Delayed Eligibility Check</strong>: Verifies the post remains active and unremoved by AutoMod, checks moderator exemptions, and enforces hourly quota limits.</p>
-<p>3. <strong>Multi-Model AI Analysis</strong>: Securely transmits submission text or image media to the configured model (Google Gemini 3.5 Flash-Lite, GPTZero, Sightengine, or Hive).</p>
-<p>4. <strong>Score Normalization</strong>: Maps raw provider confidence metrics to a standardized 1–10 risk rating.</p>
-<p>5. <strong>Moderator Action & Dispatch</strong>: Posts a formatted sticky comment breakdown and delivers private modmail alerts if configured.</p>
-<p>---</p>
-<h2>Built for Accurate Content Analysis</h2>
-<ul>
-<li><strong>Multi-Provider Architecture</strong>: Choose from Google Gemini (text & vision), GPTZero (text), Sightengine (images), or Hive (multi-modal).</li>
-<li><strong>On-Demand Menu Audits</strong>: Evaluate suspected posts directly from the Reddit post moderator overflow menu with <strong>AI Checker: Scan Post</strong>.</li>
-<li><strong>Automated Queue Scanning</strong>: Automatically scan incoming submissions after a configurable delay to preserve API quota.</li>
-<li><strong>Eligibility-First Processing</strong>: Validates that posts remain active and unremoved before consuming external API scan requests.</li>
-<li><strong>Flexible Action Reporting</strong>: Attach distinguished sticky comments, lock notice threads, or deliver private notifications to modmail.</li>
-<li><strong>Native Settings Control</strong>: Configure API credentials, scan delays, and comment templates directly from Subreddit Mod Tools.</li>
-</ul>
-<p>---</p>
-<p>---</p>
+<hr>
+<h2>How It Works: The 4-Step Operational Pipeline</h2>
+<h3>01 · Detect</h3>
+<blockquote><p><strong>Manual moderator scan or delayed auto-scan</strong></p></blockquote>
+<blockquote><p>- A moderator triggers <strong>AI Checker: Scan Post</strong> from the post menu, or an optional delayed auto-scan evaluates eligible new submissions.</p></blockquote>
+<hr>
+<h3>02 · Local Forensics</h3>
+<blockquote><p><strong>Zero-API metadata, EXIF, and text inspection</strong></p></blockquote>
+<blockquote><p>- Inspects up to 3 image URLs (capped at 4 MB) for C2PA/Content Credentials, AI generator headers, camera EXIF, and diffusion dimensions, or scans text for AI disclosures, Unicode watermarks, and LLM phrasing clusters.</p></blockquote>
+<hr>
+<h3>03 · Smart Escalation</h3>
+<blockquote><p><strong>Optional external API verification</strong></p></blockquote>
+<blockquote><p>- In Smart Hybrid mode, deterministic local hits finish immediately with zero API calls; inconclusive items escalate to your configured external providers (Gemini, Sightengine, Hive, or GPTZero).</p></blockquote>
+<hr>
+<h3>04 · Report</h3>
+<blockquote><p><strong>Threshold-gated comment and archivable Modmail</strong></p></blockquote>
+<blockquote><p>- Posts a distinguished result comment only when the composite score meets your configured threshold (or stays private in Modmail & toast mode), with full provider reasoning sent to Modmail Inbox.</p></blockquote>
+<hr>
 <h2>Quick Setup</h2>
-<p>1. <strong>Install</strong>: Add <strong>AI Checker</strong> to your subreddit through the Reddit App Directory.</p>
-<p>2. <strong>Configure Provider</strong>: Open <strong>Mod Tools > App Settings > AI Checker</strong> and add your provider API key.</p>
-<p>3. <strong>Set Preferences</strong>: Choose between on-demand menu auditing or automated background scanning.</p>
-<p>4. <strong>Save</strong>: Start evaluating synthetic content directly from your native moderation workflow.</p>
-<p>*No external browser extensions required. Multi-model AI detection right inside Reddit.*</p>
-<p>---</p>
-<h2>Advanced Capabilities</h2>
-<p>AI Checker is engineered for resilient API integration and efficient media handling.</p>
+<ol>
+<li><strong>Install</strong>: Add <strong>AI Checker</strong> to your subreddit through the Reddit App Directory.</li>
+<li><strong>Choose Mode</strong>: Open <strong>Mod Tools > Installed Apps > AI Checker</strong> and select <strong>Smart Hybrid</strong> (recommended) or <strong>Local Forensics Only</strong> (no API keys required).</li>
+<li><strong>Configure Output</strong>: Set your <strong>Minimum AI Score to Post Public Comment</strong> (default <code>6/10</code>) and <strong>Manual Scan Output Mode</strong>.</li>
+<li><strong>Optional API Keys</strong>: Add one or more provider API keys (Gemini, Sightengine, Hive, or GPTZero) for escalated consensus on inconclusive posts.</li>
+</ol>
+<hr>
+<h2>Fetch Domains</h2>
+<p>AI Checker requests HTTP fetch access strictly for media inspection and optional user-configured AI detection providers:</p>
 <ul>
-<li><strong>Unified Provider Adapter</strong>: Normalizes REST API responses from Google Gemini, GPTZero, Sightengine, and Hive into a consistent schema.</li>
-<li><strong>Delayed Eligibility Gate</strong>: Delays auto-scans by 30–60 seconds to ensure deleted or AutoMod-removed posts are skipped.</li>
-<li><strong>Hourly Scan Throttling</strong>: Implements Redis-backed rate limiting (default 30 scans/hour) to protect external API budgets.</li>
-<li><strong>Multi-Modal Media Extraction</strong>: Safely fetches image URLs (`i.redd.it`, `preview.redd.it`, `i.imgur.com`) with size and format validation.</li>
+<li><code>i.redd.it</code>, <code>preview.redd.it</code>, <code>external-preview.redd.it</code>, <code>i.imgur.com</code> — Fetches submitted post image bytes for local C2PA/EXIF metadata forensics and vision analysis.</li>
+<li><code>generativelanguage.googleapis.com</code> — Optional Google Gemini API detection (only when a Gemini API key is configured).</li>
+<li><code>api.gptzero.me</code> — Optional GPTZero text detection (only when a GPTZero API key is configured).</li>
+<li><code>api.sightengine.com</code> — Optional Sightengine image detection (only when Sightengine credentials are configured).</li>
+<li><code>api.thehive.ai</code> — Optional Hive Moderation detection (only when a Hive API key is configured).</li>
 </ul>
-<p>---</p>
-<h2>Designed to Assist Moderators</h2>
-<p>AI Checker provides probabilistic AI detection scores to assist moderators in evaluating suspected synthetic text and media. Detection scores serve as assistive indicators rather than conclusive proof of origin—human moderators maintain full authority to review content, verify context, and make final enforcement decisions.</p>
-<p>---</p>
+<hr>
 <h2>Support</h2>
-<p>For help, bug reports, or feature requests, post in r/grantdb.</p>
-<p>Please include:</p>
-<ul>
-<li>The app name.</li>
-<li>What you expected to happen.</li>
-<li>What happened instead.</li>
-<li>Any error message.</li>
-<li>Screenshots or relevant details.</li>
-</ul>
+<blockquote><p><strong>Need Help?</strong> Post in <a href="https://www.reddit.com/r/grantdb">https://www.reddit.com/r/grantdb</a> with the app name, what you expected, what happened, and any error text or screenshots.</p></blockquote>
+<blockquote><p>- <strong>User Guide</strong>: <a href="https://www.reddit.com/r/grantdb/wiki/ai-checker/">https://www.reddit.com/r/grantdb/wiki/ai-checker/</a></p></blockquote>
+<blockquote><p>- <strong>Technical Reference</strong>: <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/ai-checker/">https://www.reddit.com/r/grantdb/wiki/index/all-apps/ai-checker/</a></p></blockquote>
+<hr>
 <h2>Legal</h2>
 <p>This application is subject to the following legal agreements:</p>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/ai-checker/TERMS.md">Terms of Service</a></li>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/ai-checker/PRIVACY.md">Privacy Policy</a></li>
 </ul>
-<p>---</p>
+<hr>
 <p>*Built for Reddit's moderator community.*</p>

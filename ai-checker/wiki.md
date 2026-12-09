@@ -1,15 +1,14 @@
+> [Full User Guide](https://www.reddit.com/r/grantdb/wiki/ai-checker/) | **Technical Reference & Settings Spec**
+
 # AI Checker
 
 Category: Security  
-Version: v0.0.91  
+Version: v0.0.92  
 Visibility: Public  
 Summary: Moderator-triggered AI detection engine. Upgraded to native Gemini 1.5 Flash for high-speed analysis.
 
 ## Overview
 Moderator-triggered AI detection engine. Upgraded to native Gemini 1.5 Flash for high-speed analysis.
-
-## Flowchart
-[View flowchart image](https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/ai-checker-flowchart.png)
 
 ## Key Features
 - Not documented yet.
@@ -29,7 +28,7 @@ Moderator-triggered AI detection engine. Upgraded to native Gemini 1.5 Flash for
 ## Settings Reference
 Subreddit moderators configure the app in Mod Tools -> App Settings.
 
-- detectionProvider: Detection Mode / Provider (select, default: DetectionProvider.Consensus). IMPORTANT: Using a single AI provider can lead to false positives or false negatives, especially on stylized art or edge cases. For best accuracy, configure 2 or more API keys below and use Multi-AI Consensus mode so engines cross-validate each other.
+- detectionProvider: Detection Mode / Provider (select, default: DetectionProvider.Hybrid). Smart Hybrid runs free local metadata/EXIF & text forensics first and only calls external APIs when inconclusive, cutting API usage by 50-80%. Choose Local Forensics Only to run with zero API keys.
 - resultCommentTemplate: Result Comment Template (paragraph, default: This post has been reviewed with the community AI detection tool.
 
 **Verdict:** {verdict}
@@ -41,6 +40,8 @@ Subreddit moderators configure the app in Mod Tools -> App Settings.
 - includeProviderConfidence: Include Provider Confidence in Comment (boolean, default: true). Include Provider Confidence in Comment
 - distinguishResultComment: Distinguish Result Comment as Moderator (boolean, default: true). Distinguish Result Comment as Moderator
 - lockResultComment: Lock Result Comment (boolean, default: false). Lock Result Comment
+- minScoreToComment: Minimum AI Score to Post Public Comment (1 - 10) (number, default: 6). Only post a public comment when the composite AI score is at least this value (e.g. 6 skips authentic human posts). Set to 1 to always comment.
+- manualScanOutputMode: Manual Scan Output Mode (select, default: comment_if_threshold). Controls whether manual moderator scans post a public comment or report privately via toast and Modmail.
 - sendModmailCopy: Send Modmail Copy to Moderators (boolean, default: false). Send Modmail Copy to Moderators
 - autoScanPosts: Enable Auto-Scan on New Posts (boolean, default: false). Enable Auto-Scan on New Posts
 - delayedProcessingSeconds: Processing Delay (seconds) (number, default: 20). Delay before scanning to verify post eligibility (min 5s, max 100s).
@@ -67,27 +68,23 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 
 ## Setup and Usage
 - Install: Add AI Checker to your subreddit through the Reddit App Directory.
-- Configure Provider: Open Mod Tools > App Settings > AI Checker and add your provider API key.
-- Set Preferences: Choose between on-demand menu auditing or automated background scanning.
-- Save: Start evaluating synthetic content directly from your native moderation workflow.
-- No external browser extensions required. Multi-model AI detection right inside Reddit.*
+- Choose Mode: Open Mod Tools > Installed Apps > AI Checker and select Smart Hybrid (recommended) or Local Forensics Only (no API keys required).
+- Configure Output: Set your Minimum AI Score to Post Public Comment (default `6/10`) and Manual Scan Output Mode.
+- Optional API Keys: Add one or more provider API keys (Gemini, Sightengine, Hive, or GPTZero) for escalated consensus on inconclusive posts.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.92 — 2026-12-09
+- Add zero-API LocalForensicAdapter (C2PA, Stable Diffusion/ComfyUI/Midjourney/Firefly metadata, authentic camera EXIF, native diffusion dims, invisible Unicode watermarks, LLM stylometry), Smart Hybrid mode (Local First -> API only when uncertain) + Local Only mode, minScoreToComment + manualScanOutputMode, 3-image gallery scanning, 8s timeout + 4MB guard & removal of URL-text hallucination fallback in gemini.ts, and quiet idle PostCreate logs
+
 0.0.91 — 2026-11-11
 - Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.
 
 0.0.90 — 2026-11-04
 - Standard fleet synchronization and maintenance.
-
-0.0.90 — 2026-11-03
-- Upgraded Gemini model provider from deprecated gemini-2.5-flash / gemini-2.5-pro to gemini-3.5-flash-lite for both text and multimodal image analysis, resolving free-tier 429 quota exhaustion.
-- Aligned devvit.json manifest trigger declaration with Blocks runtime container standards by migrating trigger to blocks.triggers, resolving repeated /internal/on-post-create fetch failure errors.
-- Enhanced Gemini API error handling to extract clear, concise error messages from API responses.
-- Added comprehensive Vitest unit test suite covering GeminiAdapter text and image payload structures, 1-10 scoring normalization, and error handling.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/ai-checker/TERMS.md)
