@@ -3,7 +3,7 @@
 # Mod360 Pro
 
 Category: Moderation  
-Version: v0.0.72  
+Version: v0.0.73  
 Visibility: Public  
 Summary: Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.
 
@@ -84,14 +84,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.73 — 2026-12-09
+- Parity with post-title-check: add Copy & Resubmit delivery mode (comment_only/both/pm_only/off), include body/URL toggles, hide on banned phrase removals, direct resubmit link, Markdown/mention defanging, unbalanced fence & truncation handling, and 9800-char clamp
+
 0.0.72 — 2026-12-07
 - Parity with post-title-check: add body check post scope, minBodyWords, bodyBannedPhrases, Format Check exemptions (approved users, user/post flair template IDs), and independent lockRemovedPost / lockRemovalComment toggles on format removals
 
 0.0.71 — 2026-12-07
 - Parity with suspended-remove: add optional user-facing removal reason comment (scope, prior-removal guard, sticky/lock comment, custom template) and optional post locking on final action and historical cleanup in Suspended Accounts
-
-0.0.70 — 2026-12-06
-- Parity with suspended-remove: scan Needs Review (modqueue) and Spam queues on scheduler ticks, act on all suspended/inaccessible accounts per waiting and final settings with Mod360 Pro-prefixed [Orig: ...] attribution, and never auto-approve prior-filtered or spam items on recovery
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/mod360pro/TERMS.md)
