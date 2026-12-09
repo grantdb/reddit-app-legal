@@ -2,7 +2,7 @@
 <h1>Post Title Check</h1>
 
 <p>Category: Validation<br>
-Version: v0.0.94<br>
+Version: v0.0.95<br>
 Visibility: Public<br>
 Summary: Real-time title validation against community guidelines. Now with support for customizable removal reasons per rule.</p>
 
@@ -54,6 +54,10 @@ Summary: Real-time title validation against community guidelines. Now with suppo
 <li>exemptPostFlairTemplateIds: Exempt Post Flair Template IDs (comma-separated) (string, default: ). Comma-separated post flair template UUIDs. Posts with any matching post flair template ID skip all checks.</li>
 <li>lockRemovedPost: Lock removed post (boolean, default: false). When enabled, locks the removed post thread so no new comments can be added.</li>
 <li>lockRemovalComment: Lock app removal comment (boolean, default: false). When enabled, locks the distinguished removal comment posted by Post Title Check so users cannot reply to it.</li>
+<li>copyResubmitMode: Copy & Resubmit Delivery (select, default: both). Choose where to show the Copy & Resubmit block. Author PM only keeps removed-post sticky comments short and private.</li>
+<li>copyResubmitIncludeBody: Include original post body (boolean, default: true). When enabled, includes up to 1,500 characters of the original text post body in Copy & Resubmit.</li>
+<li>copyResubmitIncludeUrl: Include original link URL (boolean, default: true). When enabled, includes the submitted URL for link posts in Copy & Resubmit.</li>
+<li>copyResubmitSkipOnBannedPhrase: Hide original text on Banned Phrase removals (boolean, default: true). When enabled, omits the Copy & Resubmit block when a post is removed for a banned phrase so offensive terms, spam, or spoilers are not repeated.</li>
 </ul>
 
 <h2>Automation Capabilities</h2>
@@ -87,12 +91,12 @@ Summary: Real-time title validation against community guidelines. Now with suppo
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.95 — 2026-12-09<br>
+Add Copy & Resubmit Options settings group (delivery mode: both/pm_only/comment_only/off, include body/URL, hide on banned phrase removals), direct resubmit link, safe Markdown/mention defanging, unbalanced fence & truncation handling, accurate self-post/body fallback, and 9800-char clamp</p>
 <p>0.0.94 — 2026-12-07<br>
 Add simple Body Check rule (text-posts-only/all-posts scope, min chars, min words, banned phrases, body in Copy & Resubmit), Exceptions (approved users, user flair template IDs, post flair template IDs), Locking Options (lock removed post + lock app removal comment), placeholder-title guard, zero-PII routine logs, and README updates</p>
 <p>0.0.93 — 2026-12-05<br>
 Queue Attribution Standard: attach visible Post Title Check removal note (addRemovalNote) immediately after post removal</p>
-<p>0.0.92 — 2026-11-16<br>
-Remove clipboard emoji, release lock on early exits, fail open on Redis lock error, use replaceAll, validate empty titles, and align README</p>
 
 <h2>Links</h2>
 <ul>

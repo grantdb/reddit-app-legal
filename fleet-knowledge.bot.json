@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T14:48:15.405Z",
+  "generatedAt": "2026-12-09T01:50:21.431Z",
   "subreddit": "grantdb",
   "apps": [
     {
@@ -381,7 +381,7 @@
         "AppUpgrade"
       ],
       "menuItems": [],
-      "settingsCount": 23,
+      "settingsCount": 27,
       "links": {
         "readme": "https://www.reddit.com/r/grantdb/wiki/post-title-check",
         "wiki": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/post-title-check",
@@ -394,7 +394,7 @@
         "troubleshooting": "Check the Post Title Check troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-07"
+      "lastUpdated": "2026-12-09"
     },
     {
       "appId": "stargate-trivia",

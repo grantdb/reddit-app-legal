@@ -15,7 +15,7 @@ Post Title Check ensures your subreddit feed stays readable, informative, and cl
 - **Block clickbait phrases**: Automatically filter clickbait terms, spoilers, or prohibited phrases.
 - **Optional simple body check**: Validate minimum body character count, minimum body word count, and banned phrases on text posts (or all posts).
 - **Flexible exceptions**: Exempt moderators, approved users, specific user flair template IDs, or specific post flair template IDs.
-- **Optional locking & Copy & Resubmit**: Optionally lock removed posts and/or lock the app's distinguished sticky removal comment, while giving authors their original title and body to fix and resubmit.
+- **Optional locking & configurable Copy & Resubmit**: Optionally lock removed posts and/or lock the app's distinguished sticky removal comment, and configure Copy & Resubmit delivery (`Public comment + PM`, `Author PM only`, `Public comment only`, or `Off`), including options to include/exclude original body and link URL or hide original text on Banned Phrase removals.
 
 ---
 
