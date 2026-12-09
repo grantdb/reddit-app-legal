@@ -41,7 +41,7 @@
   "user-board": "f88e517943ec14b6",
   "user-guard": "a36fb60d4267a07c",
   "verify-guard": "82e32382bc1beede",
-  "wiki-sync-bot": "ee4b2211c7ac245f",
+  "wiki-sync-bot": "3aec17b1bf1decde",
   "word-guard": "e1d766f098b1072f",
   "sub-setup": "7d44493db8456310",
   "ultimate-wwe": "f858421c31fa3ccf",
@@ -53,5 +53,5 @@
   "logscan": "83bc1cb5c7b0abd1",
   "postlimiter": "3fc67ecd27331cea",
   "modconnect": "584befaa4de47e44",
-  "bot_knowledge": "7bd1c4178f4d1fba"
+  "bot_knowledge": "324b2a20151530fb"
 }

@@ -3,7 +3,7 @@
 # WikiSync Bot
 
 Category: Utility  
-Version: v0.0.34  
+Version: v0.0.35  
 Visibility: Unlisted  
 Summary: Subreddit wiki synchronization engine for Reddit communities.
 
@@ -42,7 +42,7 @@ Subreddit moderators configure the app in Mod Tools -> App Settings.
 This app utilizes Reddit Redis storage for state management, caching, and rate limiting.
 
 - Key-Value Strings (deduplication & cooldown markers)
-- Key patterns: announcement:posted:, announcement:lock:, wikisync:hash:, wikisync:run:lock
+- Key patterns: announcement:posted:, announcement:lock:, wikisync:hash:, wikisync:run:lock, wikisync:bot_knowledge:last_enforced
 
 ## Setup and Usage
 - Install: Add WikiSync Bot to your subreddit.
@@ -54,14 +54,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.35 — 2026-12-09
+- Option A reliability & noise overhaul: chunked 20s time-budgeted Force Sync All with cursor continuation, transient gRPC 13 retry + strict v2 hash gating, dedicated staggered Release Announcements scheduler job, 24h-throttled bot_knowledge privacy check, redis.mGet batching, quiet idle ticks, and zero-PII menu logs
+
 0.0.34 — 2026-11-16
 - Enforce mods-only (permLevel: 2, listed: false) on bot_knowledge wiki and stop fetching from public reddit-app-legal repo
 
 0.0.33 — 2026-11-13
 - Audit fixes and hardening: blocks.triggers manifest sync, writeWikiPage dual-failure propagation, slug validation, fetch timeouts, Redis run lock, batched sync, and unit tests.
-
-0.0.32 — 2026-11-09
-- Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/wiki-sync-bot/TERMS.md)

@@ -1,39 +1,41 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/wiki-sync-bot">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
 <h1>WikiSync Bot</h1>
-<blockquote><p><strong>Automated subreddit wiki synchronization, `bot_knowledge` schema deployment, and release announcements for `r/grantdb`.</strong></p></blockquote>
-<p>WikiSync Bot provides subreddit moderators with a high-reliability engine to publish, manage, and synchronize wiki documentation and support schemas directly within Reddit. It dual-writes across modern (`v2`) and legacy (`v1`) Reddit wiki stores and posts public app release announcements to `r/grantdb`.</p>
-<p>---</p>
+<blockquote><p><strong>Automated subreddit wiki synchronization, <code>bot_knowledge</code> schema deployment, and release announcements for <code>r/grantdb</code>.</strong></p></blockquote>
+<p>WikiSync Bot provides subreddit moderators with a high-reliability engine to publish, manage, and synchronize wiki documentation and support schemas directly within Reddit. It dual-writes across modern (<code>v2</code>) and legacy (<code>v1</code>) Reddit wiki stores and posts public app release announcements to <code>r/grantdb</code>.</p>
+<hr>
 <h2>At a Glance</h2>
 <ul>
-<li><strong>Dual-Version Subreddit Wiki Writes</strong>: Synchronizes documentation to both modern (`v2`) and legacy (`v1`) Reddit wiki endpoints.</li>
-<li><strong>Support Schema Synchronization</strong>: Deploys `fleet-knowledge.bot.json` to `r/grantdb/wiki/bot_knowledge` for `reference-reply-bot`.</li>
-<li><strong>Incremental & Locked Fleet Sync</strong>: Compares `wiki-manifest.json` hashes in Redis, uses a Redis run mutex to prevent overlapping syncs, and batches updates safely.</li>
-<li><strong>Automated Release Announcements</strong>: Detects newly shipped public apps from `releases/manifest.json` and posts formatted update threads to `r/grantdb` with Redis deduplication.</li>
+<li><strong>Dual-Version Subreddit Wiki Writes</strong>: Synchronizes documentation to both modern (<code>v2</code>) and legacy (<code>v1</code>) Reddit wiki endpoints.</li>
+<li><strong>Support Schema Synchronization</strong>: Deploys <code>fleet-knowledge.bot.json</code> to <code>r/grantdb/wiki/bot_knowledge</code> for <code>reference-reply-bot</code>.</li>
+<li><strong>Incremental & Locked Fleet Sync</strong>: Compares <code>wiki-manifest.json</code> hashes in Redis, uses a Redis run mutex to prevent overlapping syncs, and batches updates safely.</li>
+<li><strong>Automated Release Announcements</strong>: Detects newly shipped public apps from <code>releases/manifest.json</code> and posts formatted update threads to <code>r/grantdb</code> with Redis deduplication.</li>
 </ul>
-<p>---</p>
+<hr>
 <h2>How It Works: The 4-Step Operational Pipeline</h2>
 <h3>01 · Install & Schedule</h3>
 <blockquote><p><strong>Initialize recurring background syncs</strong></p></blockquote>
-<blockquote><p>- On `AppInstall` and `AppUpgrade`, cancels stale `wiki_sync_poll` jobs and schedules a recurring 15-minute cron plus an initial 5-second sync.</p></blockquote>
-<p>---</p>
+<blockquote><p>- On <code>AppInstall</code> and <code>AppUpgrade</code>, cancels stale <code>wiki_sync_poll</code> jobs and schedules a recurring 15-minute cron plus an initial 5-second sync.</p></blockquote>
+<hr>
 <h3>02 · Fetch Remote Manifests</h3>
 <blockquote><p><strong>Check for documentation and release updates</strong></p></blockquote>
-<blockquote><p>- Fetches `wiki-manifest.json` and `releases/manifest.json` from `raw.githubusercontent.com` using bounded 10-second timeouts and strict slug validation.</p></blockquote>
-<p>---</p>
+<blockquote><p>- Fetches <code>wiki-manifest.json</code> and <code>releases/manifest.json</code> from <code>raw.githubusercontent.com</code> using bounded 10-second timeouts and strict slug validation.</p></blockquote>
+<hr>
 <h3>03 · Dual-Write & Broadcast Engine</h3>
 <blockquote><p><strong>Publish wiki pages and public release threads</strong></p></blockquote>
-<blockquote><p>- Strips `shields.io` badges and writes `index/all-apps/<slug>` and `<slug>` to both `v2` and `v1` wiki stores in bounded batches.</p></blockquote>
-<blockquote><p>- Posts release announcements for newly shipped public apps when `enable_release_announcements` is enabled.</p></blockquote>
-<p>---</p>
+<blockquote><p>- Strips <code>shields.io</code> badges and writes <code>index/all-apps/<slug></code> and <code><slug></code> to both <code>v2</code> and <code>v1</code> wiki stores in bounded batches.</p></blockquote>
+<blockquote><p>- Posts release announcements for newly shipped public apps when <code>enable_release_announcements</code> is enabled.</p></blockquote>
+<hr>
 <h3>04 · Verification & Deduplication</h3>
 <blockquote><p><strong>Prevent stale caches and duplicate announcements</strong></p></blockquote>
-<blockquote><p>- Caches manifest hashes in Redis only after at least one wiki write succeeds, performs live `v2` read-back verification on single-app syncs, and tracks posted announcement versions in Redis.</p></blockquote>
-<p>---</p>
+<blockquote><p>- Caches manifest hashes in Redis only after at least one wiki write succeeds, performs live <code>v2</code> read-back verification on single-app syncs, and tracks posted announcement versions in Redis.</p></blockquote>
+<hr>
 <h2>Quick Setup</h2>
-<p>1. <strong>Install</strong>: Add <strong>WikiSync Bot</strong> to your subreddit.</p>
-<p>2. <strong>Configure</strong>: Open <strong>Mod Tools > App Settings > WikiSync Bot</strong> to toggle `enable_release_announcements`.</p>
-<p>3. <strong>Trigger Operations</strong>: Open the subreddit `...` menu, select <strong>WikiSync Bot</strong>, and run incremental sync, single-app sync, force sync, `bot_knowledge` sync, or manual release broadcast.</p>
-<p>---</p>
+<ol>
+<li><strong>Install</strong>: Add <strong>WikiSync Bot</strong> to your subreddit.</li>
+<li><strong>Configure</strong>: Open <strong>Mod Tools > App Settings > WikiSync Bot</strong> to toggle <code>enable_release_announcements</code>.</li>
+<li><strong>Trigger Operations</strong>: Open the subreddit <code>...</code> menu, select <strong>WikiSync Bot</strong>, and run incremental sync, single-app sync, force sync, <code>bot_knowledge</code> sync, or manual release broadcast.</li>
+</ol>
+<hr>
 <h2>Support</h2>
 <blockquote><p><strong>Community Support & Feature Requests</strong></p></blockquote>
 <blockquote><p>For questions, troubleshooting, or bug reports, join the official community:</p></blockquote>
@@ -42,11 +44,11 @@
 <li><strong>User Guide</strong>: <a href="https://www.reddit.com/r/grantdb/wiki/wiki-sync-bot/">https://www.reddit.com/r/grantdb/wiki/wiki-sync-bot/</a></li>
 <li><strong>Technical Reference</strong>: <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/wiki-sync-bot/">https://www.reddit.com/r/grantdb/wiki/index/all-apps/wiki-sync-bot/</a></li>
 </ul>
-<p>---</p>
+<hr>
 <h2>Legal</h2>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/wiki-sync-bot/TERMS.md">Terms of Service</a></li>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/wiki-sync-bot/PRIVACY.md">Privacy Policy</a></li>
 </ul>
-<p>---</p>
+<hr>
 <p>*Built for Reddit's moderator community.*</p>
