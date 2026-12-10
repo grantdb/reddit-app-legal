@@ -3,7 +3,7 @@
 # Ultimate WWE Hub
 
 Category: Interactive  
-Version: v0.0.59  
+Version: v0.0.60  
 Visibility: Unlisted  
 Summary: Interactive WWE live event mega-thread engine with match cards, pick 'em prediction game, and dual leaderboards.
 
@@ -59,14 +59,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.60 — 2026-12-10
+- Distinct date-first post titles (remove Coming Up This Monday/Friday), remove all 'official' wording from UI/server/docs, guard finish_match against double Hub sync, quiet per-tap chant logs, and fix special-appearance rating error copy
+
 0.0.59 — 2026-12-01
 - Transform completed preview_summary cards into a Final Show Recap view with Main Event winner hero, recap stats strip, box-score results rows (NEW CHAMP / FINAL / DONE), hidden pulse dot and pre-show perks strip, and VIEW FULL SHOW RECAP & OFFICIAL RESULTS CTA
 
 0.0.58 — 2026-12-01
 - Condense expanded top header into a single compact bar + slim ticker; enlarge match tabs and add GPU-safe flashing LIVE match tab highlight; cap expanded chat log to 4 latest comments with View all in Live Chat button; make Moderator Controls collapsible in expanded mode
-
-0.0.57 — 2026-11-29
-- Fix browser freeze by removing 18 heavy non-composited box-shadow/filter animations on preview card and stopping 404 deleted-post hub polling fallback; add optional Sticky/Pin Preview Post (Slot 1/2) toggle in Mod Preview tray; enlarge preview card marquee, stats, and match row typography for prominence; restore visible Full Arena expand button for all users
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/ultimate-wwe/TERMS.md)

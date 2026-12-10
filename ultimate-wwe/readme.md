@@ -29,8 +29,8 @@ Ultimate WWE Hub powers a streamlined 3-post ecosystem for wrestling communities
 
 ### 02 · Pre-Show Build-Up & Card Curation
 
-> **Set the Card & Lock Community Picks**
-> - Moderators edit individual matchups, add impromptu matches, or use **Full Match Card** bulk import (including Hub schedule loading) to set or replace the full card.
+> **Set the Card, Publish a Preview Post & Lock Community Picks**
+> - Moderators edit individual matchups, add impromptu matches, or use **Full Match Card** bulk import (including Hub schedule loading) to set or replace the full card, and can optionally publish a **Match Card Preview** post (Markdown or Webview) linking to the live thread.
 > - Community members view superstar W-L records, streaks, and championship stakes, then tap to lock in pre-match winner predictions.
 
 ---
@@ -43,7 +43,7 @@ Ultimate WWE Hub powers a streamlined 3-post ecosystem for wrestling communities
 
 ---
 
-### 04 · Official Results & Post-Show Recap
+### 04 · Final Results & Post-Show Recap
 
 > **Crown Winners, Sync Belts & Archive the Show**
 > - Moderators declare winners, finish methods, and title changes, automatically updating Hub championship reigns and superstar records.

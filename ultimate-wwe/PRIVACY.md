@@ -7,7 +7,7 @@ This Privacy Policy describes how the Ultimate WWE Hub Devvit application collec
 ## Information Collection & Processing
 The App operates exclusively on Reddit's developer platform (Devvit). When you interact with live event threads, the App processes the following public information via the Reddit API:
 - **Reddit User IDs and Usernames**: Used to attribute prediction ballots, calculate points, and display event and all-time leaderboard rankings.
-- **Match Predictions**: Stored to score selections against official match results.
+- **Match Predictions**: Stored to score selections against recorded match results.
 - **Participation History**: Aggregated count of events joined and cumulative points earned.
 
 No sensitive personal data, passwords, email addresses, or external tracking identifiers are collected, sold, or shared with third parties.
