@@ -14,8 +14,8 @@ Suspended Remove safely clears content left behind by suspended, deleted, or sha
 - **Three waiting-stage modes**: Choose between Filter & Hide, Filter & Keep Public, or Temporary Remove.
 - **Automated account recovery**: Automatically restore and approve content if an account becomes accessible again.
 - **Historical Post Cleanup**: Optionally search the subreddit and go back in time to remove (and optionally lock) past posts from confirmed suspended users.
-- **User Removal Reason & Post Locking**: Optionally post a moderator-distinguished (and stickied/locked) removal comment on final action with configurable scope and prior-removal guards, and optionally lock removed posts.
-- **Detailed Mod Notes**: Attach custom internal mod notes and user profile notes at every stage of the check.
+- **User Removal Reason & Post/Comment Locking**: Optionally post a moderator-distinguished (and stickied/locked) removal comment on final action with configurable scope and prior-removal guards, and independently toggle locking removed posts and removed comments.
+- **Source-Aware Queue Removal Reasons & Mod Notes**: Automatically attaches a source-aware subreddit Removal Reason (replacing `Add removal reason` in the Removed Queue with labels like `Suspended Remove (Orig: Reddit Spam)`) plus detailed internal mod notes and user profile notes.
 - **Background queue scanning**: Continuously scans posts and comments across modqueue and spam folders.
 - **Opt-in live submit scanning**: Optionally enable immediate author verification on `PostSubmit` and/or `CommentSubmit` (both start OFF by default in settings).
 
@@ -56,7 +56,8 @@ Suspended Remove safely clears content left behind by suspended, deleted, or sha
   - *Temporary Remove*: Moves items to the removed queue during multi-day checks.
 - **Automatic Account Recovery**: If an account is unsuspended or verified accessible on a subsequent check, Suspended Remove can automatically approve the item.
 - **Optional User Removal Reason Comment**: Optionally post a distinguished, stickied, and locked removal reason comment on final action (Posts only or Posts & comments) with customizable `{author}`, `{subreddit}`, and `{itemType}` placeholders and a prior-removal guard to prevent double-commenting.
-- **Optional Post Locking**: Independently toggle locking removed posts on final action and locking removed historical posts.
+- **Optional Post & Comment Locking**: Independently toggle locking removed posts on final action, locking removed comments on final action (after any removal reply is posted), and locking removed historical posts.
+- **Source-Aware Queue Removal Reasons (Saved Responses in Mod Tools)**: Because Reddit's Removed Queue card pill can only display saved subreddit Removal Reason titles, Suspended Remove lazily creates concise source-aware Removal Reasons in **Mod Tools > Saved Responses > Removal Reasons** (such as `Suspended Remove: Suspended Account`, `Suspended Remove (Orig: Reddit Spam)`, `Suspended Remove (Orig: AutoMod)`, or `Suspended Remove [WAITING] (Orig: Spam)`) only for sources actually encountered in your subreddit. Expect roughly **4-6 `Suspended Remove` entries** to appear in your Mod Tools Saved Responses list (and in your moderators' manual "Add removal reason" dropdown) over time so the Removed Queue clearly shows both Suspended Remove and the original filter/removal source.
 - **Optional Historical Content Cleanup**: When enabled in Mod Settings, the app searches subreddit archives to remove (and optionally lock) past posts submitted by confirmed suspended authors.
 - **Granular Mod Notes**: Independently toggle and customize internal mod notes attached during the waiting stage and final removal.
 - **Automated Retention Capping**: Items in the verification pipeline are automatically expired and pruned after 14 days.

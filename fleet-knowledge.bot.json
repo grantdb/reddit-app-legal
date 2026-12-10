@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T04:02:25.745Z",
+  "generatedAt": "2026-12-10T05:36:26.999Z",
   "subreddit": "grantdb",
   "apps": [
     {
@@ -55,7 +55,7 @@
       "menuItems": [
         "Suspended Remove: Waiting Queue & Scan"
       ],
-      "settingsCount": 29,
+      "settingsCount": 30,
       "links": {
         "readme": "https://www.reddit.com/r/grantdb/wiki/suspended-remove",
         "wiki": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/suspended-remove",
@@ -68,7 +68,7 @@
         "troubleshooting": "Check the Suspended Remove troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-07"
+      "lastUpdated": "2026-12-10"
     },
     {
       "appId": "sticky-pro",

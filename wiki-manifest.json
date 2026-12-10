@@ -36,7 +36,7 @@
   "sgteam-dispatch": "68b3d30a23a91499",
   "stargate-trivia": "fa7fa82bb78fdddc",
   "sticky-pro": "0c41a27f2167b33b",
-  "suspended-remove": "8b6f8d98e57ef8f7",
+  "suspended-remove": "7a0afa2e15b672c6",
   "testrank": "fd92e5413b3ad18b",
   "user-board": "f88e517943ec14b6",
   "user-guard": "a36fb60d4267a07c",
@@ -53,5 +53,5 @@
   "logscan": "83bc1cb5c7b0abd1",
   "postlimiter": "be39b29e63eb0fd5",
   "modconnect": "d0d8ffb056ff7f97",
-  "bot_knowledge": "bde7d46722b02a25"
+  "bot_knowledge": "bdc64776b45589b0"
 }
