@@ -71,7 +71,7 @@
   },
   "ai-checker": {
     "name": "AI Checker",
-    "version": "0.0.92",
+    "version": "0.0.93",
     "visibility": "public"
   },
   "mod-snapshot": {

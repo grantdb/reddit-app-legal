@@ -10,10 +10,10 @@ QueueClue gives moderators a clear, read-only explanation of why a post or comme
 
 ## At a Glance
 
-- **Zero-Mutation Safety**: Operates strictly in read-only inspection mode with zero automated approvals, removals, or state mutations.
-- **Unified Multi-Source Diagnosis**: Combines AutoModerator filter events, broker ModAction history, on-demand moderation log scans, native removal reasons, removal notices, and author context into a single chronological view.
-- **Explicit Author & Account Context**: Surfaces account age, global and subreddit karma, email verification, prior community mod notes, and explicit status when an author account is deleted, suspended, or unavailable.
-- **Preserved Queue Context**: Opens a native explanation popover modal so moderators review context and close it without losing their queue position.
+- **Zero-Mutation Safety**: Operates strictly in read-only inspection mode with zero automated approvals, removals, mod note writes, or state mutations.
+- **Unified Multi-Source Diagnosis**: Combines AutoModerator filter events, broker ModAction history, configurable on-demand moderation log scans (`50` or `100` recent entries), native removal reasons, removal notices, and author context into a single chronological view.
+- **Explicit Author Context, Mod Notes & Subreddit History**: Surfaces account age, global and subreddit karma, email verification, the 5 most recent user mod notes (label, text, operator, and time), optional on-demand previous posts and comments strictly within the current subreddit (never persisted), and explicit status when an author account is deleted, suspended, or unavailable.
+- **Preserved Queue Context**: Opens a native read-only review modal so moderators inspect context and close it without losing their queue position.
 
 ---
 
@@ -38,8 +38,8 @@ QueueClue gives moderators a clear, read-only explanation of why a post or comme
 ### 03 · Inspect & Classify
 
 > **Ground-Truth Evidence Evaluation**
-> - Evaluates captured AutoModerator events, moderation log entries, native removal reasons, and correlated removal notices without overstating uncertain signals.
-> - Fetches author context and community mod note history on demand, explicitly reporting deleted, suspended, or 404/unavailable accounts.
+> - Evaluates captured AutoModerator events, moderation log entries (configurable `50` or `100` entry scan depth), native removal reasons, and correlated removal notices without overstating uncertain signals.
+> - Fetches author context, recent community mod notes, and optional current-subreddit post/comment history on demand (never persisted), explicitly reporting deleted, suspended, or 404/unavailable accounts.
 
 ---
 
@@ -55,7 +55,8 @@ QueueClue gives moderators a clear, read-only explanation of why a post or comme
 
 1. **Install**: Add **QueueClue** to your subreddit from the Reddit App Directory.
 2. **Open Queue**: Navigate to your subreddit's **Needs Review** queue in desktop Reddit Mod Tools.
-3. **Inspect Item**: Open the item's moderator action menu and click **QueueClue: Why filtered?** to view the diagnostic summary.
+3. **Inspect Item**: Open the item's moderator action menu and click **QueueClue: Why filtered?** to view the review summary.
+4. **Optional Settings**: Configure **Mod Tools > Installed Apps > QueueClue** to toggle author subreddit history (`showAuthorHistory`), adjust **Moderation Log Scan Depth** (`50` or `100`), or set your community time zone.
 
 ---
 

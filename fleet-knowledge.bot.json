@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T04:09:15.208Z",
+  "generatedAt": "2026-12-10T04:02:25.745Z",
   "subreddit": "grantdb",
   "apps": [
     {
@@ -3035,7 +3035,8 @@
       "setupSteps": [
         "Install: Add QueueClue to your subreddit from the Reddit App Directory.",
         "Open Queue: Navigate to your subreddit's Needs Review queue in desktop Reddit Mod Tools.",
-        "Inspect Item: Open the item's moderator action menu and click QueueClue: Why filtered?** to view the diagnostic summary."
+        "Inspect Item: Open the item's moderator action menu and click QueueClue: Why filtered?** to view the review summary.",
+        "Optional Settings: Configure Mod Tools > Installed Apps > QueueClue to toggle author subreddit history (`showAuthorHistory`), adjust Moderation Log Scan Depth (`50` or `100`), or set your community time zone."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -3079,7 +3080,7 @@
         "troubleshooting": "Check the QueueClue troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-09"
+      "lastUpdated": "2026-12-10"
     },
     {
       "appId": "piracy-guard",

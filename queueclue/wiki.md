@@ -3,7 +3,7 @@
 # QueueClue
 
 Category: Utility  
-Version: v0.0.26  
+Version: v0.0.27  
 Visibility: Public  
 Summary: Find the available source and reason behind a queue item.
 
@@ -52,21 +52,22 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 ## Setup and Usage
 - Install: Add QueueClue to your subreddit from the Reddit App Directory.
 - Open Queue: Navigate to your subreddit's Needs Review queue in desktop Reddit Mod Tools.
-- Inspect Item: Open the item's moderator action menu and click QueueClue: Why filtered?** to view the diagnostic summary.
+- Inspect Item: Open the item's moderator action menu and click QueueClue: Why filtered?** to view the review summary.
+- Optional Settings: Configure Mod Tools > Installed Apps > QueueClue to toggle author subreddit history (`showAuthorHistory`), adjust Moderation Log Scan Depth (`50` or `100`), or set your community time zone.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.27 — 2026-12-10
+- Restore strictly read-only modal (remove Quick Add User Mod Note / addModNote write action) and document v0.0.26 read-only features & settings in README for Devvit App Review
+
 0.0.26 — 2026-12-09
 - Phases 1-3: display 5 most recent user mod notes (text/label/mod/time), on-demand author previous posts & comments in subreddit (with removed/live status & toggle), parallelized fetchAuthorContext, configurable mod log scan depth (50/100), plain-English Review Summary label, and optional Quick Add User Mod Note in modal
 
 0.0.25 — 2026-11-24
 - Retry thrown 'redis: transaction failed' optimistic-lock conflicts in saveModActionEvidence
-
-0.0.24 — 2026-11-16
-- Guard JSON.parse in getAutoModFilterEvidence, bound getModNotes to get(100), and fix 7-day ModAction TTL in README
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/queueclue/TERMS.md)
