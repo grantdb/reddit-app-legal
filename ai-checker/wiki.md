@@ -3,7 +3,7 @@
 # AI Checker
 
 Category: Security  
-Version: v0.0.92  
+Version: v0.0.93  
 Visibility: Public  
 Summary: Moderator-triggered AI detection engine. Upgraded to native Gemini 1.5 Flash for high-speed analysis.
 
@@ -77,14 +77,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.93 — 2026-12-10
+- Upgrade LocalForensicAdapter with PNG chunk-aware C2PA/XMP scanning (caBX/iTXt/tEXt/eXIf at any offset), IPTC compositeWithTrainedAlgorithmicMedia (edited with AI) + Google AI/OpenAI/Meta signatures, deterministic-hit toast fix, Reddit AI Info link in Modmail reports, and unit tests
+
 0.0.92 — 2026-12-09
 - Add zero-API LocalForensicAdapter (C2PA, Stable Diffusion/ComfyUI/Midjourney/Firefly metadata, authentic camera EXIF, native diffusion dims, invisible Unicode watermarks, LLM stylometry), Smart Hybrid mode (Local First -> API only when uncertain) + Local Only mode, minScoreToComment + manualScanOutputMode, 3-image gallery scanning, 8s timeout + 4MB guard & removal of URL-text hallucination fallback in gemini.ts, and quiet idle PostCreate logs
 
 0.0.91 — 2026-11-11
 - Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.
-
-0.0.90 — 2026-11-04
-- Standard fleet synchronization and maintenance.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/ai-checker/TERMS.md)

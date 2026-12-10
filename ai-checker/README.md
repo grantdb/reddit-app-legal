@@ -10,7 +10,7 @@ AI Checker helps subreddit moderators identify AI-generated images and text usin
 
 ## At a Glance
 
-- **Zero-API Local Forensics**: Works out of the box with no API keys by inspecting C2PA metadata, generator parameters, camera EXIF counter-signals, native diffusion dimensions, invisible Unicode watermarks, and LLM stylometry.
+- **Zero-API Local Forensics**: Works out of the box with no API keys by inspecting C2PA / IPTC *"created or edited with AI"* metadata (including PNG `caBX`/`iTXt` chunks at any offset), generator parameters, camera EXIF counter-signals, native diffusion dimensions, invisible Unicode watermarks, and LLM stylometry.
 - **Smart Hybrid Escalation**: Runs free local forensics first and only calls configured external APIs when inconclusive, cutting API usage by 50-80%.
 - **Multi-AI Consensus**: Supports Gemini, Sightengine, Hive, and GPTZero cross-validation with divergence alerts.
 - **Gallery & Threshold Controls**: Scans up to 3 images per gallery post, respects a configurable minimum AI score to comment publicly, and supports private Modmail + toast manual scans.
