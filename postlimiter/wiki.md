@@ -3,7 +3,7 @@
 # PostLimiter
 
 Category: Moderation  
-Version: v0.0.7  
+Version: v0.0.8  
 Visibility: Unlisted  
 Summary: Configurable independent per-user, per-subject rolling post quota engine for Reddit moderators.
 
@@ -59,7 +59,7 @@ Subreddit moderators configure the app in Mod Tools -> App Settings.
 - countRemovedByPostLimiter: Keep PostLimiter-Removed Posts Counted (boolean, default: false). Default OFF.
 - countRemovedByModerator: Count Posts Removed by Moderators (boolean, default: false). Default OFF: enable if moderator-removed posts should keep counting.
 - countRemovedByAutoModerator: Count Posts Removed by AutoModerator (boolean, default: false). Default OFF.
-- countDeletedByAuthor: Count Posts Deleted by Author (boolean, default: false). Default OFF: deleting a post frees the user quota slot.
+- countDeletedByAuthor: Count Posts Deleted by Author (boolean, default: false). Default OFF: deleting a post frees the user quota slot. Turn ON to block delete-and-repost bypasses (deleted post text is still scrubbed for privacy compliance).
 - countMarkedAsSpam: Count Posts Marked as Spam (boolean, default: false). Default OFF.
 - recountOnModApproval: Restore Counted Status When Approved by Moderator (boolean, default: true). Restore Counted Status When Approved by Moderator
 - reevaluateOnFlairChange: Re-Attribute Subject on Post Flair Change (boolean, default: true). Re-Attribute Subject on Post Flair Change
@@ -125,6 +125,9 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Settings size limit: `additionalSubjectsJson` supports up to 16,384 bytes and 50 subject rules.
 
 ## Version History
+0.0.8 — 2026-12-10
+- Stage 1 delete-and-repost fix: filter PostDelete by event.source (ignore mod/admin removals), protect deleted_by_author slots from subsequent removelink overwrites, compliance-safe SHA-256 scrubbed TopicSignatureRecord matching + duplicateTitlesKey cleanup, enhanced PostDelete logging, and regression unit tests
+
 0.0.7 — 2026-12-04
 - Attach visible PostLimiter removal notes (post.addRemovalNote) on all filter/remove actions for the Removed Queue, and add 60s PostDelete tombstone guard against early PostDelete-before-PostSubmit races
 
@@ -135,9 +138,6 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Scrub deleted post titles and URLs from Redis on `PostDelete` for Reddit User Content Deletion compliance
 - Add 24-hour Redis-throttled lazy bootstrap for the 6-hour scheduled cleanup job on Pure Blocks installs
 - Redact raw author/moderator usernames from routine console logs and quiet duplicate `PostCreate` skip logs
-
-0.0.5 — 2026-11-24
-- Add Filter + Comment (filter_comment) and Filter Only (filter) actions and make filter_comment the default across all PostLimiter removal/exceed actions
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/postlimiter/TERMS.md)
