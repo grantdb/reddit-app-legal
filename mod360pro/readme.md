@@ -143,6 +143,17 @@ mod360pro is built strictly on human-in-the-loop principles. All automated actio
 
 ---
 
+## Fetch Domains
+
+When optional local AI image forensics is enabled, `mod360pro` fetches image bytes (capped at 4 MB and an 8-second timeout) exclusively from the following hostnames to inspect embedded C2PA, IPTC, XMP, PNG metadata chunks, and camera EXIF headers without calling third-party AI APIs:
+
+- `i.redd.it`
+- `preview.redd.it`
+- `external-preview.redd.it`
+- `i.imgur.com`
+
+---
+
 ## Support
 
 > **Official Support Community**: [https://www.reddit.com/r/grantdb](https://www.reddit.com/r/grantdb)
