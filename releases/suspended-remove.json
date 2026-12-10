@@ -1,16 +1,16 @@
 {
   "slug": "suspended-remove",
   "title": "Suspended Remove",
-  "version": "1.0.106",
+  "version": "1.0.107",
   "date": "2026-12-10",
   "category": "Security",
   "description": "High-precision account purification engine. Fleet-wide security infrastructure.",
   "visibility": "Public",
-  "notes": "- Source-aware Removed Queue Removal Reasons (Option A: Suspended Remove (Orig: ...)), self-healing reasonId cache + pre-lock attachment order, lockRemovedComments setting, [LOCKED]/[reason:] observability logs, graceful 7 PERMISSION_DENIED admin takedown handling, and README Saved Responses documentation",
-  "postTitle": "[App Update] Suspended Remove v1.0.106 Released",
-  "postBody": "# Suspended Remove v1.0.106 is Now Available\n\n> **High-precision account purification engine. Fleet-wide security infrastructure.**\n\n---\n\n### What's New in v1.0.106\n- Source-aware Removed Queue Removal Reasons (Option A: Suspended Remove (Orig: ...)), self-healing reasonId cache + pre-lock attachment order, lockRemovedComments setting, [LOCKED]/[reason:] observability logs, graceful 7 PERMISSION_DENIED admin takedown handling, and README Saved Responses documentation\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Security\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/suspended-remove)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/suspended-remove)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Suspended Remove** and click **Update** (or verify it displays `v1.0.106`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
+  "notes": "- Fix 20x recovery re-queue loop & spam-queue leak: delete stale 24h user_suspended_v2_<author> cache and set 7d item_processed_v2_<itemId> on user recovery (Path A), plus defensive user_suspended_v2_ cleanup on successful getUserByUsername lookups",
+  "postTitle": "[App Update] Suspended Remove v1.0.107 Released",
+  "postBody": "# Suspended Remove v1.0.107 is Now Available\n\n> **High-precision account purification engine. Fleet-wide security infrastructure.**\n\n---\n\n### What's New in v1.0.107\n- Fix 20x recovery re-queue loop & spam-queue leak: delete stale 24h user_suspended_v2_<author> cache and set 7d item_processed_v2_<itemId> on user recovery (Path A), plus defensive user_suspended_v2_ cleanup on successful getUserByUsername lookups\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Security\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/suspended-remove)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/suspended-remove)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Suspended Remove** and click **Update** (or verify it displays `v1.0.107`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
   "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/suspended-remove",
   "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/suspended-remove-flowchart.png",
   "directoryUrl": "https://developers.reddit.com/apps/suspended-remove",
-  "generatedAt": "2026-12-10T05:36:27.042Z"
+  "generatedAt": "2026-12-10T19:21:10.733Z"
 }
