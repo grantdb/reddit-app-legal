@@ -9,7 +9,7 @@ ModConnect is a Reddit-native moderator recruiting, evaluation, and onboarding p
 ## At a Glance
 
 - **Structured Roles & Automated Eligibility**: Launch open roles from 3 built-in templates (Basic Moderator, Community Volunteer, Event Helper) with 6 question types, openings caps, optional deadlines, and automatic checks for account age, karma, verified email, and subreddit ban status.
-- **Interactive Recruitment Posts**: Opening a role publishes a subreddit-branded recruitment post where community members verify eligibility, apply, track their own status, and withdraw before a final decision.
+- **Interactive Recruitment Posts & Custom Themes**: Opening a role publishes a subreddit-branded recruitment post with 3 selectable theme templates (**Professional**, **Fun**, **Spotlight**), Dark/Light color modes, and 6 accent color presets (plus custom hex) where community members verify eligibility, apply, track their own status, and withdraw before a final decision.
 - **Private Moderator Review & Audit Trail**: Score candidates (1-5), record recommendations and private notes, advance applicants through the pipeline, safely reopen rejected applications or revoke acceptances when plans change, and export audit logs as CSV or Markdown.
 - **Archivable Modmail & Onboarding**: Receive archivable Modmail Inbox alerts on new applications, send polite decision notices without leaking private notes, and track 6 customizable onboarding tasks for accepted candidates.
 

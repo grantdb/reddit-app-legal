@@ -178,5 +178,9 @@
   "queueclue": {
     "version": "0.0.27",
     "updatedAt": "2026-12-10T04:02:25.790Z"
+  },
+  "modconnect": {
+    "version": "0.0.9",
+    "updatedAt": "2026-12-10T21:21:14.843Z"
   }
 }

@@ -1,0 +1,16 @@
+{
+  "slug": "modconnect",
+  "title": "ModConnect",
+  "version": "0.0.9",
+  "date": "2026-12-10",
+  "category": "Moderation",
+  "description": "ModConnect helps community moderators recruit, review, and onboard moderators directly inside Reddit.",
+  "visibility": "Public",
+  "notes": "- Promote ModConnect to Public Review with updated storefront README documenting customizable recruitment post themes (Professional/Fun/Spotlight, Dark/Light mode, accent colors)",
+  "postTitle": "[App Update] ModConnect v0.0.9 Released",
+  "postBody": "# ModConnect v0.0.9 is Now Available\n\n> **ModConnect helps community moderators recruit, review, and onboard moderators directly inside Reddit.**\n\n---\n\n### What's New in v0.0.9\n- Promote ModConnect to Public Review with updated storefront README documenting customizable recruitment post themes (Professional/Fun/Spotlight, Dark/Light mode, accent colors)\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/modconnect)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/modconnect)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **ModConnect** and click **Update** (or verify it displays `v0.0.9`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
+  "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/modconnect",
+  "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/modconnect-flowchart.png",
+  "directoryUrl": "https://developers.reddit.com/apps/modconnect",
+  "generatedAt": "2026-12-10T21:21:14.840Z"
+}
