@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T23:21:43.524Z",
+  "generatedAt": "2026-12-11T23:30:49.591Z",
   "subreddit": "grantdb",
   "apps": [
     {
@@ -3430,9 +3430,9 @@
         "subsignals"
       ],
       "setupSteps": [
-        "Install Sub Signals on your subreddit from the Reddit Developer Portal.",
-        "Open your subreddit moderator menu and click Open Sub Signals to create or open the dashboard post.",
-        "Click Sync Now in the Status drawer to capture your initial snapshot immediately, then let the hourly UTC collectors build 7-day and 30-day history automatically."
+        "Install: Add Sub Signals to your subreddit from the Reddit Developer Portal.",
+        "Open Dashboard: Select Open Sub Signals from the subreddit moderator menu to create or open the dashboard post.",
+        "Capture Initial Snapshot: Open Status and click Sync Now to populate your initial metrics immediately, then let the hourly UTC collectors build 7-day and 30-day history automatically."
       ],
       "commonIssues": [],
       "troubleshooting": {

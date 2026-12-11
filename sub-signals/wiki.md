@@ -3,7 +3,7 @@
 # Sub Signals
 
 Category: Moderation  
-Version: v0.0.2  
+Version: v0.0.3  
 Visibility: Unlisted  
 Summary: Strictly read-only moderator analytics dashboard tracking live moderation activity, queue health, content trends, and contributor insights.
 
@@ -46,15 +46,18 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key patterns: sub-signals:dashboard-post:v1:, ss:index:action-days, ss:index:content-days, ss:index:comment-days, ss:index:queue-days, ss:seen:actions
 
 ## Setup and Usage
-- Install Sub Signals on your subreddit from the Reddit Developer Portal.
-- Open your subreddit moderator menu and click Open Sub Signals to create or open the dashboard post.
-- Click Sync Now in the Status drawer to capture your initial snapshot immediately, then let the hourly UTC collectors build 7-day and 30-day history automatically.
+- Install: Add Sub Signals to your subreddit from the Reddit Developer Portal.
+- Open Dashboard: Select Open Sub Signals from the subreddit moderator menu to create or open the dashboard post.
+- Capture Initial Snapshot: Open Status and click Sync Now to populate your initial metrics immediately, then let the hourly UTC collectors build 7-day and 30-day history automatically.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.3 — 2026-12-11
+- Update README.md to exact fleet standard template (Support blockquote and Legal links pointing to https://github.com/grantdb/reddit-app-legal/blob/main/sub-signals/TERMS.md and PRIVACY.md).
+
 0.0.2 — 2026-12-11
 - Phase 1 + Phase 2: Devvit Web moderator dashboard with hourly mod/content snapshot collectors, Redis aggregates, daily rollup/cleanup, 24h/7d/30d insights endpoints, and live Content & Users tabs.
 
