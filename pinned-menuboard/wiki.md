@@ -3,7 +3,7 @@
 # Pinned Menuboard
 
 Category: Moderation  
-Version: v0.0.91  
+Version: v0.0.92  
 Visibility: Public  
 Summary: Centralized interactive showcase for featured community posts, threads, and resources with custom thumbnails and themes.
 
@@ -53,6 +53,9 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.92 — 2026-12-11
+- Add mobile-friendly Recent Posts Picker (/api/recent-posts) in Manage Posts tab + fix 500 Internal server error on mobile Direct Add (/s/ share link detection, redd.it support, strict t3_ validation, safe getPostById error handling).
+
 0.0.91 — 2026-12-04
 - Upgrade automatic thumbnail resolver (Devvit 0.15 gallery array, oEmbed, bodyHtml, crosspost parent, author Snoovatar/app-icon fallback, URL sanitization), add auto/custom imageSource tracking with self-healing preview.redd.it refresh, and add 1-click Refresh Thumbnails in Manage Posts
 - Upgrade automatic thumbnail extraction with an 8-tier Devvit 0.15 resolver (fixed `GalleryMedia[]` array parsing, `secureMedia.oembed.thumbnailUrl`, `bodyHtml`/`body` embedded images, 1-hop `crosspostParentId` fallback, author Snoovatar/app-icon fallback, `&amp;` decoding, and sentinel URL filtering)
@@ -65,9 +68,6 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Add smart category pills (`GAME`, `GUIDE`, `UPDATE`, `DISCUSSION`, `RESOURCE`, `FEATURED`), skeleton shimmer loader, keyboard/focus accessibility, and `prefers-reduced-motion` compliance
 - Refresh Customize modal with segmented tabs, modern toggle switch, single canonical scroller (removing nested list scroll & legacy scroll buttons), and 5 Accent Color presets (Blue, Emerald, Amber, Violet, Crimson)
 - Return trimmed `posts` from `/api/settings` when `maxSlots` is reduced and quiet routine `/api/init` fast-cache logs
-
-0.0.89 — 2026-11-16
-- Enforce mod & cross-subreddit checks on menu/manage handlers, make withRedisLock atomic, remove stack trace leak & emoji, scope client cache, and align README
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/pinned-menuboard/TERMS.md)

@@ -246,7 +246,7 @@
   },
   "piracy-guard": {
     "name": "Piracy Guard",
-    "version": "0.0.8",
+    "version": "0.0.9",
     "visibility": "public"
   },
   "moddispatch": {
