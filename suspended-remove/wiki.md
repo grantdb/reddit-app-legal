@@ -3,7 +3,7 @@
 # Suspended Remove
 
 Category: Security  
-Version: v1.0.107  
+Version: v1.0.108  
 Visibility: Public  
 Summary: High-precision account purification engine. Fleet-wide security infrastructure.
 
@@ -87,14 +87,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+1.0.108 — 2026-12-11
+- Add self-healing ensureScanJobScheduled guard (1h Redis throttle) on SubmitScan and Waiting Queue menu, plus immediate scan on AppUpgrade so dropped recurring scanModqueueJob crons recover automatically.
+
 1.0.107 — 2026-12-10
 - Fix 20x recovery re-queue loop & spam-queue leak: delete stale 24h user_suspended_v2_ cache and set 7d item_processed_v2_ on user recovery (Path A), plus defensive user_suspended_v2_ cleanup on successful getUserByUsername lookups
 
 1.0.106 — 2026-12-10
 - Source-aware Removed Queue Removal Reasons (Option A: Suspended Remove (Orig: ...)), self-healing reasonId cache + pre-lock attachment order, lockRemovedComments setting, [LOCKED]/[reason:] observability logs, graceful 7 PERMISSION_DENIED admin takedown handling, and README Saved Responses documentation
-
-1.0.105 — 2026-12-07
-- Add optional user-facing removal reason comment (distinguished/stickied/locked, scope & prior-removal guard, customizable template), optional post locking on final action and historical cleanup, fix GuardHub menu label, attributed historical/check-complete notes, atomic submit dedup, and README pipeline accuracy
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/suspended-remove/TERMS.md)
