@@ -3,7 +3,7 @@
 # Mod360 Pro
 
 Category: Moderation  
-Version: v0.0.75  
+Version: v0.0.76  
 Visibility: Public  
 Summary: Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.
 
@@ -86,14 +86,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.76 — 2026-12-11
+- Option A UI visual separation (deepened canvas, alternating section-card surface tints, recessed inset metric/sub-panel tiles, header dividers, 18px section gaps), Queue & Tools default sub-tab reordered to Held Posts (always ready) with Add-On badges on opt-in tabs, and Option A Single Persistent Sentinel browser-back coordinator (closes Search/Help to exact working section & scrollY without jumping to Status or exiting expanded mode)
+
 0.0.75 — 2026-12-10
 - Remove wildcard-origin window.parent.postMessage('*', ...) in exitExpandedModeDirect() and use official @devvit/client exitExpandedMode() to clear Devvit App Review Security warning
 
 0.0.74 — 2026-12-10
 - v0.0.74 4-track standalone parity (Suspended Accounts Option A + v1.0.107 recovery fix, PostLimiter onPostDelete + SHA-256 + deletedByAuthor, AI Detection PNG chunk-aware C2PA/IPTC/EXIF + UI + Modmail, QueueClue read-only Author Context) PLUS v0.0.75 Rules Hub / Automations / Safety Filters integration, multi-target AutoMod YAML Paste Advisor & 13-app 3rd-party Mod App Migration Advisor, renamed Import & Advisor tab, mobile-safe Global Header Search modal (Ctrl+K, settings + help), and 7 new Help articles (ART-044 to ART-050)
-
-0.0.73 — 2026-12-09
-- Parity with post-title-check: add Copy & Resubmit delivery mode (comment_only/both/pm_only/off), include body/URL toggles, hide on banned phrase removals, direct resubmit link, Markdown/mention defanging, unbalanced fence & truncation handling, and 9800-char clamp
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/mod360pro/TERMS.md)

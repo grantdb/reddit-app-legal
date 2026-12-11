@@ -1,16 +1,16 @@
 {
   "slug": "mod360pro",
   "title": "Mod360 Pro",
-  "version": "0.0.75",
-  "date": "2026-12-10",
+  "version": "0.0.76",
+  "date": "2026-12-11",
   "category": "Moderation",
   "description": "Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.",
   "visibility": "Public",
-  "notes": "- Remove wildcard-origin window.parent.postMessage('*', ...) in exitExpandedModeDirect() and use official @devvit/client exitExpandedMode() to clear Devvit App Review Security warning",
-  "postTitle": "[App Update] Mod360 Pro v0.0.75 Released",
-  "postBody": "# Mod360 Pro v0.0.75 is Now Available\n\n> **Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.**\n\n---\n\n### What's New in v0.0.75\n- Remove wildcard-origin window.parent.postMessage('*', ...) in exitExpandedModeDirect() and use official @devvit/client exitExpandedMode() to clear Devvit App Review Security warning\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/mod360pro)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/mod360pro)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Mod360 Pro** and click **Update** (or verify it displays `v0.0.75`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
+  "notes": "- Option A UI visual separation (deepened canvas, alternating section-card surface tints, recessed inset metric/sub-panel tiles, header dividers, 18px section gaps), Queue & Tools default sub-tab reordered to Held Posts (always ready) with Add-On badges on opt-in tabs, and Option A Single Persistent Sentinel browser-back coordinator (closes Search/Help to exact working section & scrollY without jumping to Status or exiting expanded mode)",
+  "postTitle": "[App Update] Mod360 Pro v0.0.76 Released",
+  "postBody": "# Mod360 Pro v0.0.76 is Now Available\n\n> **Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.**\n\n---\n\n### What's New in v0.0.76\n- Option A UI visual separation (deepened canvas, alternating section-card surface tints, recessed inset metric/sub-panel tiles, header dividers, 18px section gaps), Queue & Tools default sub-tab reordered to Held Posts (always ready) with Add-On badges on opt-in tabs, and Option A Single Persistent Sentinel browser-back coordinator (closes Search/Help to exact working section & scrollY without jumping to Status or exiting expanded mode)\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/mod360pro)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/mod360pro)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Mod360 Pro** and click **Update** (or verify it displays `v0.0.76`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
   "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/mod360pro",
   "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/mod360pro-flowchart.png",
   "directoryUrl": "https://developers.reddit.com/apps/mod360pro",
-  "generatedAt": "2026-12-10T20:31:20.254Z"
+  "generatedAt": "2026-12-11T03:52:52.752Z"
 }
