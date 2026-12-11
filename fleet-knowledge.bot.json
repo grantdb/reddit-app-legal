@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T19:24:32.882Z",
+  "generatedAt": "2026-12-11T23:21:43.524Z",
   "subreddit": "grantdb",
   "apps": [
     {
@@ -3412,6 +3412,67 @@
       },
       "status": "active",
       "lastUpdated": "2026-11-26"
+    },
+    {
+      "appId": "sub-signals",
+      "slug": "sub-signals",
+      "appName": "Sub Signals",
+      "aliases": [
+        "sub-signals",
+        "sub signals",
+        "subsignals"
+      ],
+      "summary": "Strictly read-only moderator analytics dashboard tracking live moderation activity, queue health, content trends, and contributor insights.",
+      "keywords": [
+        "sub-signals",
+        "sub signals",
+        "moderation",
+        "subsignals"
+      ],
+      "setupSteps": [
+        "Install Sub Signals on your subreddit from the Reddit Developer Portal.",
+        "Open your subreddit moderator menu and click Open Sub Signals to create or open the dashboard post.",
+        "Click Sync Now in the Status drawer to capture your initial snapshot immediately, then let the hourly UTC collectors build 7-day and 30-day history automatically."
+      ],
+      "commonIssues": [],
+      "troubleshooting": {
+        "install_setup": [],
+        "permissions_access": [],
+        "configuration": [],
+        "syntax_formatting": [],
+        "expected_behavior": [],
+        "bug_report": [],
+        "feature_request": [],
+        "docs_help": [
+          "Check app console logs via devvit logs <subreddit> for diagnostic output."
+        ]
+      },
+      "capabilities": {
+        "reddit": true,
+        "redis": true,
+        "http": false,
+        "scheduler": true,
+        "customPost": true
+      },
+      "triggers": [
+        "CommentSubmit",
+        "CommentCreate"
+      ],
+      "menuItems": [],
+      "settingsCount": 0,
+      "links": {
+        "readme": "https://www.reddit.com/r/grantdb/wiki/sub-signals",
+        "wiki": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/sub-signals",
+        "github": "https://github.com/grantdb/sub-signals",
+        "terms": "https://github.com/grantdb/reddit-app-legal/blob/main/sub-signals/TERMS.md",
+        "privacy": "https://github.com/grantdb/reddit-app-legal/blob/main/sub-signals/PRIVACY.md"
+      },
+      "replyTemplates": {
+        "welcome": "Welcome to r/grantdb support! Here is reference information for Sub Signals.",
+        "troubleshooting": "Check the Sub Signals troubleshooting guide or view logs via devvit logs."
+      },
+      "status": "active",
+      "lastUpdated": "2026-12-11"
     }
   ]
 }
