@@ -246,8 +246,8 @@
   },
   "piracy-guard": {
     "name": "Piracy Guard",
-    "version": "0.0.7",
-    "visibility": "unlisted"
+    "version": "0.0.8",
+    "visibility": "public"
   },
   "moddispatch": {
     "name": "Mod Dispatch",

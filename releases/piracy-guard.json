@@ -1,16 +1,16 @@
 {
   "slug": "piracy-guard",
   "title": "Piracy Guard",
-  "version": "0.0.8",
+  "version": "0.0.9",
   "date": "2026-12-11",
   "category": "Moderation",
   "description": "Configurable piracy-content moderation filters for Reddit communities.",
   "visibility": "Public",
-  "notes": "- Initial public release: 18 deterministic piracy presets across 6 categories, review-first filter/report pipeline with Piracy Guard queue attribution, post/comment Rule details & Mark false positive mod menus, Circuit Breaker, Safe Mode, Panic Disable, 20-revision rollback, node22 build target, and GrantDB Apps README branding.",
-  "postTitle": "[App Update] Piracy Guard v0.0.8 Released",
-  "postBody": "# Piracy Guard v0.0.8 is Now Available\n\n> **Configurable piracy-content moderation filters for Reddit communities.**\n\n---\n\n### What's New in v0.0.8\n- Initial public release: 18 deterministic piracy presets across 6 categories, review-first filter/report pipeline with Piracy Guard queue attribution, post/comment Rule details & Mark false positive mod menus, Circuit Breaker, Safe Mode, Panic Disable, 20-revision rollback, node22 build target, and GrantDB Apps README branding.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/piracy-guard)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/piracy-guard)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Piracy Guard** and click **Update** (or verify it displays `v0.0.8`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
+  "notes": "- Replace legacy wildcard-origin window.parent.postMessage('*', ...) in webroot/app.js with official @devvit/web/client requestExpandedMode/exitExpandedMode bridge to clear Reddit App Review Security warning.",
+  "postTitle": "[App Update] Piracy Guard v0.0.9 Released",
+  "postBody": "# Piracy Guard v0.0.9 is Now Available\n\n> **Configurable piracy-content moderation filters for Reddit communities.**\n\n---\n\n### What's New in v0.0.9\n- Replace legacy wildcard-origin window.parent.postMessage('*', ...) in webroot/app.js with official @devvit/web/client requestExpandedMode/exitExpandedMode bridge to clear Reddit App Review Security warning.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/piracy-guard)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/piracy-guard)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Piracy Guard** and click **Update** (or verify it displays `v0.0.9`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
   "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/piracy-guard",
   "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/piracy-guard-flowchart.png",
   "directoryUrl": "https://developers.reddit.com/apps/piracy-guard",
-  "generatedAt": "2026-12-11T04:10:56.511Z"
+  "generatedAt": "2026-12-11T04:21:50.042Z"
 }
