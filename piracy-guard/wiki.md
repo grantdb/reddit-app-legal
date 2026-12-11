@@ -3,8 +3,8 @@
 # Piracy Guard
 
 Category: Moderation  
-Version: v0.0.7  
-Visibility: Unlisted  
+Version: v0.0.8  
+Visibility: Public  
 Summary: Configurable piracy-content moderation filters for Reddit communities.
 
 ## Overview
@@ -70,14 +70,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.8 — 2026-12-11
+- Initial public release: 18 deterministic piracy presets across 6 categories, review-first filter/report pipeline with Piracy Guard queue attribution, post/comment Rule details & Mark false positive mod menus, Circuit Breaker, Safe Mode, Panic Disable, 20-revision rollback, node22 build target, and GrantDB Apps README branding.
+
 0.0.7 — 2026-12-04
 - Add combined onPostCreate/onCommentCreate triggers behind atomic Redis SET NX lock, skip Reddit placeholder titles, and add zero-PII scan logging
 
 0.0.6 — 2026-11-26
 - Move all core settings (enforcement mode, confidence, scan scope, allowlists) into Webview Control Center backed by Redis, remove legacy Devvit.addSettings registration, unify inline and expanded status badges, bypass stale dashboard cache, and quiet non-mod /api/dashboard log spam
-
-0.0.5 — 2026-11-09
-- Fix TypeError: Invalid URL in UIClient.navigateTo on relative permalink and remove Devvit SDK Limitations Encountered from README.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/piracy-guard/TERMS.md)
