@@ -3,7 +3,7 @@
 # Ultimate WWE Hub
 
 Category: Interactive  
-Version: v0.0.63  
+Version: v0.0.64  
 Visibility: Unlisted  
 Summary: Interactive WWE live event mega-thread engine with match cards, pick 'em prediction game, and dual leaderboards.
 
@@ -59,14 +59,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.64 — 2026-12-12
+- Address Devvit review feedback: remove runAs:'APP' comment fallback (fail closed with clear 403 error directing users to native Reddit comments) and remove external Google Fonts links from public/index.html.
+
 0.0.63 — 2026-12-12
 - Show 'Live comments are closed.' (or 'Live comments have not started yet.') in empty comment states when live chat is closed instead of prompting users to post.
 
 0.0.62 — 2026-12-12
 - Remove confusing WON/LOST pick badges from Show Recap match result rows (Inline & Expanded) and label winners plainly as WINNER  def. .
-
-0.0.61 — 2026-12-12
-- item live SmackDown broadcast audit & UX overhaul: eliminate all inline/Live Chat scroll traps (remove stray - button & 2-item chat slider), add M#/S# match tags on chat messages, condense bottom comments, zero initial feed load flash, No-Winner match endings & richer contender/segment editing, distinct Segment Concluded card, optional Title/Belt display, drop Preview from Match Card titles, remove RED/BLUE labels & star rating, brighter Expanded surfaces & crisp badge contrast, Inline-Expanded live pulsing & flashy winner parity (smaller WINNER eyebrow), sleeker higher-floating chants (IT'S OVER! / OH HELL YA!), Expanded mobile header/tabs fix, match-first Recap with minimized segments, and zero-PII mod action logs.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/ultimate-wwe/TERMS.md)
