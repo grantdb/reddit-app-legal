@@ -271,7 +271,7 @@
   },
   "sub-signals": {
     "name": "Sub Signals",
-    "version": "0.0.2",
+    "version": "0.0.3",
     "visibility": "unlisted"
   }
 }

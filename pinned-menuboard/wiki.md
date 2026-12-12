@@ -3,7 +3,7 @@
 # Pinned Menuboard
 
 Category: Moderation  
-Version: v0.0.93  
+Version: v0.0.94  
 Visibility: Public  
 Summary: Centralized interactive showcase for featured community posts, threads, and resources with custom thumbnails and themes.
 
@@ -27,7 +27,7 @@ Centralized interactive showcase for featured community posts, threads, and reso
 ## Settings Reference
 Subreddit moderators configure the app in Mod Tools -> App Settings.
 
-- No custom app settings.
+- createMenuboardForm: Reddit Post Title (string, default: -). Reddit Post Title
 
 ## Automation Capabilities
 - Submits Automated Comments: No — Does not submit automated comments.
@@ -53,17 +53,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.94 — 2026-12-12
+- Expanded Mode Full View for Customize/Manage Posts, direct Upload Image hosting to i.redd.it (/api/upload-thumbnail), Reddit-only image URL validation with reddit.com/media unwrapping, live thumbnail preview, optional generic vector icons, and Generate Pinned Menuboard post title form.
+
 0.0.93 — 2026-12-11
 - Move Active Featured Posts to top of Manage Posts tab and collapse Browse Recent Posts picker by default with lazy-load on expand.
 
 0.0.92 — 2026-12-11
 - Add mobile-friendly Recent Posts Picker (/api/recent-posts) in Manage Posts tab + fix 500 Internal server error on mobile Direct Add (/s/ share link detection, redd.it support, strict t3_ validation, safe getPostById error handling).
-
-0.0.91 — 2026-12-04
-- Upgrade automatic thumbnail resolver (Devvit 0.15 gallery array, oEmbed, bodyHtml, crosspost parent, author Snoovatar/app-icon fallback, URL sanitization), add auto/custom imageSource tracking with self-healing preview.redd.it refresh, and add 1-click Refresh Thumbnails in Manage Posts
-- Upgrade automatic thumbnail extraction with an 8-tier Devvit 0.15 resolver (fixed `GalleryMedia[]` array parsing, `secureMedia.oembed.thumbnailUrl`, `bodyHtml`/`body` embedded images, 1-hop `crosspostParentId` fallback, author Snoovatar/app-icon fallback, `&amp;` decoding, and sentinel URL filtering)
-- Track `imageSource: "auto" | "custom"` per featured post so 15-minute live validation auto-heals missing or expiring `preview.redd.it` URLs without ever overwriting moderator custom images, and resetting a custom image immediately re-resolves automatically
-- Add a one-click Refresh Thumbnails button and `Auto`/`Custom` badges in Manage Posts
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/pinned-menuboard/TERMS.md)

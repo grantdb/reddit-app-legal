@@ -23,7 +23,7 @@
   "linux-quest": "e593ffebf29bf6e1",
   "malp-scout": "a143b1f2d1aee32c",
   "mod-snapshot": "3c2d57854e202a4b",
-  "pinned-menuboard": "e1aaf44b84826998",
+  "pinned-menuboard": "c51ac3e0c90dc8a9",
   "playscraper-bot": "b4c848947ebbd0c0",
   "post-title-check": "b8193040bd37b77e",
   "queue-guard": "80cf6fcada0bf6ce",
@@ -54,5 +54,5 @@
   "postlimiter": "be39b29e63eb0fd5",
   "modconnect": "dd9c7888cf802114",
   "sub-signals": "e5c72f04b493a2aa",
-  "bot_knowledge": "4c9486cab0512304"
+  "bot_knowledge": "fa72bd74bbfb9e7f"
 }

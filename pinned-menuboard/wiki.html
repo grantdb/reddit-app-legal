@@ -2,7 +2,7 @@
 <h1>Pinned Menuboard</h1>
 
 <p>Category: Moderation<br>
-Version: v0.0.93<br>
+Version: v0.0.94<br>
 Visibility: Public<br>
 Summary: Centralized interactive showcase for featured community posts, threads, and resources with custom thumbnails and themes.</p>
 
@@ -18,6 +18,12 @@ Summary: Centralized interactive showcase for featured community posts, threads,
 <h2>Triggers and Activation</h2>
 <h3>Custom Post Types and Entrypoints</h3>
 <p>Features interactive custom post UI or Block views rendered natively on Reddit. Entrypoint: src/main.ts</p>
+
+<h2>Settings Reference</h2>
+<p>Subreddit moderators configure the app in Mod Tools -&gt; App Settings.</p>
+<ul>
+<li>createMenuboardForm: Reddit Post Title (string, default: -). Reddit Post Title</li>
+</ul>
 
 <h2>Automation Capabilities</h2>
 <ul>
@@ -50,12 +56,12 @@ Summary: Centralized interactive showcase for featured community posts, threads,
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.94 — 2026-12-12<br>
+Expanded Mode Full View for Customize/Manage Posts, direct Upload Image hosting to i.redd.it (/api/upload-thumbnail), Reddit-only image URL validation with reddit.com/media unwrapping, live thumbnail preview, optional generic vector icons, and Generate Pinned Menuboard post title form.</p>
 <p>0.0.93 — 2026-12-11<br>
 Move Active Featured Posts to top of Manage Posts tab and collapse Browse Recent Posts picker by default with lazy-load on expand.</p>
 <p>0.0.92 — 2026-12-11<br>
 Add mobile-friendly Recent Posts Picker (/api/recent-posts) in Manage Posts tab + fix 500 Internal server error on mobile Direct Add (/s/ share link detection, redd.it support, strict t3_ validation, safe getPostById error handling).</p>
-<p>0.0.91 — 2026-12-04<br>
-Upgrade automatic thumbnail resolver (Devvit 0.15 gallery array, oEmbed, bodyHtml, crosspost parent, author Snoovatar/app-icon fallback, URL sanitization), add auto/custom imageSource tracking with self-healing preview.redd.it refresh, and add 1-click Refresh Thumbnails in Manage Posts; Upgrade automatic thumbnail extraction with an 8-tier Devvit 0.15 resolver (fixed `GalleryMedia[]` array parsing, `secureMedia.oembed.thumbnailUrl`, `bodyHtml`/`body` embedded images, 1-hop `crosspostParentId` fallback, author Snoovatar/app-icon fallback, `&amp;` decoding, and sentinel URL filtering); Track `imageSource: "auto" | "custom"` per featured post so 15-minute live validation auto-heals missing or expiring `preview.redd.it` URLs without ever overwriting moderator custom images, and resetting a custom image immediately re-resolves automatically; Add a one-click Refresh Thumbnails button and `Auto`/`Custom` badges in Manage Posts</p>
 
 <h2>Links</h2>
 <ul>

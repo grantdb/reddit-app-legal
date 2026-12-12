@@ -11,7 +11,7 @@ Pinned Menuboard gives your subreddit a stylish navigation hub and game launcher
 ## At a Glance
 
 - **Bypass the 2-pin limit**: Feature from two to twelve community threads, wikis, or games simultaneously in an adaptive card grid (up to six cards per page that expand or shrink cleanly to fit the active count).
-- **Rich thumbnails & smart category pills**: Automatically extracts high-resolution artwork from Reddit posts, rich previews, gallery items, and markdown body links, with smart category badges (`GAME`, `GUIDE`, `UPDATE`, `DISCUSSION`, `RESOURCE`, `FEATURED`), dynamic vector fallbacks, and custom URL overrides.
+- **Rich thumbnails & Reddit-hosted uploads**: Automatically extracts artwork from Reddit posts, rich previews, gallery items, and markdown body links, with direct **Upload Image** hosting to `i.redd.it`, Reddit image link support, and optional generic vector icons (external image links are not supported).
 - **Themes & Accent Colors**: Switch between Dark and Light themes and choose from five accent colors (Blue, Emerald, Amber, Violet, Crimson) with a single click.
 - **Community Highlights auto-unpin**: Automatically unpins posts from Reddit's native Community Highlights when featured, eliminating duplicate feed cards.
 - **In-webview moderator controls**: Customize board headers, adjust capacity, and reorder or remove cards directly inside the post.
