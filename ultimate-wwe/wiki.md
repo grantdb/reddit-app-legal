@@ -3,7 +3,7 @@
 # Ultimate WWE Hub
 
 Category: Interactive  
-Version: v0.0.61  
+Version: v0.0.62  
 Visibility: Unlisted  
 Summary: Interactive WWE live event mega-thread engine with match cards, pick 'em prediction game, and dual leaderboards.
 
@@ -59,14 +59,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.62 — 2026-12-12
+- Remove confusing WON/LOST pick badges from Show Recap match result rows (Inline & Expanded) and label winners plainly as WINNER  def. .
+
 0.0.61 — 2026-12-12
 - item live SmackDown broadcast audit & UX overhaul: eliminate all inline/Live Chat scroll traps (remove stray - button & 2-item chat slider), add M#/S# match tags on chat messages, condense bottom comments, zero initial feed load flash, No-Winner match endings & richer contender/segment editing, distinct Segment Concluded card, optional Title/Belt display, drop Preview from Match Card titles, remove RED/BLUE labels & star rating, brighter Expanded surfaces & crisp badge contrast, Inline-Expanded live pulsing & flashy winner parity (smaller WINNER eyebrow), sleeker higher-floating chants (IT'S OVER! / OH HELL YA!), Expanded mobile header/tabs fix, match-first Recap with minimized segments, and zero-PII mod action logs.
 
 0.0.60 — 2026-12-10
 - Distinct date-first post titles (remove Coming Up This Monday/Friday), remove all 'official' wording from UI/server/docs, guard finish_match against double Hub sync, quiet per-tap chant logs, and fix special-appearance rating error copy
-
-0.0.59 — 2026-12-01
-- Transform completed preview_summary cards into a Final Show Recap view with Main Event winner hero, recap stats strip, box-score results rows (NEW CHAMP / FINAL / DONE), hidden pulse dot and pre-show perks strip, and VIEW FULL SHOW RECAP & OFFICIAL RESULTS CTA
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/ultimate-wwe/TERMS.md)
