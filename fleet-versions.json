@@ -201,7 +201,7 @@
   },
   "ultimate-wwe": {
     "name": "Ultimate WWE Hub",
-    "version": "0.0.62",
+    "version": "0.0.63",
     "visibility": "unlisted"
   },
   "link-guard": {
@@ -246,7 +246,7 @@
   },
   "piracy-guard": {
     "name": "Piracy Guard",
-    "version": "0.0.9",
+    "version": "0.0.10",
     "visibility": "public"
   },
   "moddispatch": {
