@@ -3,7 +3,7 @@
 # Pinned Menuboard
 
 Category: Moderation  
-Version: v0.0.94  
+Version: v0.0.95  
 Visibility: Public  
 Summary: Centralized interactive showcase for featured community posts, threads, and resources with custom thumbnails and themes.
 
@@ -53,14 +53,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.95 — 2026-12-12
+- Fix two UI bugs: (1) ensure Menuboard Settings never appears in inline mode when exiting Expanded View (JS mode-listener hide + CSS inline guard), and (2) add global .hidden CSS rule + inline display:none so the native file input no longer shows beside Upload Image.
+
 0.0.94 — 2026-12-12
 - Expanded Mode Full View for Customize/Manage Posts, direct Upload Image hosting to i.redd.it (/api/upload-thumbnail), Reddit-only image URL validation with reddit.com/media unwrapping, live thumbnail preview, optional generic vector icons, and Generate Pinned Menuboard post title form.
 
 0.0.93 — 2026-12-11
 - Move Active Featured Posts to top of Manage Posts tab and collapse Browse Recent Posts picker by default with lazy-load on expand.
-
-0.0.92 — 2026-12-11
-- Add mobile-friendly Recent Posts Picker (/api/recent-posts) in Manage Posts tab + fix 500 Internal server error on mobile Direct Add (/s/ share link detection, redd.it support, strict t3_ validation, safe getPostById error handling).
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/pinned-menuboard/TERMS.md)

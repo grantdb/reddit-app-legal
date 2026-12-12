@@ -1,16 +1,16 @@
 {
   "slug": "pinned-menuboard",
   "title": "Pinned Menuboard",
-  "version": "0.0.94",
+  "version": "0.0.95",
   "date": "2026-12-12",
   "category": "Moderation",
   "description": "Centralized interactive showcase for featured community posts, threads, and resources with custom thumbnails and themes.",
   "visibility": "Public",
-  "notes": "- Expanded Mode Full View for Customize/Manage Posts, direct Upload Image hosting to i.redd.it (/api/upload-thumbnail), Reddit-only image URL validation with reddit.com/media unwrapping, live thumbnail preview, optional generic vector icons, and Generate Pinned Menuboard post title form.",
-  "postTitle": "[App Update] Pinned Menuboard v0.0.94 Released",
-  "postBody": "# Pinned Menuboard v0.0.94 is Now Available\n\n> **Centralized interactive showcase for featured community posts, threads, and resources with custom thumbnails and themes.**\n\n---\n\n### What's New in v0.0.94\n- Expanded Mode Full View for Customize/Manage Posts, direct Upload Image hosting to i.redd.it (/api/upload-thumbnail), Reddit-only image URL validation with reddit.com/media unwrapping, live thumbnail preview, optional generic vector icons, and Generate Pinned Menuboard post title form.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/pinned-menuboard)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/pinned-menuboard)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Pinned Menuboard** and click **Update** (or verify it displays `v0.0.94`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
+  "notes": "- Fix two UI bugs: (1) ensure Menuboard Settings never appears in inline mode when exiting Expanded View (JS mode-listener hide + CSS inline guard), and (2) add global .hidden CSS rule + inline display:none so the native file input no longer shows beside Upload Image.",
+  "postTitle": "[App Update] Pinned Menuboard v0.0.95 Released",
+  "postBody": "# Pinned Menuboard v0.0.95 is Now Available\n\n> **Centralized interactive showcase for featured community posts, threads, and resources with custom thumbnails and themes.**\n\n---\n\n### What's New in v0.0.95\n- Fix two UI bugs: (1) ensure Menuboard Settings never appears in inline mode when exiting Expanded View (JS mode-listener hide + CSS inline guard), and (2) add global .hidden CSS rule + inline display:none so the native file input no longer shows beside Upload Image.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/pinned-menuboard)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/pinned-menuboard)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Pinned Menuboard** and click **Update** (or verify it displays `v0.0.95`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
   "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/pinned-menuboard",
   "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/pinned-menuboard-flowchart.png",
   "directoryUrl": "https://developers.reddit.com/apps/pinned-menuboard",
-  "generatedAt": "2026-12-12T01:13:32.166Z"
+  "generatedAt": "2026-12-12T02:10:10.088Z"
 }
