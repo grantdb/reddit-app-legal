@@ -1,16 +1,16 @@
 {
   "slug": "piracy-guard",
   "title": "Piracy Guard",
-  "version": "0.0.9",
-  "date": "2026-12-11",
+  "version": "0.0.10",
+  "date": "2026-12-12",
   "category": "Moderation",
   "description": "Configurable piracy-content moderation filters for Reddit communities.",
   "visibility": "Public",
-  "notes": "- Replace legacy wildcard-origin window.parent.postMessage('*', ...) in webroot/app.js with official @devvit/web/client requestExpandedMode/exitExpandedMode bridge to clear Reddit App Review Security warning.",
-  "postTitle": "[App Update] Piracy Guard v0.0.9 Released",
-  "postBody": "# Piracy Guard v0.0.9 is Now Available\n\n> **Configurable piracy-content moderation filters for Reddit communities.**\n\n---\n\n### What's New in v0.0.9\n- Replace legacy wildcard-origin window.parent.postMessage('*', ...) in webroot/app.js with official @devvit/web/client requestExpandedMode/exitExpandedMode bridge to clear Reddit App Review Security warning.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/piracy-guard)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/piracy-guard)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Piracy Guard** and click **Update** (or verify it displays `v0.0.9`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
+  "notes": "- Audit fixes: migrate all inline onclick handlers to CSP-safe delegated addEventListener bindings (fixes Category Disable/Enable and all dynamic rule/history buttons), redesign First-Run Onboarding Checklist with non-overlapping pills, click-to-tab navigation, Hide/Show toggle, real telemetry stats, and Test Console completion tracking, fix Refresh button feedback/no-store/window preservation, adopt canonical icon-only Sun/Moon theme switcher, fix category card gap/table overflow/mobile 44px touch targets, bypass 15s config cache on mutations, batch 30-day Redis telemetry reads, tighten payload cap to 256KB, route onAppUpgrade to handleAppUpgrade, and clean up README terminology.",
+  "postTitle": "[App Update] Piracy Guard v0.0.10 Released",
+  "postBody": "# Piracy Guard v0.0.10 is Now Available\n\n> **Configurable piracy-content moderation filters for Reddit communities.**\n\n---\n\n### What's New in v0.0.10\n- Audit fixes: migrate all inline onclick handlers to CSP-safe delegated addEventListener bindings (fixes Category Disable/Enable and all dynamic rule/history buttons), redesign First-Run Onboarding Checklist with non-overlapping pills, click-to-tab navigation, Hide/Show toggle, real telemetry stats, and Test Console completion tracking, fix Refresh button feedback/no-store/window preservation, adopt canonical icon-only Sun/Moon theme switcher, fix category card gap/table overflow/mobile 44px touch targets, bypass 15s config cache on mutations, batch 30-day Redis telemetry reads, tighten payload cap to 256KB, route onAppUpgrade to handleAppUpgrade, and clean up README terminology.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/piracy-guard)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/piracy-guard)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Piracy Guard** and click **Update** (or verify it displays `v0.0.10`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
   "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/piracy-guard",
   "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/piracy-guard-flowchart.png",
   "directoryUrl": "https://developers.reddit.com/apps/piracy-guard",
-  "generatedAt": "2026-12-11T04:21:50.042Z"
+  "generatedAt": "2026-12-12T05:02:44.118Z"
 }

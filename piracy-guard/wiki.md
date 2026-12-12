@@ -3,7 +3,7 @@
 # Piracy Guard
 
 Category: Moderation  
-Version: v0.0.9  
+Version: v0.0.10  
 Visibility: Public  
 Summary: Configurable piracy-content moderation filters for Reddit communities.
 
@@ -58,7 +58,7 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 
 - Key-Value Strings (deduplication & cooldown markers)
 - Hashes (structured records & alias indices)
-- Key patterns: piracy-guard:circuit-breaker, piracy-guard:telemetry:totals, node:http, piracy-guard:config:current, piracy-guard:config:history, piracy-guard:config:lock
+- Key patterns: piracy-guard:circuit-breaker, piracy-guard:onboarding:tested, node:http, piracy-guard:config:current, piracy-guard:config:history, piracy-guard:config:lock
 
 ## Setup and Usage
 - Install: Add Piracy Guard to your subreddit from the Reddit App Directory.
@@ -70,14 +70,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.10 — 2026-12-12
+- Audit fixes: migrate all inline onclick handlers to CSP-safe delegated addEventListener bindings (fixes Category Disable/Enable and all dynamic rule/history buttons), redesign First-Run Onboarding Checklist with non-overlapping pills, click-to-tab navigation, Hide/Show toggle, real telemetry stats, and Test Console completion tracking, fix Refresh button feedback/no-store/window preservation, adopt canonical icon-only Sun/Moon theme switcher, fix category card gap/table overflow/mobile 44px touch targets, bypass 15s config cache on mutations, batch 30-day Redis telemetry reads, tighten payload cap to 256KB, route onAppUpgrade to handleAppUpgrade, and clean up README terminology.
+
 0.0.9 — 2026-12-11
 - Replace legacy wildcard-origin window.parent.postMessage('*', ...) in webroot/app.js with official @devvit/web/client requestExpandedMode/exitExpandedMode bridge to clear Reddit App Review Security warning.
 
 0.0.8 — 2026-12-11
 - Initial public release: 18 deterministic piracy presets across 6 categories, review-first filter/report pipeline with Piracy Guard queue attribution, post/comment Rule details & Mark false positive mod menus, Circuit Breaker, Safe Mode, Panic Disable, 20-revision rollback, node22 build target, and GrantDB Apps README branding.
-
-0.0.7 — 2026-12-04
-- Add combined onPostCreate/onCommentCreate triggers behind atomic Redis SET NX lock, skip Reddit placeholder titles, and add zero-PII scan logging
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/piracy-guard/TERMS.md)

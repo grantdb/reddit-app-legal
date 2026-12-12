@@ -12,7 +12,7 @@
 <h2>How It Works: The 4-Step Operational Pipeline</h2>
 <h3>01 · Ingest New Submissions</h3>
 <blockquote><p><strong>Non-blocking post and comment evaluation with 24-hour idempotency</strong></p></blockquote>
-<blockquote><p>- Newly submitted posts (<code>onPostSubmit</code>) and comments (<code>onCommentSubmit</code>) are evaluated asynchronously with Redis idempotency locking to prevent duplicate actions.</p></blockquote>
+<blockquote><p>- Newly submitted posts (<code>onPostSubmit</code> / <code>onPostCreate</code>) and comments (<code>onCommentSubmit</code> / <code>onCommentCreate</code>) are evaluated asynchronously with Redis idempotency locking to prevent duplicate actions.</p></blockquote>
 <blockquote><p>- Allowlisted domains, allowlisted users, and disabled scan scopes (titles, bodies, URLs) are respected before rules run.</p></blockquote>
 <hr>
 <h3>02 · Evaluate Presets & Custom Rules</h3>

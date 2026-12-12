@@ -18,7 +18,7 @@ Piracy Guard helps moderators review potentially piracy-related posts and commen
 ### 01 · Ingest New Submissions
 
 > **Non-blocking post and comment evaluation with 24-hour idempotency**
-> - Newly submitted posts (`onPostSubmit`) and comments (`onCommentSubmit`) are evaluated asynchronously with Redis idempotency locking to prevent duplicate actions.
+> - Newly submitted posts (`onPostSubmit` / `onPostCreate`) and comments (`onCommentSubmit` / `onCommentCreate`) are evaluated asynchronously with Redis idempotency locking to prevent duplicate actions.
 > - Allowlisted domains, allowlisted users, and disabled scan scopes (titles, bodies, URLs) are respected before rules run.
 
 ---
