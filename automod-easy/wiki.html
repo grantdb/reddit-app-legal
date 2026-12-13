@@ -1,15 +1,13 @@
+<blockquote><p><a href="https://www.reddit.com/r/grantdb/wiki/automod-easy/">Full User Guide</a> | <strong>Technical Reference &amp; Settings Spec</strong></p></blockquote>
 <h1>AutoMod Easy</h1>
 
 <p>Category: Moderation<br>
-Version: v0.0.156<br>
+Version: v0.0.157<br>
 Visibility: Public<br>
 Summary: No-code visual rule builder and testing studio for AutoModerator.</p>
 
 <h2>Overview</h2>
 <p>No-code visual rule builder and testing studio for AutoModerator.</p>
-
-<h2>Flowchart</h2>
-<p><a href="https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/automod-easy-flowchart.png">View flowchart image</a></p>
 
 <h2>Permissions Used</h2>
 <ul>
@@ -41,11 +39,9 @@ Summary: No-code visual rule builder and testing studio for AutoModerator.</p>
 
 <h2>Setup and Usage</h2>
 <ul>
-<li>Install: Add AutoMod Easy to your subreddit through the Reddit App Directory.</li>
-<li>Open App: Select AutoMod Easy from Subreddit Mod Tools.</li>
-<li>Audit Rules: Review the initial health scorecard of your current AutoMod configuration.</li>
-<li>Experiment: Use the Sandbox Lab to test new rules or verify starter templates.</li>
-<li>No scary live-testing mistakes. Safe, visual AutoModerator development inside Reddit.*</li>
+<li>Install: Add AutoMod Easy to your subreddit from the Reddit App Directory.</li>
+<li>Open Studio: Launch AutoMod Easy from your subreddit moderation menu.</li>
+<li>Audit & Test: Review your health scorecard, test new rules in the Sandbox, and deploy safely with automatic snapshot backups.</li>
 </ul>
 
 <h2>Troubleshooting</h2>
@@ -55,12 +51,12 @@ Summary: No-code visual rule builder and testing studio for AutoModerator.</p>
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.157 — 2026-12-13<br>
+Remove external Google Fonts links from index.html and rebuild webroot for Zero External Webview Assets compliance.</p>
 <p>0.0.156 — 2026-11-11<br>
 Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.</p>
 <p>0.0.155 — 2026-10-28<br>
 Standard fleet synchronization and maintenance.</p>
-<p>0.0.155 — 2026-10-28<br>
-AutoMod Experience Detection: Implemented `detectAutomodExperience` to identify whether a community uses legacy AutoModerator or Reddit's modern Rules Hub and Automations platform, backed by 15-minute Redis caching.; Enforcement-Action Gating: Disabled and server-gated unsupported enforcement actions (`action: filter`, `action: remove`, `action: spam`, `action: approve`) when Rules Hub is detected, protecting moderators with clear guidance toward Rules Hub alternatives while preserving non-enforcement features (notifications, reports, syntax checking, sandbox testing, and snapshots).; Rules Hub & Automations Migration Advisor: Added dedicated Migration Advisor client workspace (`MigrationTab`) and server endpoint (`/api/automod/migration-suggestion`) to map common AutoMod patterns to natural-language intent policies with copyable modern equivalent descriptions and starting-point guidance.; Conservative Fallback: Undetermined communities without definitive platform signals are treated conservatively as `unknown`, allowing full drafting and validation with non-blocking pre-deployment advisory warnings.</p>
 
 <h2>Links</h2>
 <ul>

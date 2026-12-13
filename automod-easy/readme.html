@@ -1,81 +1,54 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/automod-easy">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
 <h1>AutoMod Easy</h1>
 <blockquote><p><strong>Write, test, and optimize AutoModerator rules in a visual, safe sandbox.</strong></p></blockquote>
-<p>AutoMod Easy replaces error-prone YAML editing with an interactive rule builder and testing studio. Audit existing rules for safety risks, test rule configurations against dummy posts in a secure sandbox, draft curated starter templates, and safely deploy changes to your subreddit wiki with automated revision snapshots.</p>
-<p>---</p>
+<p>AutoMod Easy replaces error-prone YAML editing with an interactive rule builder and testing studio inside Reddit. Audit existing <code>config/automoderator</code> rules for safety risks, test configurations against sample posts in a secure sandbox, customize starter templates, check Rules Hub / Automations compatibility, and deploy changes to your subreddit wiki with automated pre-mutation rollback snapshots.</p>
 <h2>At a Glance</h2>
 <ul>
-<li><strong>Visual sandbox simulator</strong>: Test AutoMod YAML against sample submissions with accurate word-boundary matching without touching live posts.</li>
-<li><strong>Rule health audit</strong>: Inspect your active `config/automoderator` page for syntax errors, missing colons, and risk patterns.</li>
-<li><strong>Curated starter pack templates</strong>: Rapidly customize and deploy common filter patterns for profanity, spam links, title tags, and account age gates.</li>
-<li><strong>One-click wiki deployment</strong>: Deploy verified rules directly to `config/automoderator` with automated pre-mutation rollback snapshots.</li>
-<li><strong>Automatic rollback snapshots</strong>: Compare side-by-side diffs and restore previous configurations safely from Redis-backed revision history (capped at 20 unique snapshots).</li>
+<li><strong>Visual Sandbox Simulator</strong>: Test multi-document AutoMod YAML against sample posts and comments with accurate word-boundary matching without touching live submissions.</li>
+<li><strong>Rule Health & Regex Linter</strong>: Inspect your active <code>config/automoderator</code> page for syntax errors, unescaped regexes, risky wildcards, and schema issues.</li>
+<li><strong>Rules Hub & Automations Advisor</strong>: Automatically detects legacy AutoMod vs. Rules Hub communities and provides copyable migration blueprints for common filter patterns.</li>
+<li><strong>Safe Wiki Deployment & Rollback</strong>: Deploy verified rules directly to <code>config/automoderator</code> (requires <code>all</code> or <code>wiki</code> mod permissions) with automatic deduplicated rollback snapshots (up to 20 revisions).</li>
 </ul>
-<h2>How It Works</h2>
-<p><a href="https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/automod-easy-flowchart.png">Logic Flowchart</a></p>
-<h3>Your Four-Step Workflow</h3>
-<p>1. <strong>Launch</strong>: Open <strong>AutoMod Easy</strong> from Subreddit Mod Tools.</p>
-<p>2. <strong>Build</strong>: Draft rules in the visual Sandbox or customize Starter Templates.</p>
-<p>3. <strong>Validate</strong>: AutoMod Easy inspects multi-document YAML syntax, validates schema keys, and tests logic against sample payloads.</p>
-<p>4. <strong>Deploy</strong>: Deploy verified rules directly to your subreddit's `config/automoderator` wiki with automated snapshot backup.</p>
-<p>---</p>
-<p>---</p>
-<h2>Built for Safe AutoMod Management</h2>
-<ul>
-<li><strong>Interactive Rule Sandbox</strong>: Experiment with rules against custom sample posts and comments without exposing your subreddit to live testing.</li>
-<li><strong>Automated Health Scorecard</strong>: Evaluates active configuration health, flagging missing quotes, unescaped regex characters, and risky wildcards.</li>
-<li><strong>Enforceability Advisor</strong>: Loads your community sidebar rules via Reddit API to provide code blueprints and native safety filter tips.</li>
-<li><strong>Starter Pack Templates</strong>: Pre-configured, customizable rules for common moderation tasks including banned words, shorteners, title brackets, and age gates.</li>
-<li><strong>Automated Pre-Mutation Snapshots</strong>: Every rule append, full configuration save, or restore action automatically captures a timestamped pre-mutation snapshot before touching the Reddit wiki.</li>
-<li><strong>Granular Permission Enforcement</strong>: Modification endpoints strictly require moderators to hold `all` or `wiki` permissions before altering AutoModerator configurations.</li>
-<li><strong>Deduplicated Snapshot Storage</strong>: Chronological snapshots are stored directly in subreddit Redis storage (capped at 20 unique snapshots, skipping identical content).</li>
-</ul>
-<p>---</p>
+<h2>How It Works: The 4-Step Operational Pipeline</h2>
+<h3>01 · Launch & Audit Existing Rules</h3>
+<blockquote><p><strong>Instant health scorecard and Rules Hub compatibility check</strong></p></blockquote>
+<blockquote><p>- Open <strong>AutoMod Easy</strong> from your subreddit menu to load your current <code>config/automoderator</code> wiki page.</p></blockquote>
+<blockquote><p>- The app inspects syntax, regex safety, and Rules Hub / Automations compatibility automatically.</p></blockquote>
+<hr>
+<h3>02 · Draft or Customize Rules</h3>
+<blockquote><p><strong>Curated starter templates and visual YAML authoring</strong></p></blockquote>
+<blockquote><p>- Customize starter templates for profanity, spam links, title tags, and account age gates, or edit rules directly in the editor.</p></blockquote>
+<blockquote><p>- On Rules Hub communities, use the <strong>Migration</strong> tab to translate legacy enforcement patterns into natural-language Rules Hub / Automations policies.</p></blockquote>
+<hr>
+<h3>03 · Simulate in the Sandbox</h3>
+<blockquote><p><strong>Zero-risk testing against sample posts and comments</strong></p></blockquote>
+<blockquote><p>- Run your draft YAML against sample titles, bodies, domains, and account metadata to verify which rules trigger and why.</p></blockquote>
+<blockquote><p>- Catch syntax mistakes, missing quotes, or overly broad wildcards before publishing to live traffic.</p></blockquote>
+<hr>
+<h3>04 · Deploy With Automatic Snapshots</h3>
+<blockquote><p><strong>Permission-gated wiki saves and 1-click diff rollback</strong></p></blockquote>
+<blockquote><p>- Before any save, append, or restore writes to <code>config/automoderator</code>, AutoMod Easy captures a timestamped pre-mutation snapshot in Redis.</p></blockquote>
+<blockquote><p>- Compare side-by-side diffs and restore any of the last 20 unique revisions at any time.</p></blockquote>
 <h2>Quick Setup</h2>
-<p>1. <strong>Install</strong>: Add <strong>AutoMod Easy</strong> to your subreddit through the Reddit App Directory.</p>
-<p>2. <strong>Open App</strong>: Select <strong>AutoMod Easy</strong> from Subreddit Mod Tools.</p>
-<p>3. <strong>Audit Rules</strong>: Review the initial health scorecard of your current AutoMod configuration.</p>
-<p>4. <strong>Experiment</strong>: Use the Sandbox Lab to test new rules or verify starter templates.</p>
-<p>*No scary live-testing mistakes. Safe, visual AutoModerator development inside Reddit.*</p>
-<p>---</p>
-<h2>Advanced Capabilities</h2>
-<p>AutoMod Easy is engineered for deep YAML parsing, AST validation, and safe wiki synchronization.</p>
-<ul>
-<li><strong>AutoMod Schema Validator</strong>: Verifies valid rule keys, modifier combinations, and action types according to Reddit specifications.</li>
-<li><strong>Regex Safety Linter</strong>: Detects unquoted regex characters, catastrophic backtracking risks, and syntax bugs.</li>
-<li><strong>Wiki Snapshot Engine</strong>: Stores chronological revisions in Redis with unified diff generation and restoration endpoints.</li>
-<li><strong>Interactive React Webview</strong>: Renders a rich desktop and mobile testing laboratory with live syntax highlighting.</li>
-</ul>
-<h2>Rules Hub & Automations Compatibility Detection</h2>
-<p>Reddit is rolling out <strong>Rules Hub and Automations</strong>. For newly created communities or communities that have not previously used AutoMod, legacy AutoMod enforcement actions (Filter, Remove, Spam, Approve) may be disabled, making Rules Hub and Automations the primary enforcement method. Non-enforcement AutoMod functionality remains available and unchanged.</p>
-<p>AutoMod Easy automatically detects your subreddit's active configuration and adapts its workflow:</p>
-<ul>
-<li><strong>Experience Detection</strong>: Detects whether the community uses legacy AutoMod or the newer Rules Hub / Automations experience using reliable Reddit API signals with Redis caching (15-minute TTL).</li>
-<li><strong>Enforcement Gating</strong>: For communities detected as `rules_hub`, AutoMod Easy prevents generating, appending, saving, or restoring rules whose primary purpose is an unsupported enforcement action (`action: filter`, `action: remove`, `action: spam`, `action: approve`).</li>
-<li><strong>Non-Enforcement Continuity</strong>: Non-enforcement AutoMod features—including post and comment notifications, author messaging, moderator reporting, formatting validation, YAML parsing, sandbox simulation, and revision backups—remain fully functional.</li>
-<li><strong>Rules Hub Migration Advisor</strong>: The dedicated <strong>Migration</strong> tab maps common AutoMod patterns (prohibited content removals, queue filters, link shorteners, account age gates, and keyword blockers) to suggested natural-language Rules Hub policies and Automations workflows with copyable descriptions.</li>
-<li><strong>Conservative Fallback</strong>: If Reddit does not expose a definitive signal, AutoMod Easy conservatively treats the subreddit as `unknown` rather than assuming Rules Hub. In `unknown` mode, drafting and validation remain available, with non-blocking advisory warnings displayed prior to deploying any enforcement rule.</li>
-<li><strong>Advisor Limitations</strong>: Migration suggestions are labeled as <strong>recommended starting points</strong>, not guaranteed identical equivalents. Rules Hub evaluates rule intent using natural language and semantic understanding rather than exact keyword or regex pattern matching.</li>
-</ul>
-<p>---</p>
-<h2>Designed to Assist Moderators</h2>
-<p>AutoMod Easy provides sandbox simulation and schema validation tools to assist in managing AutoModerator rules. Validation checks and rule generation serve as development aids—human moderators retain full authority over which rules are deployed, updated, or removed from their subreddit.</p>
-<p>---</p>
+<ol>
+<li><strong>Install</strong>: Add <strong>AutoMod Easy</strong> to your subreddit from the Reddit App Directory.</li>
+<li><strong>Open Studio</strong>: Launch <strong>AutoMod Easy</strong> from your subreddit moderation menu.</li>
+<li><strong>Audit & Test</strong>: Review your health scorecard, test new rules in the <strong>Sandbox</strong>, and deploy safely with automatic snapshot backups.</li>
+</ol>
+<hr>
 <h2>Support</h2>
-<p>For help, bug reports, or feature requests, post in r/grantdb.</p>
-<p>Please include:</p>
+<blockquote><p><strong>Community Support & Feature Requests</strong></p></blockquote>
+<blockquote><p>For questions, troubleshooting, or bug reports, join the official community:</p></blockquote>
+<blockquote><p><strong><a href="https://www.reddit.com/r/grantdb">https://www.reddit.com/r/grantdb</a></strong></p></blockquote>
 <ul>
-<li>The app name.</li>
-<li>What you expected to happen.</li>
-<li>What happened instead.</li>
-<li>Any error message.</li>
-<li>Screenshots or relevant details.</li>
+<li><strong>User Guide</strong>: <a href="https://www.reddit.com/r/grantdb/wiki/automod-easy/">https://www.reddit.com/r/grantdb/wiki/automod-easy/</a></li>
+<li><strong>Technical Reference</strong>: <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/automod-easy/">https://www.reddit.com/r/grantdb/wiki/index/all-apps/automod-easy/</a></li>
 </ul>
+<hr>
 <h2>Legal</h2>
-<p>This application is subject to the following legal agreements:</p>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/automod-easy/TERMS.md">Terms of Service</a></li>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/automod-easy/PRIVACY.md">Privacy Policy</a></li>
 </ul>
-<p>---</p>
+<hr>
 <p>*Built for Reddit's moderator community.*</p>

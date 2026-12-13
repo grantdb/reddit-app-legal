@@ -1,16 +1,16 @@
 {
   "slug": "automod-easy",
   "title": "AutoMod Easy",
-  "version": "0.0.156",
-  "date": "2026-11-11",
+  "version": "0.0.157",
+  "date": "2026-12-13",
   "category": "Moderation",
   "description": "No-code visual rule builder and testing studio for AutoModerator.",
   "visibility": "Public",
-  "notes": "- Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.",
-  "postTitle": "[App Update] AutoMod Easy v0.0.156 Released",
-  "postBody": "# AutoMod Easy v0.0.156 is Now Available\n\n> **No-code visual rule builder and testing studio for AutoModerator.**\n\n---\n\n### What's New in v0.0.156\n- Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/automod-easy)\n- **Architecture Flowchart**: [View Logic Flowchart](https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/automod-easy-flowchart.png)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/automod-easy)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **AutoMod Easy** and click **Update** (or verify it displays `v0.0.156`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Reply directly to this thread or submit a new post with the `Support` flair.*\n",
+  "notes": "- Remove external Google Fonts links from index.html and rebuild webroot for Zero External Webview Assets compliance.",
+  "postTitle": "[App Update] AutoMod Easy v0.0.157 Released",
+  "postBody": "# AutoMod Easy v0.0.157 is Now Available\n\n> **No-code visual rule builder and testing studio for AutoModerator.**\n\n---\n\n### What's New in v0.0.157\n- Remove external Google Fonts links from index.html and rebuild webroot for Zero External Webview Assets compliance.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/automod-easy)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/automod-easy)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **AutoMod Easy** and click **Update** (or verify it displays `v0.0.157`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
   "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/automod-easy",
   "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/automod-easy-flowchart.png",
   "directoryUrl": "https://developers.reddit.com/apps/automod-easy",
-  "generatedAt": "2026-11-11T17:23:26.730Z"
+  "generatedAt": "2026-12-13T17:58:59.799Z"
 }
