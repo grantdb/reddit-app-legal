@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T17:35:12.135Z",
+  "generatedAt": "2026-12-13T17:57:20.479Z",
   "subreddit": "grantdb",
   "apps": [
     {
@@ -1482,11 +1482,9 @@
         "automodeasy"
       ],
       "setupSteps": [
-        "Install: Add AutoMod Easy to your subreddit through the Reddit App Directory.",
-        "Open App: Select AutoMod Easy from Subreddit Mod Tools.",
-        "Audit Rules: Review the initial health scorecard of your current AutoMod configuration.",
-        "Experiment: Use the Sandbox Lab to test new rules or verify starter templates.",
-        "No scary live-testing mistakes. Safe, visual AutoModerator development inside Reddit.*"
+        "Install: Add AutoMod Easy to your subreddit from the Reddit App Directory.",
+        "Open Studio: Launch AutoMod Easy from your subreddit moderation menu.",
+        "Audit & Test: Review your health scorecard, test new rules in the Sandbox, and deploy safely with automatic snapshot backups."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -1523,7 +1521,7 @@
         "troubleshooting": "Check the AutoMod Easy troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-09-23"
+      "lastUpdated": "2026-12-13"
     },
     {
       "appId": "pinned-menuboard",
