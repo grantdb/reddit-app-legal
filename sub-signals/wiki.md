@@ -3,7 +3,7 @@
 # Sub Signals
 
 Category: Moderation  
-Version: v0.0.3  
+Version: v0.0.4  
 Visibility: Unlisted  
 Summary: Strictly read-only moderator analytics dashboard tracking live moderation activity, queue health, content trends, and contributor insights.
 
@@ -19,6 +19,9 @@ Strictly read-only moderator analytics dashboard tracking live moderation activi
 
 ## Triggers and Activation
 ### Menu Actions
+- AppInstall: Delivered by Reddit event router to endpoint /internal/trigger/lifecycle.
+- AppUpgrade: Delivered by Reddit event router to endpoint /internal/trigger/lifecycle.
+- PostDelete: Delivered by Reddit event router to endpoint /internal/trigger/post-delete.
 - CommentSubmit: Delivered by Reddit event router to endpoint /internal/trigger/comment.
 - CommentCreate: Delivered by Reddit event router to endpoint /internal/trigger/comment.
 
@@ -43,7 +46,8 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 
 - Key-Value Strings (deduplication & cooldown markers)
 - Hashes (structured records & alias indices)
-- Key patterns: sub-signals:dashboard-post:v1:, ss:index:action-days, ss:index:content-days, ss:index:comment-days, ss:index:queue-days, ss:seen:actions
+- Sorted Sets (time-series audit logs)
+- Key patterns: sub-signals:dashboard-post:v1:, ss:index:action-days, ss:index:content-days, ss:index:comment-days, ss:index:queue-days, ss:index:rollup-days
 
 ## Setup and Usage
 - Install: Add Sub Signals to your subreddit from the Reddit Developer Portal.
@@ -55,6 +59,9 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.4 — 2026-12-13
+- Phase 4A hardening: daily-partitioned seen-ID Redis hashes, onPostDelete Top Posts scrubbing, onAppInstall/onAppUpgrade bootstrap, zero-PII cron logs, 90s fail-closed mod auth cache, and React.lazy tab code-splitting with ErrorBoundary.
+
 0.0.3 — 2026-12-11
 - Update README.md to exact fleet standard template (Support blockquote and Legal links pointing to https://github.com/grantdb/reddit-app-legal/blob/main/sub-signals/TERMS.md and PRIVACY.md).
 
