@@ -1,7 +1,9 @@
+> [Full User Guide](https://www.reddit.com/r/grantdb/wiki/ring-escape/) | **Technical Reference & Settings Spec**
+
 # Ring Escape: Serpent Flagship
 
 Category: Interactive  
-Version: v0.0.73  
+Version: v0.0.74  
 Visibility: Unlisted  
 Summary: Stealth infiltration game. Sabotage four systems aboard a Serpent Empire warship and escape through the rings.
 
@@ -43,23 +45,22 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key patterns: node:http
 
 ## Setup and Usage
-- Install: Add Ring Escape to your subreddit via the Reddit App Directory.
-- Launch Post: Open the Mod Menu anywhere in your subreddit and select "Create Ring Escape Post"**.
-- Engage Community: Members click "Play Mission"** inline to launch the expanded gameplay canvas.
-- Track Rivalries: High scores and ranks update automatically on the post's live leaderboard.
+- Install: Add Ring Escape to your subreddit from the Reddit App Directory.
+- Create a Post: Open the subreddit menu and select Create Ring Escape Post.
+- Play & Compete: Members tap Play Mission on the post to start their run and climb the live leaderboard.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.74 — 2026-12-13
+- Remove external Google Fonts links/imports from webviews CSS/HTML and rebuild webroot for Zero External Webview Assets compliance.
+
 0.0.73 — 2026-11-09
 - Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.
 
 0.0.72 — 2026-10-27
-- Standard fleet synchronization and maintenance.
-
-0.0.71 — 2026-10-20
 - Standard fleet synchronization and maintenance.
 
 ## Links

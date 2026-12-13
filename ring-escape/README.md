@@ -4,47 +4,63 @@
 
 > **Infiltrate a Goa'uld Serpent Flagship, sabotage critical subsystems, and escape through the Ring Transporter before the clock runs out.**
 
-**Ring Escape** is a high-fidelity real-time stealth-action arcade game engineered directly for the Reddit client. Designed for Stargate SG-1 fans and competitive gaming communities, players navigate multi-deck grid maps, avoid patrolling Serpent Guards, deploy tactical Zat'nik'tel stuns, and sabotage four ship subsystems to power the transport rings and escape.
+Ring Escape is a real-time stealth-action arcade game built directly for Reddit communities and Stargate SG-1 fans. Players navigate multi-deck grid maps, evade patrolling Serpent Guards, deploy tactical Zat'nik'tel stuns, and sabotage four ship subsystems to power the Ring Transporter and beam out.
 
-### Key Highlights
-- **7 Tactical Ship Decks**: Infiltrate increasingly secure decks from Forward Barracks to the Throne Deck Omega.
-- **Real-Time Guard Stealth**: Evade Sentinel and Sweeper Serpent Guard patrols with dynamic line-of-sight and alert levels.
-- **Authentic SGC Gameplay**: Deploy Zat'nik'tel stuns, avoid alarm corridors, and activate the Ring Transporter for extraction.
-- **Automated Global Leaderboard**: Persistent Redis sorted set tracking top-10 speedrun times, personal bests, and player ranks.
+## At a Glance
 
----
+- **7 Tactical Ship Decks**: Infiltrate increasingly secure decks from Forward Barracks to Throne Deck Omega with seamless in-memory transitions.
+- **Real-Time Stealth & Zat Stuns**: Evade Sentinel and Sweeper Serpent Guard patrols with dynamic line-of-sight and disable approaching guards with tactical Zat'nik'tel stuns.
+- **Mobile & Desktop Controls**: Smooth keyboard movement (`WASD` / Arrow keys) and responsive mobile touch D-pad with continuous hold-to-repeat support.
+- **Verified Speedrun Leaderboard**: Cryptographic run seeds, server-side duration verification, and a persistent Redis top-10 leaderboard per post.
 
-## The 4-Step Mission Loop
+## How It Works: The 4-Step Operational Pipeline
 
-1. **Launch Mission**: Enter expanded mode to deploy into the active Goa'uld ship deck.
-2. **Sabotage Subsystems**: Locate and hold-arm charges on Command Relay, Shield Conduit, Engine Core, and Hangar Control.
-3. **Zat Patrols**: Tactically disable approaching Serpent Guards with Zat stuns when stealth routes are blocked.
-4. **Ring Transporter Extraction**: Reach the Ring Chamber once all 4 charges are armed to beam out and record your speedrun score.
+### 01 · Launch Mission
 
----
-
-## Quick Setup (60-Second Onboarding)
-
-1. **Install**: Add **Ring Escape** to your subreddit via the Reddit App Directory.
-2. **Launch Post**: Open the Mod Menu anywhere in your subreddit and select **"Create Ring Escape Post"**.
-3. **Engage Community**: Members click **"Play Mission"** inline to launch the expanded gameplay canvas.
-4. **Track Rivalries**: High scores and ranks update automatically on the post's live leaderboard.
+> **One-click Full View deployment from the Feed Card**
+> - A moderator creates a Ring Escape post via **Create Ring Escape Post** in the subreddit menu.
+> - Players tap **Play Mission** to enter Full View and deploy onto the active Goa'uld ship deck.
 
 ---
 
-## Core Capabilities
+### 02 · Sabotage Four Subsystems
 
-- **Fluid Mobile & Desktop Controls**: Smooth keyboard movement (WASD/Arrows) and touch D-pad with continuous hold-to-repeat support.
-- **Anti-Cheat Run Validation**: Cryptographic run seeds, server-side duration verification, and deterministic score recalculation.
-- **Seamless Deck Progression**: In-memory level transitions across all 7 decks without jarring iframe reloads.
-- **Zero Moderator Overhead**: Fully automated score submission, personal best retention, and tie-breaking leaderboards.
+> **Navigate patrol corridors and arm charges under pressure**
+> - Locate and hold-arm charges on the Command Relay, Shield Conduit, Engine Core, and Hangar Control.
+> - Avoid alarm corridors and patrol cones while planning the fastest extraction route.
+
+---
+
+### 03 · Evade or Stun Patrols
+
+> **Tactical stealth and Zat'nik'tel defense**
+> - Track Sentinel and Sweeper patrol routes and alert states in real time.
+> - Deploy Zat'nik'tel stuns when stealth paths are blocked to clear a safe corridor.
+
+---
+
+### 04 · Extract & Record Speedrun Score
+
+> **Ring Transporter extraction and server-verified ranking**
+> - Reach the Ring Chamber once all four subsystems are sabotaged to beam out.
+> - Server-side seed and duration checks validate the run and update the persistent top-10 leaderboard automatically.
+
+## Quick Setup
+
+1. **Install**: Add **Ring Escape** to your subreddit from the Reddit App Directory.
+2. **Create a Post**: Open the subreddit menu and select **Create Ring Escape Post**.
+3. **Play & Compete**: Members tap **Play Mission** on the post to start their run and climb the live leaderboard.
 
 ---
 
 ## Support
 
-For questions, feedback, or bug reports, visit [r/grantdb](https://www.reddit.com/r/grantdb).
-When reporting an issue, please include the deck number, device (desktop browser vs Reddit mobile app), and any error text.
+> **Community Support & Feature Requests**
+> For questions, troubleshooting, or bug reports, join the official community:
+> **[https://www.reddit.com/r/grantdb](https://www.reddit.com/r/grantdb)**
+
+- **User Guide**: [https://www.reddit.com/r/grantdb/wiki/ring-escape/](https://www.reddit.com/r/grantdb/wiki/ring-escape/)
+- **Technical Reference**: [https://www.reddit.com/r/grantdb/wiki/index/all-apps/ring-escape/](https://www.reddit.com/r/grantdb/wiki/index/all-apps/ring-escape/)
 
 ---
 
@@ -52,10 +68,6 @@ When reporting an issue, please include the deck number, device (desktop browser
 
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/ring-escape/TERMS.md)
 - [Privacy Policy](https://github.com/grantdb/reddit-app-legal/blob/main/ring-escape/PRIVACY.md)
-
----
-
-*Built with ♥ for the Stargate SG-1 community on Reddit*
 
 ---
 *Built for fun on Reddit*
