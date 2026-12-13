@@ -190,5 +190,9 @@
   "sub-signals": {
     "version": "0.0.5",
     "updatedAt": "2026-12-13T19:29:53.777Z"
+  },
+  "postlimiter": {
+    "version": "0.0.9",
+    "updatedAt": "2026-12-13T22:16:41.114Z"
   }
 }

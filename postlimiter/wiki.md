@@ -3,8 +3,8 @@
 # PostLimiter
 
 Category: Moderation  
-Version: v0.0.8  
-Visibility: Unlisted  
+Version: v0.0.9  
+Visibility: Public  
 Summary: Configurable independent per-user, per-subject rolling post quota engine for Reddit moderators.
 
 ## Overview
@@ -125,19 +125,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Settings size limit: `additionalSubjectsJson` supports up to 16,384 bytes and 50 subject rules.
 
 ## Version History
+0.0.9 — 2026-12-13
+- Fix PostFlairUpdate orphaning __auto_topic__ posts in Auto-Detect Topic mode, add actorType and keptCounted fields to lifecycle_mod_action logs, and promote to public release.
+
 0.0.8 — 2026-12-10
 - Stage 1 delete-and-repost fix: filter PostDelete by event.source (ignore mod/admin removals), protect deleted_by_author slots from subsequent removelink overwrites, compliance-safe SHA-256 scrubbed TopicSignatureRecord matching + duplicateTitlesKey cleanup, enhanced PostDelete logging, and regression unit tests
 
 0.0.7 — 2026-12-04
 - Attach visible PostLimiter removal notes (post.addRemovalNote) on all filter/remove actions for the Removed Queue, and add 60s PostDelete tombstone guard against early PostDelete-before-PostSubmit races
-
-0.0.6 — 2026-12-04
-- Fix approvelink restoring topicSignature & overallUserPost, skip [Removed by Reddit] titles, scrub user content on PostDelete, add 24h-throttled cleanup job bootstrap, and apply zero-PII/quiet log hygiene
-- Fix `approvelink` lifecycle handler to restore auto-topic signature (`topicSignature`) and overall cap slot (`overallUserPost`) when a previously removed post is approved inside its rolling window
-- Skip Reddit-removed placeholder titles (`[Removed by Reddit]`, `[deleted by user]`) so pre-filtered posts are not counted against user quotas
-- Scrub deleted post titles and URLs from Redis on `PostDelete` for Reddit User Content Deletion compliance
-- Add 24-hour Redis-throttled lazy bootstrap for the 6-hour scheduled cleanup job on Pure Blocks installs
-- Redact raw author/moderator usernames from routine console logs and quiet duplicate `PostCreate` skip logs
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/postlimiter/TERMS.md)
