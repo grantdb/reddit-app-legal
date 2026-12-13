@@ -1,34 +1,54 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/gate-defender">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
-<h1>Gate Defender 🌀</h1>
-<p><strong>Gate Defender</strong> is an arcade survival shooter engineered directly within the Reddit client for Stargate SG-1 fans. Step into the boots of SGC defense personnel stationed at an off-world Stargate outpost. Defend the active wormhole against relentless waves of Goa'uld horned shock invaders, protect Ancient ruins, unleash heavy railgun fire, and claim your place among the top SGC Operatives on the global leaderboard.</p>
-<h2>Key Features</h2>
+<h1>Gate Defender</h1>
+<blockquote><p><strong>Arcade survival shooter built for Reddit communities and Stargate SG-1 fans.</strong></p></blockquote>
+<p>Gate Defender is an interactive custom-post arcade survival shooter that runs directly inside Reddit. Step into the role of SGC outpost personnel, defend the active Stargate from escalating assault waves, protect Ancient outpost ruins, upgrade your turret through kill streaks, and compete for the top rank on the per-post SGC Operatives leaderboard.</p>
+<h2>At a Glance</h2>
 <ul>
-<li><strong>High-Velocity SGC Railgun Mechanics</strong>: Fast-paced, responsive arcade combat featuring heavy kinetic 50-Cal and Tau'ri railgun emplacements with explosive AOE cluster damage, high projectile velocity, and seamless 360-degree horizon aiming.</li>
-<li><strong>Ancient Outpost Defensive Ruins</strong>: Structured, screen-adaptive perimeter rings protecting the Stargate. The larger your display, the more fortified the outpost (6 flank ruins on Mobile, 10 bastions on Desktop, 14 fortress pillars on Fullscreen).</li>
-<li><strong>Iris Barrier Energy Dome</strong>: Multi-layer planetary energy barrier absorbing up to 12 incoming plasma blasts and vaporizing invading shock troops that collide with the gate perimeter.</li>
-<li><strong>Generous SGC Supply Lines</strong>: 500-round high-capacity ammo magazine, 45% ammo drop rate yielding +100 rounds per pack, and passive telemetry supply trickles (+1 ammo/sec) so your turret never runs dry.</li>
-<li><strong>Overcharge Weapon Progression</strong>: Unbroken kill streaks unlock devastating Dual Heavy AP Cannons (400 pts) and Triple Railgun Spread Bursts (1,000 pts) to tear through enemy swarms.</li>
-<li><strong>Universal SGC Leaderboard</strong>: Persistent `🏆 Leaderboard` access on every screen—Start Menu, In-Game Pause Drawer, and Game Over Screen—featuring real-time live ranking synchronization.</li>
-<li><strong>Adaptive Cross-Device Controls</strong>: Seamless responsive viewport re-anchoring across mobile touchpads, tablet screens, desktop mice, and fullscreen displays with zero dead-zones.</li>
-<li><strong>Moderator-Initiated Launch</strong>: Simple one-click deployment via the Subreddit Moderator Menu to host community gaming challenges, tournament threads, or weekend events.</li>
+<li><strong>High-Velocity Railgun Combat</strong>: Responsive aiming across mouse, keyboard, and mobile touch controls with kinetic splash damage, 500-round magazines, ammo supply drops, and Dual Cannon / 3x Railgun overcharge tiers.</li>
+<li><strong>Iris Barrier & Adaptive Ruins</strong>: A multi-hit Iris energy dome and screen-adaptive Ancient outpost ruin rings (6 on mobile, 10 on desktop, 14 on fullscreen) shield the Stargate perimeter.</li>
+<li><strong>Live SGC Operatives Leaderboard</strong>: Persistent top-10 leaderboard accessible from the Start Menu, in-game <code>TOP OPERATIVES</code> modal, and Game Over screen with server-side score plausibility verification.</li>
+<li><strong>One-Click Moderator Launch</strong>: Moderators can create a new Gate Defender game post directly from the subreddit menu with zero configuration required.</li>
 </ul>
-<h2>How It Works</h2>
-<p>1. A moderator triggers a new Gate Defender mission from the Subreddit Mod Menu.</p>
-<p>2. An interactive custom post is created in the subreddit with an immersive SGC briefing launchpad.</p>
-<p>3. Operatives launch into expanded mode, aim their turret, manage ammunition drops, and defend the Stargate through escalating assault waves.</p>
-<p>4. When a mission concludes, scores are plausibility-verified and instantly recorded to the persistent SGC Operatives leaderboard.</p>
-<h2>Setup & Configuration</h2>
-<p>1. <strong>Install</strong>: Add <strong>Gate Defender</strong> to your subreddit via the App Directory.</p>
-<p>2. <strong>App Settings</strong>: (Optional) Use the subreddit's App Settings to tweak gameplay difficulty multipliers if your community wants a harder challenge.</p>
-<p>3. <strong>Usage</strong>: To start a community event, simply open the Mod Menu anywhere in your subreddit and select the "Launch Gate Defender" action to spawn a new game post.</p>
+<h2>How It Works: The 4-Step Operational Pipeline</h2>
+<h3>01 · Create a Game Post</h3>
+<blockquote><p><strong>One-click moderator launch from the subreddit menu</strong></p></blockquote>
+<blockquote><p>- A moderator selects <strong>Create Gate Defender Game</strong> from the subreddit menu.</p></blockquote>
+<blockquote><p>- The app submits an interactive custom post featuring the Gate Defender launch screen and quick-play briefing.</p></blockquote>
+<hr>
+<h3>02 · Launch Into Full View</h3>
+<blockquote><p><strong>Dedicated expanded gameplay canvas on mobile and desktop</strong></p></blockquote>
+<blockquote><p>- Players tap <strong>LAUNCH GAME</strong> on the Feed Card to open Full View with a dedicated game canvas and compact top HUD (<code>AMMO</code>, <code>IRIS</code>, <code>HULL</code>, <code>STREAK</code>, <code>DEFENDERS</code>).</p></blockquote>
+<blockquote><p>- Players can exit back to the Reddit feed at any time using <strong>EXIT</strong> or <strong>EXIT TO FEED</strong>.</p></blockquote>
+<hr>
+<h3>03 · Defend the Stargate</h3>
+<blockquote><p><strong>Escalating waves, kill-streak bonuses, and adaptive controls</strong></p></blockquote>
+<blockquote><p>- Aim and fire with mouse/touch drag, keyboard (<code>A</code>/<code>D</code> or Arrow keys + <code>Space</code>), or on-screen mobile touch controls.</p></blockquote>
+<blockquote><p>- Shoot falling SGC supply crates for +100 ammo, chain unbroken kill streaks for Dual Cannon (400 pts) and 3x Railgun (1,000 pts) overcharge, and earn Iris barrier recharges every 10 kills.</p></blockquote>
+<hr>
+<h3>04 · Verify & Record High Scores</h3>
+<blockquote><p><strong>Server-side session validation and atomic Redis leaderboard updates</strong></p></blockquote>
+<blockquote><p>- Each run starts a server-side session token (<code>/api/start-game</code>) used to verify score plausibility on completion (<code>/api/save-score</code>).</p></blockquote>
+<blockquote><p>- Verified personal-best scores are saved atomically to the post's top-10 SGC Operatives leaderboard and synced across all leaderboard views.</p></blockquote>
+<h2>Quick Setup</h2>
+<ol>
+<li><strong>Install</strong>: Add <strong>Gate Defender</strong> to your subreddit from the Reddit App Directory.</li>
+<li><strong>Create a Game Post</strong>: Open the subreddit menu and select <strong>Create Gate Defender Game</strong>.</li>
+<li><strong>Play & Compete</strong>: Tap <strong>LAUNCH GAME</strong> on the new post to start defending the gate and climb the SGC Operatives leaderboard.</li>
+</ol>
+<hr>
 <h2>Support</h2>
-<p>For help, bug reports, or feature requests, post in r/grantdb.</p>
-<p>Please include the app name, what you expected, what happened, and any error text or screenshots.</p>
+<blockquote><p><strong>Community Support & Feature Requests</strong></p></blockquote>
+<blockquote><p>For questions, troubleshooting, or bug reports, join the official community:</p></blockquote>
+<blockquote><p><strong><a href="https://www.reddit.com/r/grantdb">https://www.reddit.com/r/grantdb</a></strong></p></blockquote>
+<ul>
+<li><strong>User Guide</strong>: <a href="https://www.reddit.com/r/grantdb/wiki/gate-defender/">https://www.reddit.com/r/grantdb/wiki/gate-defender/</a></li>
+<li><strong>Technical Reference</strong>: <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/gate-defender/">https://www.reddit.com/r/grantdb/wiki/index/all-apps/gate-defender/</a></li>
+</ul>
+<hr>
 <h2>Legal</h2>
-<p>This application is subject to the following legal agreements:</p>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/gate-defender/TERMS.md">Terms of Service</a></li>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/gate-defender/PRIVACY.md">Privacy Policy</a></li>
 </ul>
-<p>---</p>
+<hr>
 <p>*Built for fun on Reddit*</p>

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T01:13:32.120Z",
+  "generatedAt": "2026-12-13T17:31:37.844Z",
   "subreddit": "grantdb",
   "apps": [
     {
@@ -845,9 +845,9 @@
         "gatedefender"
       ],
       "setupSteps": [
-        "Install: Add Gate Defender to your subreddit via the App Directory.",
-        "App Settings: (Optional) Use the subreddit's App Settings to tweak gameplay difficulty multipliers if your community wants a harder challenge.",
-        "Usage: To start a community event, simply open the Mod Menu anywhere in your subreddit and select the \"Launch Gate Defender\" action to spawn a new game post."
+        "Install: Add Gate Defender to your subreddit from the Reddit App Directory.",
+        "Create a Game Post: Open the subreddit menu and select Create Gate Defender Game.",
+        "Play & Compete: Tap LAUNCH GAME on the new post to start defending the gate and climb the SGC Operatives leaderboard."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -884,7 +884,7 @@
         "troubleshooting": "Check the Gate Defender troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-10-03"
+      "lastUpdated": "2026-12-13"
     },
     {
       "appId": "ai-checker",

@@ -1,24 +1,13 @@
+<blockquote><p><a href="https://www.reddit.com/r/grantdb/wiki/gate-defender/">Full User Guide</a> | <strong>Technical Reference &amp; Settings Spec</strong></p></blockquote>
 <h1>Gate Defender</h1>
 
 <p>Category: Interactive<br>
-Version: v0.0.106<br>
+Version: v0.0.107<br>
 Visibility: Unlisted<br>
 Summary: Arcade survival shooter for Stargate SG-1 fans. Defend the SGC wormhole from waves of Goa'uld invaders, fortify Ancient ruins, and compete on the global SGC Operatives leaderboard.</p>
 
 <h2>Overview</h2>
 <p>Arcade survival shooter for Stargate SG-1 fans. Defend the SGC wormhole from waves of Goa'uld invaders, fortify Ancient ruins, and compete on the global SGC Operatives leaderboard.</p>
-
-<h2>Key Features</h2>
-<ul>
-<li>High-Velocity SGC Railgun Mechanics: Fast-paced, responsive arcade combat featuring heavy kinetic 50-Cal and Tau'ri railgun emplacements with explosive AOE cluster damage, high projectile velocity, and seamless 360-degree horizon aiming.</li>
-<li>Ancient Outpost Defensive Ruins: Structured, screen-adaptive perimeter rings protecting the Stargate. The larger your display, the more fortified the outpost (6 flank ruins on Mobile, 10 bastions on Desktop, 14 fortress pillars on Fullscreen).</li>
-<li>Iris Barrier Energy Dome: Multi-layer planetary energy barrier absorbing up to 12 incoming plasma blasts and vaporizing invading shock troops that collide with the gate perimeter.</li>
-<li>Generous SGC Supply Lines: 500-round high-capacity ammo magazine, 45% ammo drop rate yielding +100 rounds per pack, and passive telemetry supply trickles (+1 ammo/sec) so your turret never runs dry.</li>
-<li>Overcharge Weapon Progression: Unbroken kill streaks unlock devastating Dual Heavy AP Cannons (400 pts) and Triple Railgun Spread Bursts (1,000 pts) to tear through enemy swarms.</li>
-<li>Universal SGC Leaderboard: Persistent ` Leaderboard` access on every screen—Start Menu, In-Game Pause Drawer, and Game Over Screen—featuring real-time live ranking synchronization.</li>
-<li>Adaptive Cross-Device Controls: Seamless responsive viewport re-anchoring across mobile touchpads, tablet screens, desktop mice, and fullscreen displays with zero dead-zones.</li>
-<li>Moderator-Initiated Launch: Simple one-click deployment via the Subreddit Moderator Menu to host community gaming challenges, tournament threads, or weekend events.</li>
-</ul>
 
 <h2>Permissions Used</h2>
 <ul>
@@ -50,9 +39,9 @@ Summary: Arcade survival shooter for Stargate SG-1 fans. Defend the SGC wormhole
 
 <h2>Setup and Usage</h2>
 <ul>
-<li>Install: Add Gate Defender to your subreddit via the App Directory.</li>
-<li>App Settings: (Optional) Use the subreddit's App Settings to tweak gameplay difficulty multipliers if your community wants a harder challenge.</li>
-<li>Usage: To start a community event, simply open the Mod Menu anywhere in your subreddit and select the "Launch Gate Defender" action to spawn a new game post.</li>
+<li>Install: Add Gate Defender to your subreddit from the Reddit App Directory.</li>
+<li>Create a Game Post: Open the subreddit menu and select Create Gate Defender Game.</li>
+<li>Play & Compete: Tap LAUNCH GAME on the new post to start defending the gate and climb the SGC Operatives leaderboard.</li>
 </ul>
 
 <h2>Troubleshooting</h2>
@@ -62,11 +51,11 @@ Summary: Arcade survival shooter for Stargate SG-1 fans. Defend the SGC wormhole
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.107 — 2026-12-13<br>
+Fix EXIT / EXIT TO FEED by bundling main.js and using official exitExpandedMode(event); replace tall top-left status bars with a compact top HUD drawn outside screen shake; constrain Exit to Feed button width; fix /api/save-score reading redis.zScore instead of TxClient.zScore (which returned this -> NaN and silently dropped all leaderboard writes) and add empty-state/race-free leaderboard UI updates.</p>
 <p>0.0.106 — 2026-11-09<br>
 Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.</p>
 <p>0.0.105 — 2026-10-27<br>
-Standard fleet synchronization and maintenance.</p>
-<p>0.0.104 — 2026-10-17<br>
 Standard fleet synchronization and maintenance.</p>
 
 <h2>Links</h2>
