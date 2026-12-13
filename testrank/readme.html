@@ -2,70 +2,71 @@
 <h1>TestRank</h1>
 <blockquote><p><strong>Empower developers to reward quality feedback, recognize dedicated beta testers, and gamify community app testing across your subreddit.</strong></p></blockquote>
 <p><strong>TestRank</strong> is an automated tester recognition, reputation, and leaderboard engine built specifically for Android testing communities like <strong>r/droidapptesters</strong>. It enables app developers (OPs) to confirm helpful feedback directly from comment context menus, awards structured XP points, maintains real-time weekly and monthly leaderboards, syncs Reddit user flairs across a prestige ladder, and equips moderators with complete audit and override capabilities.</p>
-<p>---</p>
+<hr>
 <h2>At a Glance</h2>
 <ul>
 <li><strong>Direct Developer Awards</strong>: App creators reward testers straight from Reddit comment overflow menus with one click.</li>
-<li><strong>Automated Flair Progression</strong>: Automatically promotes users through tiered prestige flairs (`App Explorer` -> `Grandmaster Tester`) as XP climbs.</li>
+<li><strong>Automated Flair Progression</strong>: Automatically promotes users through tiered prestige flairs (<code>App Explorer</code> -> <code>Grandmaster Tester</code>) as XP climbs.</li>
 <li><strong>Live Community Leaderboards</strong>: Spawns dedicated, interactive custom post leaderboards backed by real-time Redis Sorted Sets.</li>
 <li><strong>Server-Side Anti-Abuse</strong>: Prevents duplicate awards and strictly blocks self-crediting with atomic server-side deduplication locks.</li>
 </ul>
-<p>---</p>
+<hr>
 <h2>How It Works: The 5-Step Operational Pipeline</h2>
 <h3>01 · Post Eligibility & Onboarding</h3>
 <blockquote><p><strong>Thread validation and OP instructions</strong></p></blockquote>
 <blockquote><p>- A developer posts an app testing thread with flair. TestRank validates eligibility and delivers deduplicated onboarding instructions (via pinned post comment or direct message).</p></blockquote>
-<p>---</p>
+<hr>
 <h3>02 · Tester Feedback & Activity</h3>
 <blockquote><p><strong>Community testing and bug reporting</strong></p></blockquote>
 <blockquote><p>- Community members join tests and reply with testing feedback, bug reproductions, or bug fix confirmations.</p></blockquote>
-<p>---</p>
+<hr>
 <h3>03 · Developer Confirmation</h3>
 <blockquote><p><strong>One-click comment menu awards</strong></p></blockquote>
-<blockquote><p>- The developer selects <strong>Mark Registered Tester (+5 pts)</strong>, <strong>Mark Helpful Feedback (+10 pts)</strong>, <strong>Mark Bug Found (+25 pts)</strong>, or <strong>Mark Fix Verified (+30 pts)</strong> directly from the comment menu (`...`).</p></blockquote>
-<p>---</p>
+<blockquote><p>- The developer selects <strong>Mark Registered Tester (+5 pts)</strong>, <strong>Mark Helpful Feedback (+10 pts)</strong>, <strong>Mark Bug Found (+25 pts)</strong>, or <strong>Mark Fix Verified (+30 pts)</strong> directly from the comment menu (<code>...</code>).</p></blockquote>
+<hr>
 <h3>04 · Prestige Ladder & Flair Sync</h3>
 <blockquote><p><strong>Real-time Redis leaderboards and user flair updates</strong></p></blockquote>
 <blockquote><p>- Redis Sorted Set leaderboards update instantly; user point totals advance toward higher prestige ranks with automatic Reddit user flair upgrades.</p></blockquote>
-<p>---</p>
+<hr>
 <h3>05 · Moderator Audit & Override Hub</h3>
 <blockquote><p><strong>Full governance and score corrections</strong></p></blockquote>
 <blockquote><p>- Moderators access the mod dashboard to inspect live audit logs, toggle post/user eligibility, or issue score corrections with mandatory reason logging.</p></blockquote>
-<p>---</p>
+<hr>
 <h2>Quick Setup</h2>
-<p>1. <strong>Install App</strong>: Install TestRank to your subreddit from the Reddit App Directory.</p>
-<p>2. <strong>Generate Leaderboard Post</strong>: Open the subreddit overflow menu (`...`) and click <strong>Create TestRank Leaderboard Post</strong> to provision the pinned community board.</p>
-<p>3. <strong>Reward & Rank</strong>: Developers click comment menus on helpful replies to confirm points and immediately trigger leaderboard and flair updates.</p>
-<p>---</p>
+<ol>
+<li><strong>Install App</strong>: Install TestRank to your subreddit from the Reddit App Directory.</li>
+<li><strong>Generate Leaderboard Post</strong>: Open the subreddit overflow menu (<code>...</code>) and click <strong>Create TestRank Leaderboard Post</strong> to provision the pinned community board.</li>
+<li><strong>Reward & Rank</strong>: Developers click comment menus on helpful replies to confirm points and immediately trigger leaderboard and flair updates.</li>
+</ol>
+<hr>
 <h2>Core Capabilities</h2>
 <h3>1. Action Types & Point Matrix</h3>
 <ul>
-<li><strong>Registered Tester (`+5 pts`)</strong>: Confirmation that a tester joined the Google Group or opted into the closed test.</li>
-<li><strong>Helpful Feedback (`+10 pts`)</strong>: Actionable UX notes, device compatibility reports, or initial impressions.</li>
-<li><strong>Bug Found (`+25 pts`)</strong>: Confirmed, reproducible bug reports with error logs or screenshots.</li>
-<li><strong>Fix Verified (`+30 pts`)</strong>: Verification confirming that a reported bug has been resolved in an updated build.</li>
+<li><strong>Registered Tester (<code>+5 pts</code>)</strong>: Confirmation that a tester joined the Google Group or opted into the closed test.</li>
+<li><strong>Helpful Feedback (<code>+10 pts</code>)</strong>: Actionable UX notes, device compatibility reports, or initial impressions.</li>
+<li><strong>Bug Found (<code>+25 pts</code>)</strong>: Confirmed, reproducible bug reports with error logs or screenshots.</li>
+<li><strong>Fix Verified (<code>+30 pts</code>)</strong>: Verification confirming that a reported bug has been resolved in an updated build.</li>
 </ul>
 <h3>2. Prestige Ladder & Automated Flair Sync</h3>
 <ul>
-<li><strong>Tier 1 (`0 pts`)</strong>: `App Explorer`</li>
-<li><strong>Tier 2 (`50 pts`)</strong>: `Helpful Tester`</li>
-<li><strong>Tier 3 (`150 pts`)</strong>: `Bug Hunter`</li>
-<li><strong>Tier 4 (`350 pts`)</strong>: `Elite Tester`</li>
-<li><strong>Tier 5 (`750 pts`)</strong>: `Master Tester`</li>
-<li><strong>Tier 6 (`1,500 pts`)</strong>: `Grandmaster Tester`</li>
+<li><strong>Tier 1 (<code>0 pts</code>)</strong>: <code>App Explorer</code></li>
+<li><strong>Tier 2 (<code>50 pts</code>)</strong>: <code>Helpful Tester</code></li>
+<li><strong>Tier 3 (<code>150 pts</code>)</strong>: <code>Bug Hunter</code></li>
+<li><strong>Tier 4 (<code>350 pts</code>)</strong>: <code>Elite Tester</code></li>
+<li><strong>Tier 5 (<code>750 pts</code>)</strong>: <code>Master Tester</code></li>
+<li><strong>Tier 6 (<code>1,500 pts</code>)</strong>: <code>Grandmaster Tester</code></li>
 </ul>
-<p>---</p>
+<hr>
 <h2>Support</h2>
 <blockquote><p><strong>Need Help?</strong> Post in <a href="https://www.reddit.com/r/grantdb">https://www.reddit.com/r/grantdb</a> with the app name, what you expected, what happened, and any error text or screenshots.</p></blockquote>
-<p>></p>
 <blockquote><p>- <strong>User Guide</strong>: <a href="https://www.reddit.com/r/grantdb/wiki/testrank/">https://www.reddit.com/r/grantdb/wiki/testrank/</a></p></blockquote>
 <blockquote><p>- <strong>Technical Reference</strong>: <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/testrank/">https://www.reddit.com/r/grantdb/wiki/index/all-apps/testrank/</a></p></blockquote>
-<p>---</p>
+<hr>
 <h2>Legal</h2>
 <p>This application is subject to the following legal agreements:</p>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/testrank/TERMS.md">Terms of Service</a></li>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/testrank/PRIVACY.md">Privacy Policy</a></li>
 </ul>
-<p>---</p>
+<hr>
 <p>*Built for Reddit's moderator community.*</p>
