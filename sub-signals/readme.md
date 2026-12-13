@@ -11,9 +11,9 @@ Sub Signals gives subreddit moderation teams a fast, responsive analytics worksp
 ## At a Glance
 
 - **Strictly Read-Only Monitoring**: Sub Signals never removes, approves, locks, bans, or modifies any post, comment, or user. Every `/api/*` endpoint verifies subreddit moderator permissions server-side and returns HTTP 403 for non-moderators.
-- **24h / 7d / 30d Overview & Live Queue Health**: Track Mod actions, Removals, Approvals, Bans, Reports handled (approximation), Active mods, period-over-period deltas, top action types, recent moderator activity, and live Queue Health (Needs Review, Unmoderated, Reported, Spam, and oldest queued item age).
+- **24h / 7d / 30d Overview, Community Pulse & Queue/Modmail Health**: Track Mod actions, Removals, Approvals, Bans, Reports handled (approximation), Active mods vs. total team size, Human vs. AutoMod/Bot split, daily Removals vs. Approvals trends, Subscribers & net growth, Online Now & peak online users, Banned/Muted counts, full 4-queue health (Needs Review, Reported, Unmoderated, Spam), Queue SLA age buckets (`<1h`, `1-6h`, `6-24h`, `>24h`), and read-only Modmail inbox counts.
 - **Automated Snapshots & Manual Sync**: Hourly UTC collectors (`hourly-mod-snapshot`, `hourly-content-snapshot`), daily rollup/cleanup jobs (`daily-rollup`, `daily-cleanup`), passive comment counters, and a 5-minute cooldown **Sync Now** control keep Redis aggregates fresh without external databases or HTTP calls.
-- **Full Content & Contributor Insights**: Explore post type breakdowns, top flairs, top linked domains, top removal reasons, peak posting hours (UTC), daily post volume sparklines, Top Posts (by score and comments), Top Posters, Top Commenters, Most Moderated Users, and the Moderator Leaderboard — with a **Hide Bots** toggle and **Light/Dark** theme switcher.
+- **Full Content & Contributor Insights**: Explore post type breakdowns, engagement by post type and flair (avg score & comments), post removal rate, day-of-week posting volume (Mon–Sun), Mod Coverage vs. Posting Hours (24h UTC), top linked domains, top removal reasons, daily post volume sparklines, Top Posts (by score and comments), Top Posters, Top Commenters, Most Moderated Users, and the Moderator Leaderboard — with a **Hide Bots** toggle and **Light/Dark** theme switcher.
 
 ---
 
@@ -42,9 +42,9 @@ Sub Signals gives subreddit moderation teams a fast, responsive analytics worksp
 ---
 
 ### 04 · Explore Trends
-> **Responsive Feed Card & Full View**
-> - Switch between `24h`, `7d`, and `30d` windows, toggle **Hide Bots**, switch Light/Dark themes, or trigger a manual **Sync Now** from the compact top bar.
-> - Inspect **Overview**, searchable/paginated **Mod Actions**, **Content** insights, and **Users** leaderboards on desktop or mobile.
+> **Zero-Scroll Feed Card & Full View Workspace**
+> - View a compact, zero-overflow KPI summary on the inline Feed Card (Mod actions, Needs Review backlog, Subscribers/Online, Active mods, Human vs. Bot split, and quick-jump buttons) with zero clipped content.
+> - Tap **Open Full Dashboard** (or a quick-jump tab) to enter Full View and explore **Overview**, searchable/paginated **Mod Actions**, **Content** insights, and **Users** leaderboards on desktop or mobile.
 
 ---
 

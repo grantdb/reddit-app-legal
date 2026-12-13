@@ -1,0 +1,16 @@
+{
+  "slug": "sub-signals",
+  "title": "Sub Signals",
+  "version": "0.0.5",
+  "date": "2026-12-13",
+  "category": "Moderation",
+  "description": "Strictly read-only moderator analytics dashboard tracking live moderation activity, queue health, content trends, and contributor insights.",
+  "visibility": "Public",
+  "notes": "- Phase 1 zero-scroll Inline Feed Card (eliminates clipped inline view) + openSafePermalink user profile links; Option A Community Pulse (subscribers/growth, online/peak, mod team participation, banned/muted); Option B 4-queue health (Needs Review, Reported, Unmoderated, Spam), SLA age buckets (<1h/1-6h/6-24h/>24h), and read-only Modmail counts; Option C Human vs. AutoMod/Bot split, daily Removals vs. Approvals trend, 24h Mod Coverage vs. Posting Hours overlay, Mon-Sun day-of-week volume, post removal rate, and avg score/comments by post type and flair.",
+  "postTitle": "[App Update] Sub Signals v0.0.5 Released",
+  "postBody": "# Sub Signals v0.0.5 is Now Available\n\n> **Strictly read-only moderator analytics dashboard tracking live moderation activity, queue health, content trends, and contributor insights.**\n\n---\n\n### What's New in v0.0.5\n- Phase 1 zero-scroll Inline Feed Card (eliminates clipped inline view) + openSafePermalink user profile links; Option A Community Pulse (subscribers/growth, online/peak, mod team participation, banned/muted); Option B 4-queue health (Needs Review, Reported, Unmoderated, Spam), SLA age buckets (<1h/1-6h/6-24h/>24h), and read-only Modmail counts; Option C Human vs. AutoMod/Bot split, daily Removals vs. Approvals trend, 24h Mod Coverage vs. Posting Hours overlay, Mon-Sun day-of-week volume, post removal rate, and avg score/comments by post type and flair.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/sub-signals)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/sub-signals)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Sub Signals** and click **Update** (or verify it displays `v0.0.5`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
+  "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/sub-signals",
+  "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/sub-signals-flowchart.png",
+  "directoryUrl": "https://developers.reddit.com/apps/sub-signals",
+  "generatedAt": "2026-12-13T19:29:53.775Z"
+}

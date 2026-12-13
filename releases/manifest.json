@@ -186,5 +186,9 @@
   "piracy-guard": {
     "version": "0.0.10",
     "updatedAt": "2026-12-12T05:02:44.120Z"
+  },
+  "sub-signals": {
+    "version": "0.0.5",
+    "updatedAt": "2026-12-13T19:29:53.777Z"
   }
 }

@@ -6,9 +6,9 @@
 <h2>At a Glance</h2>
 <ul>
 <li><strong>Strictly Read-Only Monitoring</strong>: Sub Signals never removes, approves, locks, bans, or modifies any post, comment, or user. Every <code>/api/*</code> endpoint verifies subreddit moderator permissions server-side and returns HTTP 403 for non-moderators.</li>
-<li><strong>24h / 7d / 30d Overview & Live Queue Health</strong>: Track Mod actions, Removals, Approvals, Bans, Reports handled (approximation), Active mods, period-over-period deltas, top action types, recent moderator activity, and live Queue Health (Needs Review, Unmoderated, Reported, Spam, and oldest queued item age).</li>
+<li><strong>24h / 7d / 30d Overview, Community Pulse & Queue/Modmail Health</strong>: Track Mod actions, Removals, Approvals, Bans, Reports handled (approximation), Active mods vs. total team size, Human vs. AutoMod/Bot split, daily Removals vs. Approvals trends, Subscribers & net growth, Online Now & peak online users, Banned/Muted counts, full 4-queue health (Needs Review, Reported, Unmoderated, Spam), Queue SLA age buckets (<code><1h</code>, <code>1-6h</code>, <code>6-24h</code>, <code>>24h</code>), and read-only Modmail inbox counts.</li>
 <li><strong>Automated Snapshots & Manual Sync</strong>: Hourly UTC collectors (<code>hourly-mod-snapshot</code>, <code>hourly-content-snapshot</code>), daily rollup/cleanup jobs (<code>daily-rollup</code>, <code>daily-cleanup</code>), passive comment counters, and a 5-minute cooldown <strong>Sync Now</strong> control keep Redis aggregates fresh without external databases or HTTP calls.</li>
-<li><strong>Full Content & Contributor Insights</strong>: Explore post type breakdowns, top flairs, top linked domains, top removal reasons, peak posting hours (UTC), daily post volume sparklines, Top Posts (by score and comments), Top Posters, Top Commenters, Most Moderated Users, and the Moderator Leaderboard — with a <strong>Hide Bots</strong> toggle and <strong>Light/Dark</strong> theme switcher.</li>
+<li><strong>Full Content & Contributor Insights</strong>: Explore post type breakdowns, engagement by post type and flair (avg score & comments), post removal rate, day-of-week posting volume (Mon–Sun), Mod Coverage vs. Posting Hours (24h UTC), top linked domains, top removal reasons, daily post volume sparklines, Top Posts (by score and comments), Top Posters, Top Commenters, Most Moderated Users, and the Moderator Leaderboard — with a <strong>Hide Bots</strong> toggle and <strong>Light/Dark</strong> theme switcher.</li>
 </ul>
 <hr>
 <h2>How It Works: The 4-Step Operational Pipeline</h2>
@@ -29,9 +29,9 @@
 <blockquote><p>- Non-moderators receive HTTP 403 (<code>moderator_required</code>) and never see moderator-only metrics in the initial HTML payload.</p></blockquote>
 <hr>
 <h3>04 · Explore Trends</h3>
-<blockquote><p><strong>Responsive Feed Card & Full View</strong></p></blockquote>
-<blockquote><p>- Switch between <code>24h</code>, <code>7d</code>, and <code>30d</code> windows, toggle <strong>Hide Bots</strong>, switch Light/Dark themes, or trigger a manual <strong>Sync Now</strong> from the compact top bar.</p></blockquote>
-<blockquote><p>- Inspect <strong>Overview</strong>, searchable/paginated <strong>Mod Actions</strong>, <strong>Content</strong> insights, and <strong>Users</strong> leaderboards on desktop or mobile.</p></blockquote>
+<blockquote><p><strong>Zero-Scroll Feed Card & Full View Workspace</strong></p></blockquote>
+<blockquote><p>- View a compact, zero-overflow KPI summary on the inline Feed Card (Mod actions, Needs Review backlog, Subscribers/Online, Active mods, Human vs. Bot split, and quick-jump buttons) with zero clipped content.</p></blockquote>
+<blockquote><p>- Tap <strong>Open Full Dashboard</strong> (or a quick-jump tab) to enter Full View and explore <strong>Overview</strong>, searchable/paginated <strong>Mod Actions</strong>, <strong>Content</strong> insights, and <strong>Users</strong> leaderboards on desktop or mobile.</p></blockquote>
 <hr>
 <h2>Quick Setup</h2>
 <ol>
