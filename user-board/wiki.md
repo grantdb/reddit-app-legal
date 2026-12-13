@@ -3,7 +3,7 @@
 # User Board
 
 Category: Utility  
-Version: v0.0.52  
+Version: v0.0.53  
 Visibility: Public  
 Summary: Interactive subreddit contributor leaderboard and gamification dashboard.
 
@@ -55,6 +55,9 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.53 — 2026-12-13
+- Remove external Google Fonts links from webviews/settings.html for Zero External Webview Assets compliance.
+
 0.0.52 — 2026-12-04
 - Option A UI overhaul (Top-3 Podium + modern list with score bars, Full Board button for everyone, Expanded Dashboard with live username search, fixed Trends sort, contributor drawer with View Profile, 1-click scoring presets, 5 Accent Color presets, custom excluded users/bots list); fix Devvit Web scheduler endpoint & onAppUpgrade, fix post.numberOfComments bug, quiet PII mod auth logs, and upgrade README to 3-Tier standard
 - Option A UI overhaul: Top-3 Podium + modern contributor rows with relative score bars, trend pills, skeleton shimmer loader, Full Board button for everyone, Expanded Dashboard with live username search, fixed Trends rank-gain sort, contributor detail drawer with View Profile button, 1-click scoring presets, 5 Accent Color presets, and custom excluded users/bots list
@@ -63,9 +66,6 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 
 0.0.51 — 2026-11-09
 - Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.
-
-0.0.50 — 2026-10-27
-- Standard fleet synchronization and maintenance.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/user-board/TERMS.md)
