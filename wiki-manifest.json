@@ -8,7 +8,7 @@
   "automod-easy": "cc6e37e4ad564ca4",
   "canadian-news": "f359d76b35c29ea1",
   "canucknews-bot": "65986dbc24a41a50",
-  "chevron-lock": "42f9c37952f5e0c5",
+  "chevron-lock": "0eb334e990c936c7",
   "comment-guard": "f22843b6296577fd",
   "distrofeed-bot": "5a16260ca77c8c05",
   "domain-guard": "00b13e6e2b97ebbb",
@@ -54,5 +54,5 @@
   "postlimiter": "77d9536c73904b73",
   "modconnect": "dd9c7888cf802114",
   "sub-signals": "d29a73c0611e755e",
-  "bot_knowledge": "58fa17a59f99b3fb"
+  "bot_knowledge": "c555c7221cd9f8ee"
 }

@@ -1,51 +1,56 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/chevron-lock">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
 <h1>Chevron Lock</h1>
 <blockquote><p><strong>Operate an unstable SGC dialing console and lock destination chevrons before gate collapse.</strong></p></blockquote>
-<p>Players identify, repair, and reorder authentic Stargate gate address sequences under strict time pressure directly within Reddit custom posts. Compete on subreddit all-time and daily seed leaderboards with server-authoritative state security.</p>
-<h3>Key Highlights</h3>
+<p><strong>Chevron Lock</strong> is an interactive Stargate dialing puzzle game built for Reddit custom posts. Players identify, repair, and reorder gate address sequences across 7 escalating rounds under time pressure and compete on subreddit all-time and daily seed leaderboards with server-authoritative scoring.</p>
+<hr>
+<h2>At a Glance</h2>
 <ul>
-<li><strong>7-Round Escalating Difficulty</strong>: Onboarding starts at 3 chevrons and ramps smoothly to the full 7-chevron Master Gate Lock.</li>
+<li><strong>7-Round Escalating Difficulty</strong>: Onboarding starts at 3 chevrons and ramps smoothly to a full 7-chevron Master Gate Lock.</li>
 <li><strong>3 Dynamic Puzzle Modes</strong>: Test memory and reflexes across Recall, Repair (corrupted DHD slots), and Reorder (scrambled glyph sequences).</li>
 <li><strong>Subreddit Leaderboards</strong>: Server-authoritative scoring with zero client trust, monotonic personal best tracking, and deterministic daily seeds.</li>
-<li><strong>Zero Scroll Traps</strong>: Native inline preview with 8px gesture drag guard and seamless high-contrast SGC tactical console.</li>
+<li><strong>Responsive Tactical Console</strong>: Native Feed Card launch preview and full Expanded View console with native Reddit Exit support.</li>
 </ul>
-<h2>How It Works</h2>
-<h3>The 5-Step Dialing Lifecycle</h3>
-<p>1. <strong>Mission Briefing</strong>: Players inspect the dialing computer in an inline Reddit post and select Procedural Dial or Daily Challenge.</p>
-<p>2. <strong>Telemetry Calibration</strong>: The console presents round parameters (sequence length, time limit, and puzzle archetype).</p>
-<p>3. <strong>Memory & Analysis</strong>: In Recall rounds, players memorize the active sequence; in Repair rounds, they locate corrupted slots; in Reorder rounds, they analyze scrambled glyphs.</p>
-<p>4. <strong>Encoding & Transmission</strong>: Operators select glyphs from the DHD pool, use optional hints (-15 pts), and transmit the sequence to the Stargate.</p>
-<p>5. <strong>Debrief & Leaderboards</strong>: Upon completing all 7 rounds or suffering a stability collapse, the server calculates score breakdowns and records personal best rankings.</p>
-<h2>Quick Setup (60-Second Onboarding)</h2>
-<p>1. <strong>Install</strong>: Add <strong>Chevron Lock</strong> to your subreddit via the Devvit developer platform.</p>
-<p>2. <strong>Launch Post</strong>: Open the subreddit Moderator Menu and select <strong>"Create Chevron Lock Post"</strong>.</p>
-<p>3. <strong>Configure Options</strong>: The post embeds an interactive dialing console directly in your community feed.</p>
-<p>4. <strong>Deploy & Compete</strong>: Community members dial gate addresses, maintain stability, and compete for top operator rankings.</p>
-<h2>Core Capabilities</h2>
-<h3>3 Dynamic Dialing Modes</h3>
-<ul>
-<li><strong>Recall</strong>: Memorize an active gate address during a brief preview window, then reconstruct it from memory before the timer expires.</li>
-<li><strong>Repair</strong>: Identify corrupted DHD chevron slots (`?`) and substitute them with the correct glyph from the offworld symbol pool.</li>
-<li><strong>Reorder</strong>: Analyze scrambled chevron positions and swap slots into their canonical dialing sequence under time pressure.</li>
-</ul>
-<h3>SGC Dialing Console Controls</h3>
-<ul>
-<li><strong>CLEAR</strong>: Reset all slot selections or revert scrambled arrangements for the current round.</li>
-<li><strong>HINT (-15 Pts)</strong>: Reveal the correct glyph for a corrupted slot or position with a modest score penalty.</li>
-<li><strong>LOCK CHEVRONS</strong>: Transmit the encoded sequence to the gate for server verification.</li>
-</ul>
-<h3>Server-Authoritative State Engine</h3>
-<p>Every sequence validation, timing grace period, stability reduction, and score calculation is resolved inside Devvit server endpoints. Player choices cannot be spoofed, and high-precision composite scores are stored in Redis sorted sets.</p>
-<h2>Privacy & Fair Play</h2>
-<p>Chevron Lock stores only standard Reddit usernames, anonymized user IDs, and mission scores in subreddit-scoped Redis storage. No personal data, tracking cookies, or external server calls are utilized. All gameplay is purely server-verified for community fair play.</p>
+<hr>
+<h2>How It Works: The 4-Step Operational Pipeline</h2>
+<h3>01 · Launch Console</h3>
+<blockquote><p><strong>Feed Card Entry</strong></p></blockquote>
+<blockquote><p>- Moderators create a Chevron Lock custom post from the subreddit menu (<strong>Create Chevron Lock Post</strong>).</p></blockquote>
+<blockquote><p>- Players select <strong>Start Random Run</strong>, <strong>Start Daily Dial</strong>, or <strong>Subreddit Leaderboard</strong> directly from the Feed Card.</p></blockquote>
+<hr>
+<h3>02 · Calibrate & Analyze</h3>
+<blockquote><p><strong>Round Briefing</strong></p></blockquote>
+<blockquote><p>- The server generates a seeded 7-round sequence (procedural or shared UTC daily seed) and delivers sanitized round parameters.</p></blockquote>
+<blockquote><p>- Players memorize sequences in Recall rounds, locate corrupted slots in Repair rounds, or inspect scrambled glyphs in Reorder rounds.</p></blockquote>
+<hr>
+<h3>03 · Encode & Lock Chevrons</h3>
+<blockquote><p><strong>Server-Authoritative Validation</strong></p></blockquote>
+<blockquote><p>- Operators select glyphs from the DHD pool, use optional hints (-15 pts), and submit via <strong>Lock Chevrons</strong>.</p></blockquote>
+<blockquote><p>- Every submission, timer check, stability penalty, and hint is validated on the Devvit server.</p></blockquote>
+<hr>
+<h3>04 · Debrief & Rank</h3>
+<blockquote><p><strong>Leaderboard Recording</strong></p></blockquote>
+<blockquote><p>- Upon clearing all 7 rounds or suffering a stability collapse, the server computes the final score breakdown.</p></blockquote>
+<blockquote><p>- Authenticated players' personal bests and daily challenge scores are recorded in subreddit-scoped Redis sorted sets.</p></blockquote>
+<hr>
+<h2>Quick Setup</h2>
+<ol>
+<li><strong>Install</strong>: Add <strong>Chevron Lock</strong> to your subreddit via the Reddit App Directory.</li>
+<li><strong>Create Post</strong>: Open the subreddit Moderator Menu (<code>...</code>) and select <strong>Create Chevron Lock Post</strong>.</li>
+<li><strong>Play & Compete</strong>: Community members launch the dialing console directly from the post Feed Card.</li>
+</ol>
+<hr>
 <h2>Support</h2>
-<p>For help, bug reports, or feature requests, post in r/grantdb.</p>
-<p>Please include the app name, what you expected, what happened, and any error text or screenshots.</p>
+<blockquote><p><strong>Official Support Community</strong></p></blockquote>
+<blockquote><p>- Post questions, bug reports, or feature requests in <a href="https://www.reddit.com/r/grantdb">https://www.reddit.com/r/grantdb</a>.</p></blockquote>
+<blockquote><p>- Include the app name, what you expected, what happened, and any error text or screenshots.</p></blockquote>
+<blockquote><p>- <a href="https://www.reddit.com/r/grantdb/wiki/chevron-lock/">Full User Guide</a></p></blockquote>
+<blockquote><p>- <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/chevron-lock/">Technical Reference & Settings Spec</a></p></blockquote>
+<hr>
 <h2>Legal</h2>
 <p>This application is subject to the following legal agreements:</p>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/chevron-lock/TERMS.md">Terms of Service</a></li>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/chevron-lock/PRIVACY.md">Privacy Policy</a></li>
 </ul>
-<p>---</p>
+<hr>
 <p>*Built for fun on Reddit*</p>

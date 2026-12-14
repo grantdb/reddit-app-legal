@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T17:57:20.479Z",
+  "generatedAt": "2026-12-14T02:51:00.836Z",
   "subreddit": "grantdb",
   "apps": [
     {
@@ -537,7 +537,7 @@
       ],
       "setupSteps": [
         "Install: Add DistroFeed Bot to your subreddit via the Reddit App Directory.",
-        "Configure API Key: Navigate to Mod Tools > App Settings > DistroFeed Bot and provide a Google Gemini API Key (from `aistudio.google.com`).",
+        "Configure API Key: Navigate to Mod Tools > Installed Apps > DistroFeed Bot and provide a Google Gemini API Key (from `aistudio.google.com`).",
         "Run on Demand: Open the subreddit menu (`...`), click DistroFeed Bot, and scout or review updates on your schedule."
       ],
       "commonIssues": [],
@@ -578,7 +578,7 @@
         "troubleshooting": "Check the DistroFeed Bot troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-11-18"
+      "lastUpdated": "2026-12-14"
     },
     {
       "appId": "linux-quest",
@@ -2293,10 +2293,9 @@
         "sgteam dispatch"
       ],
       "setupSteps": [
-        "Install: Add SG Team Dispatch to your subreddit from the Reddit Developer portal or app directory.",
-        "Launch Post: Open the subreddit Moderator Menu and select \"Create SG Team Dispatch Post\"**.",
-        "Configure Options: The post embeds an interactive tactical mission command console directly in your community feed.",
-        "Deploy & Compete: Subreddit members assemble squads, deploy offworld, and compete for top commander rankings."
+        "Install: Add SG Team Dispatch to your subreddit via the Reddit App Directory.",
+        "Create Post: Open the subreddit Moderator Menu (`...`) and select Create SG Team Dispatch Post.",
+        "Deploy & Compete: Community members assemble squads and launch missions directly from the post Feed Card."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -2333,7 +2332,7 @@
         "troubleshooting": "Check the SG Team Dispatch troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-10-03"
+      "lastUpdated": "2026-12-14"
     },
     {
       "appId": "chevron-lock",
@@ -2352,10 +2351,9 @@
         "chevronlock"
       ],
       "setupSteps": [
-        "Install: Add Chevron Lock to your subreddit via the Devvit developer platform.",
-        "Launch Post: Open the subreddit Moderator Menu and select \"Create Chevron Lock Post\"**.",
-        "Configure Options: The post embeds an interactive dialing console directly in your community feed.",
-        "Deploy & Compete: Community members dial gate addresses, maintain stability, and compete for top operator rankings."
+        "Install: Add Chevron Lock to your subreddit via the Reddit App Directory.",
+        "Create Post: Open the subreddit Moderator Menu (`...`) and select Create Chevron Lock Post.",
+        "Play & Compete: Community members launch the dialing console directly from the post Feed Card."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -2392,7 +2390,7 @@
         "troubleshooting": "Check the Chevron Lock troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-10-03"
+      "lastUpdated": "2026-12-14"
     },
     {
       "appId": "testrank",
@@ -2537,10 +2535,9 @@
         "malp scout"
       ],
       "setupSteps": [
-        "Install: Add MALP-Scout to your subreddit via the Devvit App Directory.",
-        "Usage: Open the Subreddit Mod Menu (desktop) or tap the 3-dots on any post menu (mobile) and select MALP: Launch Reconnaissance.",
-        "Select & Edit: Pick your preferred candidate post, customize the title or body markdown if desired.",
-        "Publish: Tap Publish Post Now to submit to the subreddit."
+        "Install: Add MALP-Scout to your subreddit via the Reddit App Directory.",
+        "Configure Settings (Optional)**: Open Mod Tools > Installed Apps > MALP-Scout to adjust Minimum Candidate Quality Tier (`Low` / `Medium` / `High`) or Default Post Flair Template ID.",
+        "Run on Demand: Select MALP: Launch Reconnaissance from the Subreddit or Post menu whenever you want to draft a spotlight post."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -2567,7 +2564,7 @@
         "MALP: Launch Reconnaissance",
         "MALP: Launch Reconnaissance"
       ],
-      "settingsCount": 5,
+      "settingsCount": 2,
       "links": {
         "readme": "https://www.reddit.com/r/grantdb/wiki/malp-scout",
         "wiki": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/malp-scout",
@@ -2580,7 +2577,7 @@
         "troubleshooting": "Check the MALP-Scout troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-08-23"
+      "lastUpdated": "2026-12-14"
     },
     {
       "appId": "archive-guard",

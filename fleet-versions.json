@@ -261,8 +261,8 @@
   },
   "postlimiter": {
     "name": "PostLimiter",
-    "version": "0.0.8",
-    "visibility": "unlisted"
+    "version": "0.0.9",
+    "visibility": "public"
   },
   "modconnect": {
     "name": "ModConnect",

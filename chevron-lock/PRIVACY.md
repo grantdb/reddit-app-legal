@@ -1,15 +1,18 @@
 # Privacy Policy for Chevron Lock
 
-Last updated: August 11, 2026
+Effective Date: December 13, 2026
 
-## Information Collection
-This application operates on the Reddit platform to evaluate post metadata and enforce lock permissions. It does not collect, store, or share any personal user data (PII).
+## 1. Information Collection
+**Chevron Lock** operates entirely within Reddit's Devvit platform and stores only the minimum game data required for server-authoritative gameplay and subreddit leaderboards:
 
-## Data Usage
-Post metadata is processed in real-time. No data is stored persistently beyond the temporary processing state required by the Reddit Devvit platform.
+- **Reddit User ID & Username**: Used to display your username on subreddit all-time and daily leaderboards and associate active runs with your session.
+- **Game State & Scores**: Active run state is stored temporarily in subreddit-scoped Devvit Redis (24-hour TTL). Daily leaderboard entries expire after 7 days; all-time personal best scores are retained in subreddit-scoped Redis sorted sets.
 
-## Third-Party Services
-The app does not communicate with any external third-party services.
+## 2. Data Usage & Security
+Data is used solely to validate puzzle rounds server-side and render subreddit leaderboards. The app does not collect off-platform personally identifiable information (PII), tracking cookies, or advertising data.
 
-## Contact
-If you have questions about this privacy policy, please contact the developer via Reddit modmail in r/grantdb.
+## 3. Third-Party Services
+Chevron Lock makes zero external HTTP requests and does not share, sell, or transmit any data to third parties.
+
+## 4. Contact
+If you have questions about this Privacy Policy, please post in [r/grantdb](https://www.reddit.com/r/grantdb).

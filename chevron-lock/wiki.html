@@ -1,7 +1,8 @@
+<blockquote><p><a href="https://www.reddit.com/r/grantdb/wiki/chevron-lock/">Full User Guide</a> | <strong>Technical Reference &amp; Settings Spec</strong></p></blockquote>
 <h1>Chevron Lock</h1>
 
 <p>Category: Interactive<br>
-Version: v0.0.18<br>
+Version: v0.0.19<br>
 Visibility: Unlisted<br>
 Summary: Stargate-inspired 7-chevron dialing console puzzle game.</p>
 
@@ -39,10 +40,9 @@ Summary: Stargate-inspired 7-chevron dialing console puzzle game.</p>
 
 <h2>Setup and Usage</h2>
 <ul>
-<li>Install: Add Chevron Lock to your subreddit via the Devvit developer platform.</li>
-<li>Launch Post: Open the subreddit Moderator Menu and select "Create Chevron Lock Post"**.</li>
-<li>Configure Options: The post embeds an interactive dialing console directly in your community feed.</li>
-<li>Deploy & Compete: Community members dial gate addresses, maintain stability, and compete for top operator rankings.</li>
+<li>Install: Add Chevron Lock to your subreddit via the Reddit App Directory.</li>
+<li>Create Post: Open the subreddit Moderator Menu (`...`) and select Create Chevron Lock Post.</li>
+<li>Play & Compete: Community members launch the dialing console directly from the post Feed Card.</li>
 </ul>
 
 <h2>Troubleshooting</h2>
@@ -52,11 +52,11 @@ Summary: Stargate-inspired 7-chevron dialing console puzzle game.</p>
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.19 — 2026-12-14<br>
+Audit fixes: lock down /api/run-state (owner check + strip correctSequence), replace wildcard postMessage('*') with official exitExpandedMode, eliminate unsanitized innerHTML, isolate anonymous runs from leaderboard writes, fix Expanded Mode scroll CSS, batch leaderboard Redis lookups with Promise.all, target node22+treeShaking, rewrite wrong TERMS/PRIVACY, and upgrade README to 3-Tier standard.</p>
 <p>0.0.18 — 2026-11-09<br>
 Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.</p>
 <p>0.0.17 — 2026-10-27<br>
-Standard fleet synchronization and maintenance.</p>
-<p>0.0.16 — 2026-10-20<br>
 Standard fleet synchronization and maintenance.</p>
 
 <h2>Links</h2>

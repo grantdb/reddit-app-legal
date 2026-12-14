@@ -1,7 +1,9 @@
+> [Full User Guide](https://www.reddit.com/r/grantdb/wiki/chevron-lock/) | **Technical Reference & Settings Spec**
+
 # Chevron Lock
 
 Category: Interactive  
-Version: v0.0.18  
+Version: v0.0.19  
 Visibility: Unlisted  
 Summary: Stargate-inspired 7-chevron dialing console puzzle game.
 
@@ -44,23 +46,22 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key patterns: node:http, chevlock:daily
 
 ## Setup and Usage
-- Install: Add Chevron Lock to your subreddit via the Devvit developer platform.
-- Launch Post: Open the subreddit Moderator Menu and select "Create Chevron Lock Post"**.
-- Configure Options: The post embeds an interactive dialing console directly in your community feed.
-- Deploy & Compete: Community members dial gate addresses, maintain stability, and compete for top operator rankings.
+- Install: Add Chevron Lock to your subreddit via the Reddit App Directory.
+- Create Post: Open the subreddit Moderator Menu (`...`) and select Create Chevron Lock Post.
+- Play & Compete: Community members launch the dialing console directly from the post Feed Card.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.19 — 2026-12-14
+- Audit fixes: lock down /api/run-state (owner check + strip correctSequence), replace wildcard postMessage('*') with official exitExpandedMode, eliminate unsanitized innerHTML, isolate anonymous runs from leaderboard writes, fix Expanded Mode scroll CSS, batch leaderboard Redis lookups with Promise.all, target node22+treeShaking, rewrite wrong TERMS/PRIVACY, and upgrade README to 3-Tier standard.
+
 0.0.18 — 2026-11-09
 - Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.
 
 0.0.17 — 2026-10-27
-- Standard fleet synchronization and maintenance.
-
-0.0.16 — 2026-10-20
 - Standard fleet synchronization and maintenance.
 
 ## Links
