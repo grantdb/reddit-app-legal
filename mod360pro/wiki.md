@@ -3,7 +3,7 @@
 # Mod360 Pro
 
 Category: Moderation  
-Version: v0.0.77  
+Version: v0.0.78  
 Visibility: Public  
 Summary: Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.
 
@@ -86,14 +86,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.78 — 2026-12-14
+- Parity with postlimiter v0.0.9: add structured zero-PII lifecycle_mod_action logging with actorType and keptCounted on approvelink/removelink/spamlink.
+
 0.0.77 — 2026-12-13
 - Parity with suspended-remove v1.0.108 (self-healing ensureRecheckJobScheduled guard) + remove external Google Fonts links from index.html and rebuild webroot for Zero External Webview Assets compliance.
 
 0.0.76 — 2026-12-11
 - Option A UI visual separation (deepened canvas, alternating section-card surface tints, recessed inset metric/sub-panel tiles, header dividers, 18px section gaps), Queue & Tools default sub-tab reordered to Held Posts (always ready) with Add-On badges on opt-in tabs, and Option A Single Persistent Sentinel browser-back coordinator (closes Search/Help to exact working section & scrollY without jumping to Status or exiting expanded mode)
-
-0.0.75 — 2026-12-10
-- Remove wildcard-origin window.parent.postMessage('*', ...) in exitExpandedModeDirect() and use official @devvit/client exitExpandedMode() to clear Devvit App Review Security warning
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/mod360pro/TERMS.md)
