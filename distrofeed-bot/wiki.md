@@ -3,7 +3,7 @@
 # DistroFeed Bot
 
 Category: Automation  
-Version: v0.1.113  
+Version: v0.1.114  
 Visibility: Unlisted  
 Summary: Linux aggregator. Upgraded to Gemini 2.5 metadata extraction. Fixed network permissions.
 
@@ -30,8 +30,8 @@ Linux aggregator. Upgraded to Gemini 2.5 metadata extraction. Fixed network perm
 Subreddit moderators configure the app in Mod Tools -> App Settings.
 
 - gemini_api_key: Google Gemini API Key (string, default: -). Required. Get yours at aistudio.google.com. Used for all source scanning.
-- include_major_releases: Include Major Releases (boolean, default: true). Post new distribution version releases.
-- include_serious_updates: Include Serious Updates (boolean, default: true). Post significant updates: kernel releases, security patches.
+- include_major_releases: Include Major Releases (boolean, default: true). Include new Linux distribution version releases when scouting updates.
+- include_serious_updates: Include Serious Updates (boolean, default: true). Include significant updates such as kernel releases, driver updates, and security patches.
 
 ## Automation Capabilities
 - Submits Automated Comments: Yes — Posts automated comments on target submissions.
@@ -46,11 +46,11 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 
 - Key-Value Strings (deduplication & cooldown markers)
 - Sorted Sets (time-series audit logs)
-- Key patterns: distrofeed:scouted_candidates, distrofeed:posted_urls
+- Key patterns: distrofeed:scouted_candidates, distrofeed:scout_status, distrofeed:active_edit, distrofeed:posted_urls
 
 ## Setup and Usage
 - Install: Add DistroFeed Bot to your subreddit via the Reddit App Directory.
-- Configure API Key: Navigate to Mod Tools > App Settings > DistroFeed Bot and provide a Google Gemini API Key (from `aistudio.google.com`).
+- Configure API Key: Navigate to Mod Tools > Installed Apps > DistroFeed Bot and provide a Google Gemini API Key (from `aistudio.google.com`).
 - Run on Demand: Open the subreddit menu (`...`), click DistroFeed Bot, and scout or review updates on your schedule.
 
 ## Troubleshooting
@@ -58,14 +58,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.1.114 — 2026-12-14
+- Transition to unlisted release track for future sunsetting.
+
 0.1.113 — 2026-11-18
 - Migrate Gemini model from deprecated gemini-2.5-flash to gemini-3.5-flash-lite
 
 0.1.112 — 2026-11-09
 - Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.
-
-0.1.111 — 2026-10-20
-- Standard fleet synchronization and maintenance.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/distrofeed-bot/TERMS.md)

@@ -11,7 +11,7 @@
 ## At a Glance
 
 - **100% Manual & Moderator Control**: Zero auto-posting or background crons. Operates strictly via an interactive Mod Menu popout workflow.
-- **AI-Powered Search Grounding**: Uses Google Gemini (`gemini-3.5-flash-lite`) with search grounding to scan DistroWatch, Phoronix, and 9to5Linux for recent major OS releases and kernel updates.
+- **AI-Powered Search Grounding**: Uses Google Gemini (`gemini-3.5-flash-lite` with automatic fallback to `gemini-2.5-flash-lite` / `gemini-2.5-flash`) with search grounding to scan DistroWatch, Phoronix, and 9to5Linux for recent major OS releases and kernel updates.
 - **Interactive Pre-Publish Editor**: Presents candidate updates in an interactive Devvit form where moderators can customize post title, target URL, TL;DR summary, post flair, and sticky comment options.
 - **Deduplication Engine**: Enforces Redis URL and topic slug tracking to prevent duplicate coverage across runs.
 
@@ -22,7 +22,7 @@
 ### 01 · Scout Updates
 
 > **Manual Trigger & Background AI Scan**
-> - Open the subreddit menu (`...`), select **DistroFeed Bot**, and choose **1. Scout Updates** to start background AI scanning.
+> - Open the subreddit menu (`...`), select **DistroFeed Bot**, and choose **1. Scout Distro Updates** to start background AI scanning.
 > - Queries DistroWatch, Phoronix, and 9to5Linux via Gemini search grounding and stores fresh candidates in Redis.
 
 ---
@@ -30,8 +30,8 @@
 ### 02 · Review Candidates
 
 > **Interactive Candidate Picker**
-> - After ~90 seconds, open **DistroFeed Bot** and choose **2. Review & Publish**.
-> - Deduplicated candidates are presented in a clean selection form for moderator review.
+> - After ~90 seconds, open **DistroFeed Bot** and choose **2. Review Scouted Updates**.
+> - Deduplicated candidates are presented in a clean selection form for moderator review (or a Scan Status dialog if a scan is still running or encountered an API error).
 
 ---
 
@@ -54,8 +54,16 @@
 ## Quick Setup
 
 1. **Install**: Add **DistroFeed Bot** to your subreddit via the Reddit App Directory.
-2. **Configure API Key**: Navigate to **Mod Tools > App Settings > DistroFeed Bot** and provide a Google Gemini API Key (from `aistudio.google.com`).
+2. **Configure API Key**: Navigate to **Mod Tools > Installed Apps > DistroFeed Bot** and provide a Google Gemini API Key (from `aistudio.google.com`).
 3. **Run on Demand**: Open the subreddit menu (`...`), click **DistroFeed Bot**, and scout or review updates on your schedule.
+
+---
+
+## Fetch Domains
+
+DistroFeed Bot makes outbound HTTPS requests exclusively to the following allowlisted domain:
+
+- `generativelanguage.googleapis.com` — Calls the Google Gemini API (using the subreddit moderator's configured secret API key) with Google Search grounding to retrieve recent Linux release announcements and generate TL;DR summaries.
 
 ---
 

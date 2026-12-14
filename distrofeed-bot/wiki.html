@@ -2,7 +2,7 @@
 <h1>DistroFeed Bot</h1>
 
 <p>Category: Automation<br>
-Version: v0.1.113<br>
+Version: v0.1.114<br>
 Visibility: Unlisted<br>
 Summary: Linux aggregator. Upgraded to Gemini 2.5 metadata extraction. Fixed network permissions.</p>
 
@@ -29,8 +29,8 @@ Summary: Linux aggregator. Upgraded to Gemini 2.5 metadata extraction. Fixed net
 <p>Subreddit moderators configure the app in Mod Tools -&gt; App Settings.</p>
 <ul>
 <li>gemini_api_key: Google Gemini API Key (string, default: -). Required. Get yours at aistudio.google.com. Used for all source scanning.</li>
-<li>include_major_releases: Include Major Releases (boolean, default: true). Post new distribution version releases.</li>
-<li>include_serious_updates: Include Serious Updates (boolean, default: true). Post significant updates: kernel releases, security patches.</li>
+<li>include_major_releases: Include Major Releases (boolean, default: true). Include new Linux distribution version releases when scouting updates.</li>
+<li>include_serious_updates: Include Serious Updates (boolean, default: true). Include significant updates such as kernel releases, driver updates, and security patches.</li>
 </ul>
 
 <h2>Automation Capabilities</h2>
@@ -48,13 +48,13 @@ Summary: Linux aggregator. Upgraded to Gemini 2.5 metadata extraction. Fixed net
 <ul>
 <li>Key-Value Strings (deduplication & cooldown markers)</li>
 <li>Sorted Sets (time-series audit logs)</li>
-<li>Key patterns: distrofeed:scouted_candidates, distrofeed:posted_urls</li>
+<li>Key patterns: distrofeed:scouted_candidates, distrofeed:scout_status, distrofeed:active_edit, distrofeed:posted_urls</li>
 </ul>
 
 <h2>Setup and Usage</h2>
 <ul>
 <li>Install: Add DistroFeed Bot to your subreddit via the Reddit App Directory.</li>
-<li>Configure API Key: Navigate to Mod Tools > App Settings > DistroFeed Bot and provide a Google Gemini API Key (from `aistudio.google.com`).</li>
+<li>Configure API Key: Navigate to Mod Tools > Installed Apps > DistroFeed Bot and provide a Google Gemini API Key (from `aistudio.google.com`).</li>
 <li>Run on Demand: Open the subreddit menu (`...`), click DistroFeed Bot, and scout or review updates on your schedule.</li>
 </ul>
 
@@ -65,12 +65,12 @@ Summary: Linux aggregator. Upgraded to Gemini 2.5 metadata extraction. Fixed net
 </ul>
 
 <h2>Version History</h2>
+<p>0.1.114 — 2026-12-14<br>
+Transition to unlisted release track for future sunsetting.</p>
 <p>0.1.113 — 2026-11-18<br>
 Migrate Gemini model from deprecated gemini-2.5-flash to gemini-3.5-flash-lite</p>
 <p>0.1.112 — 2026-11-09<br>
 Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.</p>
-<p>0.1.111 — 2026-10-20<br>
-Standard fleet synchronization and maintenance.</p>
 
 <h2>Links</h2>
 <ul>

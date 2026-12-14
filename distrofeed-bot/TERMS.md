@@ -1,25 +1,26 @@
-# Terms of Service for Distro Feed
+# Terms of Service for DistroFeed Bot
 
-Effective Date: April 15, 2026
+Effective Date: December 13, 2026
 
 ## 1. Acceptance of Terms
-By installing the `distro-feed` Devvit application on a subreddit you moderate, or by interacting with its posts, you agree to be bound by these Terms of Service and the Reddit User Agreement.
+By installing or using the `DistroFeed-bot` Devvit application on a subreddit you moderate, you agree to be bound by these Terms of Service and the Reddit User Agreement.
 
 ## 2. Description of Service
-`distro-feed` is an automated tool that polls **Google News** for Linux and BSD distribution release announcements and shares them as link posts on Reddit. 
+`DistroFeed-bot` is a manual, moderator-controlled curation tool that queries the Google Gemini API (`generativelanguage.googleapis.com`) with search grounding on demand to surface recent Linux distribution releases and technical updates for moderator review, editing, and optional publishing.
 
 - The service is provided "as is" and "as available".
-- We do not guarantee the completeness or accuracy of the release announcements fetched from third-party news aggregators.
+- Moderators supply and are solely responsible for their own Google Gemini API key, billing, and usage quotas.
+- We do not guarantee the completeness, accuracy, or availability of third-party release announcements or AI-generated summaries.
 
 ## 3. Usage Restrictions
-- You may not use this bot to spam or violate Reddit's Content Policy.
-- Modification of the bot's deduplication logic to flood a subreddit is prohibited.
+- You may not use this application to spam or violate Reddit's Content Policy or Moderator Code of Conduct.
+- Moderators are responsible for reviewing all candidate titles, links, and summaries before publishing to their subreddit.
 
 ## 4. Limitation of Liability
-The bot developer is not responsible for the content of the linked news articles or the behavior of the distributions mentioned in the news feed. 
+The developer is not responsible for the content of linked external release announcements, third-party API outages or billing charges, or posts published by moderators using this tool.
 
 ## 5. Termination
-The developer reserves the right to discontinue the service or update the application at any time to maintain compliance with Reddit platform standards.
+The developer reserves the right to discontinue the service or update the application at any time to maintain compliance with Reddit Devvit platform standards.
 
 ## 6. Contact
-For support or feedback, please contact the developer via Reddit.
+For support, bug reports, or feedback, please post in [r/grantdb](https://www.reddit.com/r/grantdb).
