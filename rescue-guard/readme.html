@@ -2,50 +2,51 @@
 <h1>GuardHub: RescueGuard</h1>
 <blockquote><p><strong>Surface overlooked submissions, empower manual moderator curation, and spotlight hidden gems across your subreddit.</strong></p></blockquote>
 <p>RescueGuard gives moderation teams an assistive, privacy-first discovery engine to find quality community submissions from the lookback window that slipped through the cracks with low engagement. Review a ranked queue of overlooked posts and manually spotlight worthy contributions with automated post flairs and distinguished sticky notices.</p>
-<p>---</p>
+<hr>
 <h2>At a Glance</h2>
 <ul>
 <li><strong>On-Demand Lookback Scan</strong>: Scans recent subreddit submissions across customizable lookback windows (default: 30 days) when triggered by a moderator.</li>
 <li><strong>Engagement Velocity Ranking</strong>: Prioritizes posts with low upvotes and low discussion counts using weighted scoring.</li>
 <li><strong>Minimum Age Filtration</strong>: Prevents brand-new posts from surfacing before they have had natural feed exposure.</li>
-<li><strong>Single-Submission Gate</strong>: Excludes items or apps submitted multiple times across the lookback window (`enforce_single_submission`).</li>
+<li><strong>Single-Submission Gate</strong>: Excludes items or apps submitted multiple times across the lookback window (<code>enforce_single_submission</code>).</li>
 <li><strong>Universal Deduplication Strategies</strong>: Auto-detects app store package IDs, link domains, author identities, or normalized titles.</li>
 <li><strong>Moderator-in-the-Loop Review</strong>: Zero automated highlights—human moderators maintain 100% final decision authority.</li>
 </ul>
-<p>---</p>
+<hr>
 <h2>How It Works: The 4-Step Operational Pipeline</h2>
 <h3>01 · Trigger</h3>
 <blockquote><p><strong>Moderator-initiated dashboard launch</strong></p></blockquote>
 <blockquote><p>- A moderator clicks <strong>GuardHub: RescueGuard Review Hub</strong> in the subreddit menu to open or create the singleton Review Hub custom post.</p></blockquote>
-<p>---</p>
+<hr>
 <h3>02 · Scan & Rank</h3>
 <blockquote><p><strong>Lookback discovery and attention scoring</strong></p></blockquote>
 <blockquote><p>- RescueGuard scans submissions from the lookback window, excludes multi-submission or already-reviewed items, and ranks low-attention candidates.</p></blockquote>
-<p>---</p>
+<hr>
 <h3>03 · Review</h3>
 <blockquote><p><strong>Human-in-the-loop triage</strong></p></blockquote>
 <blockquote><p>- The moderator inspects candidate posts and URLs in the Review Hub and selects <strong>Approve and Spotlight</strong>, <strong>Skip</strong>, or <strong>Dismiss</strong>.</p></blockquote>
-<p>---</p>
+<hr>
 <h3>04 · Spotlight & Log</h3>
 <blockquote><p><strong>Automated flair, comment, and Redis audit</strong></p></blockquote>
 <blockquote><p>- If approved, RescueGuard applies the configured flair, pin, and sticky comment, then logs the decision in Redis.</p></blockquote>
-<p>---</p>
+<hr>
 <h2>Quick Setup</h2>
-<p>1. <strong>Install</strong>: Add <strong>RescueGuard</strong> to your subreddit through the Reddit App Directory.</p>
-<p>2. <strong>Launch Review</strong>: Open the subreddit menu and select <strong>GuardHub: RescueGuard Review Hub</strong>.</p>
-<p>3. <strong>Configure</strong>: Open the <strong>Settings</strong> tab inside the Review Hub dashboard to set your batch size, minimum post age, lookback days, deduplication strategy, and spotlight flair/comment text.</p>
-<p>---</p>
+<ol>
+<li><strong>Install</strong>: Add <strong>RescueGuard</strong> to your subreddit through the Reddit App Directory.</li>
+<li><strong>Launch Review</strong>: Open the subreddit menu and select <strong>GuardHub: RescueGuard Review Hub</strong>.</li>
+<li><strong>Configure</strong>: Open the <strong>Settings</strong> tab inside the Review Hub dashboard to set your batch size, minimum post age, lookback days, deduplication strategy, and spotlight flair/comment text.</li>
+</ol>
+<hr>
 <h2>Support</h2>
 <blockquote><p><strong>Need Help?</strong> Post in <a href="https://www.reddit.com/r/grantdb">https://www.reddit.com/r/grantdb</a> with the app name, what you expected, what happened, and any error text or screenshots.</p></blockquote>
-<p>></p>
 <blockquote><p>- <strong>User Guide</strong>: <a href="https://www.reddit.com/r/grantdb/wiki/rescue-guard/">https://www.reddit.com/r/grantdb/wiki/rescue-guard/</a></p></blockquote>
 <blockquote><p>- <strong>Technical Reference</strong>: <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/rescue-guard/">https://www.reddit.com/r/grantdb/wiki/index/all-apps/rescue-guard/</a></p></blockquote>
-<p>---</p>
+<hr>
 <h2>Legal</h2>
 <p>This application is subject to the following legal agreements:</p>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/rescue-guard/TERMS.md">Terms of Service</a></li>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/rescue-guard/PRIVACY.md">Privacy Policy</a></li>
 </ul>
-<p>---</p>
+<hr>
 <p>*Built for Reddit's moderator community. Part of the GuardHub family.*</p>
