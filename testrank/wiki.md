@@ -3,7 +3,7 @@
 # TestRank
 
 Category: Utility  
-Version: v0.0.47  
+Version: v0.0.48  
 Visibility: Unlisted  
 Summary: Automated community tester recognition, reputation, and leaderboard engine for beta testing subreddits.
 
@@ -61,14 +61,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.48 — 2026-12-14
+- Zero Wildcard postMessage('*') compliance: remove exitExpandedModeDirect() fallback from src/client/index.ts and rely solely on official exitExpandedMode(event).
+
 0.0.47 — 2026-12-13
 - Remove external Google Fonts links from public/index.html and public/leaderboard.html for Zero External Webview Assets compliance.
 
 0.0.46 — 2026-11-16
 - Escape innerHTML XSS vectors, fail closed on mod checks, add nx dedupe lock, clamp leaderboard reversal & revoke badges, fix light-mode toast contrast, and align README
-
-0.0.45 — 2026-11-09
-- Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/testrank/TERMS.md)
