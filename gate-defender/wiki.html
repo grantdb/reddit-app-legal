@@ -2,7 +2,7 @@
 <h1>Gate Defender</h1>
 
 <p>Category: Interactive<br>
-Version: v0.0.107<br>
+Version: v0.0.108<br>
 Visibility: Unlisted<br>
 Summary: Arcade survival shooter for Stargate SG-1 fans. Defend the SGC wormhole from waves of Goa'uld invaders, fortify Ancient ruins, and compete on the global SGC Operatives leaderboard.</p>
 
@@ -51,12 +51,12 @@ Summary: Arcade survival shooter for Stargate SG-1 fans. Defend the SGC wormhole
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.108 — 2026-12-14<br>
+Address Devvit review findings: remove wildcard postMessage('*') fallback exitExpandedModeDirect() and popstate listener (rely solely on official exitExpandedMode), set overflow: hidden inline on webviews/splash.html, and bump canvas HUD text (mini gauges & status line) and topbar buttons to >= 12px.</p>
 <p>0.0.107 — 2026-12-13<br>
 Fix EXIT / EXIT TO FEED by bundling main.js and using official exitExpandedMode(event); replace tall top-left status bars with a compact top HUD drawn outside screen shake; constrain Exit to Feed button width; fix /api/save-score reading redis.zScore instead of TxClient.zScore (which returned this -> NaN and silently dropped all leaderboard writes) and add empty-state/race-free leaderboard UI updates.</p>
 <p>0.0.106 — 2026-11-09<br>
 Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.</p>
-<p>0.0.105 — 2026-10-27<br>
-Standard fleet synchronization and maintenance.</p>
 
 <h2>Links</h2>
 <ul>
