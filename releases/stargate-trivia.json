@@ -1,16 +1,16 @@
 {
   "slug": "stargate-trivia",
   "title": "Stargate Trivia",
-  "version": "0.0.134",
-  "date": "2026-12-13",
+  "version": "0.0.135",
+  "date": "2026-12-14",
   "category": "Interactive",
   "description": "Interactive trivia engine with rich UI and global leaderboards.",
   "visibility": "Public",
-  "notes": "- Remove external Google Fonts links from public/game.html and public/inline.html for Zero External Webview Assets compliance.",
-  "postTitle": "[App Update] Stargate Trivia v0.0.134 Released",
-  "postBody": "# Stargate Trivia v0.0.134 is Now Available\n\n> **Interactive trivia engine with rich UI and global leaderboards.**\n\n---\n\n### What's New in v0.0.134\n- Remove external Google Fonts links from public/game.html and public/inline.html for Zero External Webview Assets compliance.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Interactive\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/stargate-trivia)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/stargate-trivia)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Stargate Trivia** and click **Update** (or verify it displays `v0.0.134`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
+  "notes": "- Proactive Devvit review hardening: remove wildcard postMessage('*') exitExpandedModeDirect() and popstate listener from src/client/game.ts (rely solely on official exitExpandedMode), replace leaderboard innerHTML interpolation with textContent DOM nodes in game.ts and inline.ts, bump #btn-game-exit font-size to 12px, require authenticated context.username on score submit (fail closed 401), and stop leaking stack traces in 500 JSON responses.",
+  "postTitle": "[App Update] Stargate Trivia v0.0.135 Released",
+  "postBody": "# Stargate Trivia v0.0.135 is Now Available\n\n> **Interactive trivia engine with rich UI and global leaderboards.**\n\n---\n\n### What's New in v0.0.135\n- Proactive Devvit review hardening: remove wildcard postMessage('*') exitExpandedModeDirect() and popstate listener from src/client/game.ts (rely solely on official exitExpandedMode), replace leaderboard innerHTML interpolation with textContent DOM nodes in game.ts and inline.ts, bump #btn-game-exit font-size to 12px, require authenticated context.username on score submit (fail closed 401), and stop leaking stack traces in 500 JSON responses.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Interactive\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/stargate-trivia)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/stargate-trivia)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Stargate Trivia** and click **Update** (or verify it displays `v0.0.135`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
   "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/stargate-trivia",
   "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/stargate-trivia-flowchart.png",
   "directoryUrl": "https://developers.reddit.com/apps/stargate-trivia",
-  "generatedAt": "2026-12-13T18:04:19.094Z"
+  "generatedAt": "2026-12-14T13:50:45.747Z"
 }
