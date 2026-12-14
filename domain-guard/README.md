@@ -10,7 +10,7 @@ DomainGuard inspects links and domain mentions across submissions and comments, 
 
 ## At a Glance
 
-- **Allowlist & Blocklist Rule Engine**: Match domains across post URLs, body links, or both with subdomain controls, risk-score thresholds, and moderator exemptions.
+- **Allowlist, Required Link & Blocklist Rule Engine**: Match domains across post URLs, body links, or both with subdomain controls, risk-score thresholds, moderator exemptions, and optional **Required Link** enforcement on allowlist rules (requiring at least one approved/store link on submissions while blocking non-whitelisted links on both posts and comments, with optional post-flair exemptions).
 - **Auto-Recheck & Clean Auto-Approval**: Track filtered submissions and automatically re-evaluate on post edits or scheduled rechecks, approving and unlocking clean posts while permanently protecting approved items from being marked as spam.
 - **Dashboard & Test Mode (Log Only)**: Manage rules, inspect activity logs, view live check timing and recheck health on the Status Overview, test payloads in the Test Console, and simulate actions safely via throttled Modmail alerts before switching to Live Mode.
 - **Delayed Post Check & Bot Compatibility**: Optionally wait 15–300 seconds before checking new posts so AutoModerator and companion bots run first; posts already removed or approved during the delay are skipped cleanly.

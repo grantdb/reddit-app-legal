@@ -2,7 +2,7 @@
 <h1>DomainGuard</h1>
 
 <p>Category: Security<br>
-Version: v0.0.177<br>
+Version: v0.0.178<br>
 Visibility: Unlisted<br>
 Summary: Professional URL and domain moderation engine with singleton architecture and hardened API gates.</p>
 
@@ -69,12 +69,12 @@ Summary: Professional URL and domain moderation engine with singleton architectu
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.178 — 2026-12-14<br>
+Add Required Link enforcement on allowlist rules (requireLink, optional requiredDomains override, exemptFlairs, missingLinkReason/Template) checking all post types (link/text/image/video/gallery) on submissions while enforcing non-whitelisted links on both posts and comments, with edit-recheck recovery, Needs Review badges, and Test Console support.</p>
 <p>0.0.177 — 2026-12-14<br>
 Audit fixes & upgrades: add configurable delayed post check (postCheckDelaySeconds + delayedPostCheckJob) so AutoMod/companion bots run first, add hour-level grace period (filterExpirationHours 1h-48h / 2-day max with 2h/4h/6h/12h/1d/2d presets), upgrade Status Overview & Feed Card with live operational telemetry and last-recheck summary, remove wildcard postMessage('*') exitExpandedModeDirect(), hydrate Post/Comment before addRemovalNote/report + attach removal notes on manual/expired removals + clamp modNotes <= 99 chars, retry reddit.approve() on transient 500 without evicting queue on failure, switch modmailEnabled from sendPrivateMessage to subreddit modmail, bound runScheduledRecheck to 20s + skip self-authored approvelink, replace native alert() with in-app toasts, lazy-load secondary tabs, target node22+treeShaking, and clean up GuardHub/terminology/README drift.</p>
 <p>0.0.176 — 2026-12-04<br>
 Queue Attribution Standard: attach visible DomainGuard removal notes (addRemovalNote) and attributed filter/report reasons on all moderation actions</p>
-<p>0.0.175 — 2026-11-26<br>
-Add Silent Temp Remove (temp_remove) action with restricted-link ModNote and edit-recheck tracking, route cleaned posts to Needs Review queue as 'Restricted link removed - needs review' when auto-approve is off, add fine-grained lifecycle settings (cleanRecheckAction, cleanReviewModNote, addModNoteOnAction, cleanupNotificationOnClean, unlockOnClean, autoRemoveOnExpire, alwaysAllowedDomains), enforce rule.enabled and per-rule dryRun, and guard dashboard self-heal</p>
 
 <h2>Links</h2>
 <ul>
