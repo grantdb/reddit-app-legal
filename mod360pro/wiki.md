@@ -3,7 +3,7 @@
 # Mod360 Pro
 
 Category: Moderation  
-Version: v0.0.79  
+Version: v0.0.80  
 Visibility: Public  
 Summary: Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.
 
@@ -86,14 +86,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.80 — 2026-12-14
+- Fix dual vertical scrollbars in HelpView modal/drawer via canonical lockModalScroll() + html.app-expanded-mode.modal-open lock, wire fetchCachedJson() into ConflictChecklist/QueueHealthView/RulesAdvisorView/SubSetupView to eliminate redundant tab-switch API refetches, upgrade Advanced settings to full indigo/purple outline with header ADV badge, add larger click-to-exit bar on root Status Back navigation, and update ART-003 to plain-English Test Mode (Log Only) vs. Live Mode.
+
 0.0.79 — 2026-12-14
 - Full quality, function & aesthetics overhaul: fix migrateConfig wiping addons, rate-guard filter_comment/report, Comment Score off-by-one & log actions, scheduler mGet/SET NX/22s budget, dashboard fetch storms (remove premature setIsExpanded + api-cache + unified StatusHealthView), security/ReDoS/https/queue-attribution/onPostDelete scrubbing, flagship CSS/Light Mode/SVG health rings/mobile v2.1, lazy ExpandedApp bundle split, and README/PRIVACY/catalog sync.
 
 0.0.78 — 2026-12-14
 - Parity with postlimiter v0.0.9: add structured zero-PII lifecycle_mod_action logging with actorType and keptCounted on approvelink/removelink/spamlink.
-
-0.0.77 — 2026-12-13
-- Parity with suspended-remove v1.0.108 (self-healing ensureRecheckJobScheduled guard) + remove external Google Fonts links from index.html and rebuild webroot for Zero External Webview Assets compliance.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/mod360pro/TERMS.md)

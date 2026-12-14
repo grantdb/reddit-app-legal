@@ -1,16 +1,16 @@
 {
   "slug": "mod360pro",
   "title": "Mod360 Pro",
-  "version": "0.0.79",
+  "version": "0.0.80",
   "date": "2026-12-14",
   "category": "Moderation",
   "description": "Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.",
   "visibility": "Public",
-  "notes": "- Full quality, function & aesthetics overhaul: fix migrateConfig wiping addons, rate-guard filter_comment/report, Comment Score off-by-one & log actions, scheduler mGet/SET NX/22s budget, dashboard fetch storms (remove premature setIsExpanded + api-cache + unified StatusHealthView), security/ReDoS/https/queue-attribution/onPostDelete scrubbing, flagship CSS/Light Mode/SVG health rings/mobile v2.1, lazy ExpandedApp bundle split, and README/PRIVACY/catalog sync.",
-  "postTitle": "[App Update] Mod360 Pro v0.0.79 Released",
-  "postBody": "# Mod360 Pro v0.0.79 is Now Available\n\n> **Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.**\n\n---\n\n### What's New in v0.0.79\n- Full quality, function & aesthetics overhaul: fix migrateConfig wiping addons, rate-guard filter_comment/report, Comment Score off-by-one & log actions, scheduler mGet/SET NX/22s budget, dashboard fetch storms (remove premature setIsExpanded + api-cache + unified StatusHealthView), security/ReDoS/https/queue-attribution/onPostDelete scrubbing, flagship CSS/Light Mode/SVG health rings/mobile v2.1, lazy ExpandedApp bundle split, and README/PRIVACY/catalog sync.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/mod360pro)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/mod360pro)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Mod360 Pro** and click **Update** (or verify it displays `v0.0.79`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
+  "notes": "- Fix dual vertical scrollbars in HelpView modal/drawer via canonical lockModalScroll() + html.app-expanded-mode.modal-open lock, wire fetchCachedJson() into ConflictChecklist/QueueHealthView/RulesAdvisorView/SubSetupView to eliminate redundant tab-switch API refetches, upgrade Advanced settings to full indigo/purple outline with header ADV badge, add larger click-to-exit bar on root Status Back navigation, and update ART-003 to plain-English Test Mode (Log Only) vs. Live Mode.",
+  "postTitle": "[App Update] Mod360 Pro v0.0.80 Released",
+  "postBody": "# Mod360 Pro v0.0.80 is Now Available\n\n> **Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.**\n\n---\n\n### What's New in v0.0.80\n- Fix dual vertical scrollbars in HelpView modal/drawer via canonical lockModalScroll() + html.app-expanded-mode.modal-open lock, wire fetchCachedJson() into ConflictChecklist/QueueHealthView/RulesAdvisorView/SubSetupView to eliminate redundant tab-switch API refetches, upgrade Advanced settings to full indigo/purple outline with header ADV badge, add larger click-to-exit bar on root Status Back navigation, and update ART-003 to plain-English Test Mode (Log Only) vs. Live Mode.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/mod360pro)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/mod360pro)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Mod360 Pro** and click **Update** (or verify it displays `v0.0.80`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
   "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/mod360pro",
   "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/mod360pro-flowchart.png",
   "directoryUrl": "https://developers.reddit.com/apps/mod360pro",
-  "generatedAt": "2026-12-14T21:49:20.224Z"
+  "generatedAt": "2026-12-14T22:50:54.336Z"
 }
