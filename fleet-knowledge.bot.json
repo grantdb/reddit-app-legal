@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T21:49:20.166Z",
+  "generatedAt": "2026-12-14T23:27:44.066Z",
   "subreddit": "grantdb",
   "apps": [
     {
@@ -1158,8 +1158,8 @@
       ],
       "setupSteps": [
         "Install: Add DomainGuard to your subreddit via the Reddit Developer portal.",
-        "Open Dashboard: From your subreddit menu (`...`), select GuardHub: DomainGuard Dashboard and add your allowlist/blocklist rules.",
-        "Verify & Enforce: Test rules in the built-in Test Console or Dry Run mode, then switch to Enforce mode."
+        "Open Dashboard: From your subreddit menu (`...`), select DomainGuard Dashboard and add your allowlist/blocklist rules.",
+        "Verify & Go Live: Test rules in the built-in Test Console or Test Mode (Log Only), optionally set a post check delay if you run AutoModerator or companion bots, then switch to Live Mode."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -1205,7 +1205,7 @@
         "troubleshooting": "Check the DomainGuard troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-11-17"
+      "lastUpdated": "2026-12-14"
     },
     {
       "appId": "user-guard",

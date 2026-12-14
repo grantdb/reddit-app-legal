@@ -3,7 +3,7 @@
 # DomainGuard
 
 Category: Security  
-Version: v0.0.176  
+Version: v0.0.177  
 Visibility: Unlisted  
 Summary: Professional URL and domain moderation engine with singleton architecture and hardened API gates.
 
@@ -34,7 +34,7 @@ Professional URL and domain moderation engine with singleton architecture and ha
 ## Settings Reference
 Subreddit moderators configure the app in Mod Tools -> App Settings.
 
-- droidappshowcase: 15m (devvit-internal, default: -). 15m
+- droidappshowcase: Paused (success, default: -). Paused
 
 ## Automation Capabilities
 - Submits Automated Comments: Yes — Posts automated comments on target submissions.
@@ -54,22 +54,22 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 
 ## Setup and Usage
 - Install: Add DomainGuard to your subreddit via the Reddit Developer portal.
-- Open Dashboard: From your subreddit menu (`...`), select GuardHub: DomainGuard Dashboard and add your allowlist/blocklist rules.
-- Verify & Enforce: Test rules in the built-in Test Console or Dry Run mode, then switch to Enforce mode.
+- Open Dashboard: From your subreddit menu (`...`), select DomainGuard Dashboard and add your allowlist/blocklist rules.
+- Verify & Go Live: Test rules in the built-in Test Console or Test Mode (Log Only), optionally set a post check delay if you run AutoModerator or companion bots, then switch to Live Mode.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.177 — 2026-12-14
+- Audit fixes & upgrades: add configurable delayed post check (postCheckDelaySeconds + delayedPostCheckJob) so AutoMod/companion bots run first, add hour-level grace period (filterExpirationHours 1h-48h / 2-day max with 2h/4h/6h/12h/1d/2d presets), upgrade Status Overview & Feed Card with live operational telemetry and last-recheck summary, remove wildcard postMessage('*') exitExpandedModeDirect(), hydrate Post/Comment before addRemovalNote/report + attach removal notes on manual/expired removals + clamp modNotes <= 99 chars, retry reddit.approve() on transient 500 without evicting queue on failure, switch modmailEnabled from sendPrivateMessage to subreddit modmail, bound runScheduledRecheck to 20s + skip self-authored approvelink, replace native alert() with in-app toasts, lazy-load secondary tabs, target node22+treeShaking, and clean up GuardHub/terminology/README drift.
+
 0.0.176 — 2026-12-04
 - Queue Attribution Standard: attach visible DomainGuard removal notes (addRemovalNote) and attributed filter/report reasons on all moderation actions
 
 0.0.175 — 2026-11-26
 - Add Silent Temp Remove (temp_remove) action with restricted-link ModNote and edit-recheck tracking, route cleaned posts to Needs Review queue as 'Restricted link removed - needs review' when auto-approve is off, add fine-grained lifecycle settings (cleanRecheckAction, cleanReviewModNote, addModNoteOnAction, cleanupNotificationOnClean, unlockOnClean, autoRemoveOnExpire, alwaysAllowedDomains), enforce rule.enabled and per-rule dryRun, and guard dashboard self-heal
-
-0.0.174 — 2026-11-22
-- Add configurable minutes/hours Time Between Checks with Devvit Web scheduler task registration, ignore self-triggered filter spamlink modactions, add subreddit modmail fallback for DM-restricted users, and omit SPAM_WARNING label on non-spam removals
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/domain-guard/TERMS.md)
