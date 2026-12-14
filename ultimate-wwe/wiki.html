@@ -2,7 +2,7 @@
 <h1>Ultimate WWE Hub</h1>
 
 <p>Category: Interactive<br>
-Version: v0.0.64<br>
+Version: v0.0.65<br>
 Visibility: Unlisted<br>
 Summary: Interactive WWE live event mega-thread engine with match cards, pick 'em prediction game, and dual leaderboards.</p>
 
@@ -60,12 +60,12 @@ Summary: Interactive WWE live event mega-thread engine with match cards, pick 'e
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.65 — 2026-12-14<br>
+Zero Wildcard postMessage('*') compliance: remove exitExpandedModeDirect() fallback from src/client/main.ts and migrate src/client/realtime.ts from raw postMessage('*') to official connectRealtime from @devvit/web/client.</p>
 <p>0.0.64 — 2026-12-12<br>
 Address Devvit review feedback: remove runAs:'APP' comment fallback (fail closed with clear 403 error directing users to native Reddit comments) and remove external Google Fonts links from public/index.html.</p>
 <p>0.0.63 — 2026-12-12<br>
 Show 'Live comments are closed.' (or 'Live comments have not started yet.') in empty comment states when live chat is closed instead of prompting users to post.</p>
-<p>0.0.62 — 2026-12-12<br>
-Remove confusing WON/LOST pick badges from Show Recap match result rows (Inline & Expanded) and label winners plainly as WINNER  def. .</p>
 
 <h2>Links</h2>
 <ul>
