@@ -3,7 +3,7 @@
 # Mod360 Pro
 
 Category: Moderation  
-Version: v0.0.78  
+Version: v0.0.79  
 Visibility: Public  
 Summary: Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.
 
@@ -18,15 +18,15 @@ Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ mo
 - Multi-Group Keyword & Regex Engine: Case-insensitive matching, word boundaries, and customizable match thresholds with built-in test simulators.
 - Author Verification Tiers: Restrict posting privileges based on verified email requirements, subreddit flair templates, or minimum karma milestones.
 - Configurable Countdown Windows: Hold flagged items for 15m, 30m, 1h, 2h, 4h, 8h, 24h, or 48h.
-- Auto-Expiration Handling: Unreviewed items in quarantine automatically expire to permanent removal once the timer concludes.
-- Click Mod Release: Release and approve quarantined items directly from the mod dashboard or feed action menu.
+- Auto-Expiration Handling: Unreviewed held items automatically expire to permanent removal once the timer concludes.
+- Click Mod Release: Release and approve held items directly from the mod dashboard.
 - –100 Community Safety Score: Calculated from author age, karma ratios, email verification, and community post history.
 - Native Post & Comment Menu Actions:
-- `Check Reputation`: Displays comprehensive trust breakdown and violation count on posts and comments.
-- `Post Sticky Template`: Posts and pins a pre-configured sticky notice on a submission.
+- `mod360pro: Check Reputation`: Displays comprehensive trust breakdown and account signals on posts and comments.
+- `mod360pro: Sticky Notice`: Posts and pins a pre-configured sticky notice (with optional expiry timer) or removes an active sticky on a submission.
 - Two-Way Wiki Synchronization: Edit your rules in `r/subreddit/wiki/mod360_rules` or in the visual dashboard; changes sync bi-directionally.
-- Encrypted Modmail Snapshots: Export complete configuration snapshots directly to Subreddit Modmail for permanent, tamper-proof archival.
-- Zero-Risk Shadow Mode: Run new rules in passive shadow mode with audit logging before switching them to active live enforcement.
+- Archivable Modmail Inbox Backups: Export complete multi-part JSON/Markdown configuration snapshots directly to your Subreddit Modmail Inbox for permanent archival.
+- Zero-Risk Test Mode (Log Only)**: Run new rules in passive Test Mode with activity logging before switching them to active Live Mode.
 
 ## Permissions Used
 - reddit: Reddit API access (moderation actions, post/comment fetching, modmail)
@@ -78,22 +78,22 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 ## Setup and Usage
 - Install: Add mod360pro to your subreddit from the Reddit App Directory.
 - Open Control Center: Navigate to Mod Tools > mod360pro: Control Center.
-- Verify Settings in Shadow Mode: Test rules and run simulations using the in-dashboard test benches.
-- Switch to Live Enforcement: Toggle operational status to Live in the Overview tab.
+- Verify Settings in Test Mode (Log Only)**: Test rules and run simulations using the in-dashboard safe rule testers.
+- Switch to Live Mode: Toggle operational status to Live in the Overview tab.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.79 — 2026-12-14
+- Full quality, function & aesthetics overhaul: fix migrateConfig wiping addons, rate-guard filter_comment/report, Comment Score off-by-one & log actions, scheduler mGet/SET NX/22s budget, dashboard fetch storms (remove premature setIsExpanded + api-cache + unified StatusHealthView), security/ReDoS/https/queue-attribution/onPostDelete scrubbing, flagship CSS/Light Mode/SVG health rings/mobile v2.1, lazy ExpandedApp bundle split, and README/PRIVACY/catalog sync.
+
 0.0.78 — 2026-12-14
 - Parity with postlimiter v0.0.9: add structured zero-PII lifecycle_mod_action logging with actorType and keptCounted on approvelink/removelink/spamlink.
 
 0.0.77 — 2026-12-13
 - Parity with suspended-remove v1.0.108 (self-healing ensureRecheckJobScheduled guard) + remove external Google Fonts links from index.html and rebuild webroot for Zero External Webview Assets compliance.
-
-0.0.76 — 2026-12-11
-- Option A UI visual separation (deepened canvas, alternating section-card surface tints, recessed inset metric/sub-panel tiles, header dividers, 18px section gaps), Queue & Tools default sub-tab reordered to Held Posts (always ready) with Add-On badges on opt-in tabs, and Option A Single Persistent Sentinel browser-back coordinator (closes Search/Help to exact working section & scrollY without jumping to Status or exiting expanded mode)
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/mod360pro/TERMS.md)

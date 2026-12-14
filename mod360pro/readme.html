@@ -1,21 +1,21 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/mod360pro">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
 <h1>mod360pro</h1>
-<blockquote><p><strong>The all-in-one Reddit moderation control center. Sub-10ms spam gates, deep multi-rule content evaluation, timed quarantine, and two-way wiki sync in a single unified engine.</strong></p></blockquote>
+<blockquote><p><strong>The all-in-one Reddit moderation control center. Sub-10ms spam gates, deep multi-rule content evaluation, timed held posts, and two-way wiki sync in a single unified engine.</strong></p></blockquote>
 <p>mod360pro replaces fragmented moderation bots and competing sticky comments with one coherent, high-speed moderation pipeline. Manage keyword filters, domain policies, sliding-window rate limits, user verification tiers, reputation scoring, and disaster backups from a single native dashboard.</p>
 <hr>
 <h2>At a Glance</h2>
 <ul>
 <li><strong>Subreddit Setup & Readiness Audit</strong>: Automated 8-section inspection of community settings, rules, AutoMod baseline, flairs, mod team redundancy, and wiki permissions with 0–100 foundation scoring, persistent Redis checklists, and direct 1-click Mod Tool launchers.</li>
-<li><strong>Intelligent Standalone Deconfliction</strong>: Automatically isolates and displays only active bot conflicts (from 20+ recognized standalone fleet apps) and duplicate AutoMod rules with 1-click safe deconfliction to shadow mode.</li>
+<li><strong>Intelligent Standalone Deconfliction</strong>: Automatically isolates and displays only active bot conflicts (from 20+ recognized GrantDB Apps) and duplicate AutoMod rules with 1-click safe deconfliction to Test Mode (Log Only).</li>
 <li><strong>Contextual In-App Help & Deep Linking</strong>: Contextual help buttons on every setting and tab deep-linking directly into relevant articles with a dedicated back button returning moderators to their exact setting and scroll position.</li>
-<li><strong>AutoMod Backup Vault & Automations Migration</strong>: Converts legacy AutoModerator rules into modern Reddit Mod Tools Automations recipes (with 1-click token copy) or high-speed mod360pro native rules, demoting AutoMod into a passive 30-snapshot backup vault.</li>
+<li><strong>AutoMod Migration Advisor & Read-Only Backup Vault</strong>: Analyzes AutoModerator YAML rules for Reddit Mod Tools Automations recipes (with 1-click token copy) or high-speed mod360pro native rules, alongside a read-only AutoMod snapshot archive (legacy AutoMod editing is handled by <code>automod-easy</code>).</li>
 <li><strong>Sub-10ms Pre-AutoMod Gate</strong>: Intercepts rapid-fire submission floods and duplicate content hashes on <code>onPostSubmit</code> via atomic Redis before content enters the community.</li>
-<li><strong>Deep Multi-Rule Content Engine</strong>: Evaluates author status (suspended/shadowbanned accounts), domain policies, keyword regexes, title format rules, and topic guides on <code>onPostCreate</code>.</li>
+<li><strong>Deep Multi-Rule Content Engine</strong>: Evaluates author status (suspended/shadowbanned accounts), domain policies, keyword regexes, title format rules, local AI image/text forensics, and topic guides across <code>onPostCreate</code>, <code>onPostUpdate</code>, <code>onCommentSubmit</code>, and <code>onCommentCreate</code>.</li>
 <li><strong>Held Posts & Timed Holds</strong>: Holds borderline posts in a temporary review queue (15m–48h) with automated expiration timers and 1-click mod release.</li>
 <li><strong>Single Consolidated Sticky Notice</strong>: Groups all rule violations into exactly one clean markdown notice. Zero bot comment clutter.</li>
 <li><strong>0–100 User Trust Score</strong>: Instant trust score computed from account age, karma ratio, verified email, and domain history.</li>
-<li><strong>In-Feed Mod Quick Actions</strong>: Instant context menu tools (<code>Check Reputation</code> and <code>Post Sticky Template</code>) on posts and comments without cluttering native moderator menus.</li>
-<li><strong>Spam Rescue</strong>: Dedicated review list in the dashboard for instant 1-click restoration of Reddit spam-filter false positives.</li>
+<li><strong>In-Feed Mod Quick Actions</strong>: Instant context menu tools (<code>mod360pro: Check Reputation</code> and <code>mod360pro: Sticky Notice</code>) on posts and comments without cluttering native moderator menus.</li>
+<li><strong>Queue & Tools Add-Ons</strong>: Opt-in Needs Review Inspector, Team Dispatch atomic claim locks, batch Modmail Inbox Cleanup, Queue Health SLA alerts, and Spam Rescue for 1-click restoration of Reddit spam-filter false positives.</li>
 <li><strong>Two-Way Wiki Sync</strong>: Bi-directional rule synchronization with <code>r/subreddit/wiki/mod360_rules</code> for effortless team collaboration.</li>
 <li><strong>Backups & Modmail Export</strong>: 1-click snapshot exporting the entire active configuration directly to mod team Modmail or JSON with 1-click version rollback.</li>
 </ul>
@@ -29,18 +29,18 @@
 <blockquote><p><strong>Unified multi-rule evaluation</strong></p></blockquote>
 <blockquote><p>- Surviving posts undergo modular inspection across author status (suspended / shadowbanned accounts), keyword regex lists, domain rules, title compliance, and verification tiers.</p></blockquote>
 <hr>
-<h3>03 · Quarantine or Verdict</h3>
+<h3>03 · Held Posts or Verdict</h3>
 <blockquote><p><strong>Atomic enforcement with timed holding</strong></p></blockquote>
-<blockquote><p>- Clear violations trigger immediate removal with concurrency locks (<code>SET NX</code>).</p></blockquote>
-<blockquote><p>- Borderline posts enter the timed quarantine state machine awaiting manual review or auto-expiry.</p></blockquote>
+<blockquote><p>- Clear violations trigger immediate removal with concurrency locks (<code>SET NX</code>) and plain-English <code>Mod360 Pro:</code> removal notes.</p></blockquote>
+<blockquote><p>- Borderline posts enter the timed Held Posts queue awaiting manual review or auto-expiry.</p></blockquote>
 <hr>
 <h3>04 · Single-Notice Dispatch</h3>
 <blockquote><p><strong>Zero bot comment clutter</strong></p></blockquote>
 <blockquote><p>- Violations are assembled into a single formatted sticky comment detailing exact community guidelines violated and appeal steps.</p></blockquote>
 <hr>
-<h3>05 · Rescue Hub Logging</h3>
-<blockquote><p><strong>Instant false-positive reversal</strong></p></blockquote>
-<blockquote><p>- Removed items are archived into the in-dashboard Rescue Hub, allowing any moderator to reverse false positives with one click.</p></blockquote>
+<h3>05 · Spam Rescue & Lifecycle Sync</h3>
+<blockquote><p><strong>False-positive recovery & quota accuracy</strong></p></blockquote>
+<blockquote><p>- Clean posts caught by Reddit's own spam filter are surfaced in Spam Rescue for 1-click restoration, while <code>onModAction</code>, <code>onPostUpdate</code>, and <code>onPostDelete</code> keep quotas and held items synchronized.</p></blockquote>
 <hr>
 <h2>Execution Pipeline & Action Matrix</h2>
 <hr>
@@ -57,32 +57,32 @@
 <li><strong>Multi-Group Keyword & Regex Engine</strong>: Case-insensitive matching, word boundaries, and customizable match thresholds with built-in test simulators.</li>
 <li><strong>Author Verification Tiers</strong>: Restrict posting privileges based on verified email requirements, subreddit flair templates, or minimum karma milestones.</li>
 </ul>
-<h3>Timed Quarantine State Machine</h3>
+<h3>Timed Held Posts Queue</h3>
 <ul>
 <li><strong>Configurable Countdown Windows</strong>: Hold flagged items for 15m, 30m, 1h, 2h, 4h, 8h, 24h, or 48h.</li>
-<li><strong>Auto-Expiration Handling</strong>: Unreviewed items in quarantine automatically expire to permanent removal once the timer concludes.</li>
-<li><strong>1-Click Mod Release</strong>: Release and approve quarantined items directly from the mod dashboard or feed action menu.</li>
+<li><strong>Auto-Expiration Handling</strong>: Unreviewed held items automatically expire to permanent removal once the timer concludes.</li>
+<li><strong>1-Click Mod Release</strong>: Release and approve held items directly from the mod dashboard.</li>
 </ul>
 <h3>In-Feed Moderator Tools & Reputation Score</h3>
 <ul>
 <li><strong>0–100 Community Safety Score</strong>: Calculated from author age, karma ratios, email verification, and community post history.</li>
 <li><strong>Native Post & Comment Menu Actions</strong>:</li>
-<li><code>Check Reputation</code>: Displays comprehensive trust breakdown and violation count on posts and comments.</li>
-<li><code>Post Sticky Template</code>: Posts and pins a pre-configured sticky notice on a submission.</li>
+<li><code>mod360pro: Check Reputation</code>: Displays comprehensive trust breakdown and account signals on posts and comments.</li>
+<li><code>mod360pro: Sticky Notice</code>: Posts and pins a pre-configured sticky notice (with optional expiry timer) or removes an active sticky on a submission.</li>
 </ul>
 <h3>Wiki Sync & Disaster Recovery</h3>
 <ul>
 <li><strong>Two-Way Wiki Synchronization</strong>: Edit your rules in <code>r/subreddit/wiki/mod360_rules</code> or in the visual dashboard; changes sync bi-directionally.</li>
-<li><strong>Encrypted Modmail Snapshots</strong>: Export complete configuration snapshots directly to Subreddit Modmail for permanent, tamper-proof archival.</li>
-<li><strong>Zero-Risk Shadow Mode</strong>: Run new rules in passive shadow mode with audit logging before switching them to active live enforcement.</li>
+<li><strong>Archivable Modmail Inbox Backups</strong>: Export complete multi-part JSON/Markdown configuration snapshots directly to your Subreddit Modmail Inbox for permanent archival.</li>
+<li><strong>Zero-Risk Test Mode (Log Only)</strong>: Run new rules in passive Test Mode with activity logging before switching them to active Live Mode.</li>
 </ul>
 <hr>
 <h2>Quick Setup (60 Seconds)</h2>
 <ol>
 <li><strong>Install</strong>: Add <strong>mod360pro</strong> to your subreddit from the Reddit App Directory.</li>
 <li><strong>Open Control Center</strong>: Navigate to <strong>Mod Tools > mod360pro: Control Center</strong>.</li>
-<li><strong>Verify Settings in Shadow Mode</strong>: Test rules and run simulations using the in-dashboard test benches.</li>
-<li><strong>Switch to Live Enforcement</strong>: Toggle operational status to <strong>Live</strong> in the Overview tab.</li>
+<li><strong>Verify Settings in Test Mode (Log Only)</strong>: Test rules and run simulations using the in-dashboard safe rule testers.</li>
+<li><strong>Switch to Live Mode</strong>: Toggle operational status to <strong>Live</strong> in the Overview tab.</li>
 </ol>
 <hr>
 <h2>Dashboard Specifications</h2>

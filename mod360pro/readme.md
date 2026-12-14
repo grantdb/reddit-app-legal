@@ -2,7 +2,7 @@
 
 # mod360pro
 
-> **The all-in-one Reddit moderation control center. Sub-10ms spam gates, deep multi-rule content evaluation, timed quarantine, and two-way wiki sync in a single unified engine.**
+> **The all-in-one Reddit moderation control center. Sub-10ms spam gates, deep multi-rule content evaluation, timed held posts, and two-way wiki sync in a single unified engine.**
 
 mod360pro replaces fragmented moderation bots and competing sticky comments with one coherent, high-speed moderation pipeline. Manage keyword filters, domain policies, sliding-window rate limits, user verification tiers, reputation scoring, and disaster backups from a single native dashboard.
 
@@ -11,16 +11,16 @@ mod360pro replaces fragmented moderation bots and competing sticky comments with
 ## At a Glance
 
 - **Subreddit Setup & Readiness Audit**: Automated 8-section inspection of community settings, rules, AutoMod baseline, flairs, mod team redundancy, and wiki permissions with 0–100 foundation scoring, persistent Redis checklists, and direct 1-click Mod Tool launchers.
-- **Intelligent Standalone Deconfliction**: Automatically isolates and displays only active bot conflicts (from 20+ recognized standalone fleet apps) and duplicate AutoMod rules with 1-click safe deconfliction to shadow mode.
+- **Intelligent Standalone Deconfliction**: Automatically isolates and displays only active bot conflicts (from 20+ recognized GrantDB Apps) and duplicate AutoMod rules with 1-click safe deconfliction to Test Mode (Log Only).
 - **Contextual In-App Help & Deep Linking**: Contextual help buttons on every setting and tab deep-linking directly into relevant articles with a dedicated back button returning moderators to their exact setting and scroll position.
-- **AutoMod Backup Vault & Automations Migration**: Converts legacy AutoModerator rules into modern Reddit Mod Tools Automations recipes (with 1-click token copy) or high-speed mod360pro native rules, demoting AutoMod into a passive 30-snapshot backup vault.
+- **AutoMod Migration Advisor & Read-Only Backup Vault**: Analyzes AutoModerator YAML rules for Reddit Mod Tools Automations recipes (with 1-click token copy) or high-speed mod360pro native rules, alongside a read-only AutoMod snapshot archive (legacy AutoMod editing is handled by `automod-easy`).
 - **Sub-10ms Pre-AutoMod Gate**: Intercepts rapid-fire submission floods and duplicate content hashes on `onPostSubmit` via atomic Redis before content enters the community.
-- **Deep Multi-Rule Content Engine**: Evaluates author status (suspended/shadowbanned accounts), domain policies, keyword regexes, title format rules, and topic guides on `onPostCreate`.
+- **Deep Multi-Rule Content Engine**: Evaluates author status (suspended/shadowbanned accounts), domain policies, keyword regexes, title format rules, local AI image/text forensics, and topic guides across `onPostCreate`, `onPostUpdate`, `onCommentSubmit`, and `onCommentCreate`.
 - **Held Posts & Timed Holds**: Holds borderline posts in a temporary review queue (15m–48h) with automated expiration timers and 1-click mod release.
 - **Single Consolidated Sticky Notice**: Groups all rule violations into exactly one clean markdown notice. Zero bot comment clutter.
 - **0–100 User Trust Score**: Instant trust score computed from account age, karma ratio, verified email, and domain history.
-- **In-Feed Mod Quick Actions**: Instant context menu tools (`Check Reputation` and `Post Sticky Template`) on posts and comments without cluttering native moderator menus.
-- **Spam Rescue**: Dedicated review list in the dashboard for instant 1-click restoration of Reddit spam-filter false positives.
+- **In-Feed Mod Quick Actions**: Instant context menu tools (`mod360pro: Check Reputation` and `mod360pro: Sticky Notice`) on posts and comments without cluttering native moderator menus.
+- **Queue & Tools Add-Ons**: Opt-in Needs Review Inspector, Team Dispatch atomic claim locks, batch Modmail Inbox Cleanup, Queue Health SLA alerts, and Spam Rescue for 1-click restoration of Reddit spam-filter false positives.
 - **Two-Way Wiki Sync**: Bi-directional rule synchronization with `r/subreddit/wiki/mod360_rules` for effortless team collaboration.
 - **Backups & Modmail Export**: 1-click snapshot exporting the entire active configuration directly to mod team Modmail or JSON with 1-click version rollback.
 
@@ -41,11 +41,11 @@ mod360pro replaces fragmented moderation bots and competing sticky comments with
 
 ---
 
-### 03 · Quarantine or Verdict
+### 03 · Held Posts or Verdict
 
 > **Atomic enforcement with timed holding**
-> - Clear violations trigger immediate removal with concurrency locks (`SET NX`).
-> - Borderline posts enter the timed quarantine state machine awaiting manual review or auto-expiry.
+> - Clear violations trigger immediate removal with concurrency locks (`SET NX`) and plain-English `Mod360 Pro:` removal notes.
+> - Borderline posts enter the timed Held Posts queue awaiting manual review or auto-expiry.
 
 ---
 
@@ -56,10 +56,10 @@ mod360pro replaces fragmented moderation bots and competing sticky comments with
 
 ---
 
-### 05 · Rescue Hub Logging
+### 05 · Spam Rescue & Lifecycle Sync
 
-> **Instant false-positive reversal**
-> - Removed items are archived into the in-dashboard Rescue Hub, allowing any moderator to reverse false positives with one click.
+> **False-positive recovery & quota accuracy**
+> - Clean posts caught by Reddit's own spam filter are surfaced in Spam Rescue for 1-click restoration, while `onModAction`, `onPostUpdate`, and `onPostDelete` keep quotas and held items synchronized.
 
 ---
 
@@ -69,7 +69,7 @@ mod360pro replaces fragmented moderation bots and competing sticky comments with
 | :--- | :--- | :--- | :--- | :--- |
 | **Stage 1: Pre-Filter** | `onPostSubmit` | Duplicate content hashes, sliding-window frequency & burst limits | `< 8ms` (Redis-only) | Immediate Reject & Filter |
 | **Stage 2: Deep Evaluation** | `onPostCreate` | Suspended / shadowbanned users, domain policies, regex keywords, title format | `< 35ms` | Atomic Removal & Lock |
-| **Stage 3: Timed Quarantine** | Post Evaluation | Marginal domains, new user threshold edge-cases, flagged link shorteners | Instant State Transition | Hold with Countdown Timer |
+| **Stage 3: Held Posts** | Post Evaluation | Marginal domains, new user threshold edge-cases, flagged link shorteners | Instant State Transition | Hold with Countdown Timer |
 | **Stage 4: Topic Guide Match** | Clean Submissions | Community FAQ keywords, guide tags, resource suggestions | Non-blocking | Suggest Resource Wiki |
 | **Stage 5: Notice & Audit** | Violations Detected | Markdown notification consolidation, rescue log capture, atomic lock | Synchronous | Single Sticky Notice |
 
@@ -89,24 +89,24 @@ mod360pro replaces fragmented moderation bots and competing sticky comments with
 - **Multi-Group Keyword & Regex Engine**: Case-insensitive matching, word boundaries, and customizable match thresholds with built-in test simulators.
 - **Author Verification Tiers**: Restrict posting privileges based on verified email requirements, subreddit flair templates, or minimum karma milestones.
 
-### Timed Quarantine State Machine
+### Timed Held Posts Queue
 
 - **Configurable Countdown Windows**: Hold flagged items for 15m, 30m, 1h, 2h, 4h, 8h, 24h, or 48h.
-- **Auto-Expiration Handling**: Unreviewed items in quarantine automatically expire to permanent removal once the timer concludes.
-- **1-Click Mod Release**: Release and approve quarantined items directly from the mod dashboard or feed action menu.
+- **Auto-Expiration Handling**: Unreviewed held items automatically expire to permanent removal once the timer concludes.
+- **1-Click Mod Release**: Release and approve held items directly from the mod dashboard.
 
 ### In-Feed Moderator Tools & Reputation Score
 
 - **0–100 Community Safety Score**: Calculated from author age, karma ratios, email verification, and community post history.
 - **Native Post & Comment Menu Actions**:
-  - `Check Reputation`: Displays comprehensive trust breakdown and violation count on posts and comments.
-  - `Post Sticky Template`: Posts and pins a pre-configured sticky notice on a submission.
+  - `mod360pro: Check Reputation`: Displays comprehensive trust breakdown and account signals on posts and comments.
+  - `mod360pro: Sticky Notice`: Posts and pins a pre-configured sticky notice (with optional expiry timer) or removes an active sticky on a submission.
 
 ### Wiki Sync & Disaster Recovery
 
 - **Two-Way Wiki Synchronization**: Edit your rules in `r/subreddit/wiki/mod360_rules` or in the visual dashboard; changes sync bi-directionally.
-- **Encrypted Modmail Snapshots**: Export complete configuration snapshots directly to Subreddit Modmail for permanent, tamper-proof archival.
-- **Zero-Risk Shadow Mode**: Run new rules in passive shadow mode with audit logging before switching them to active live enforcement.
+- **Archivable Modmail Inbox Backups**: Export complete multi-part JSON/Markdown configuration snapshots directly to your Subreddit Modmail Inbox for permanent archival.
+- **Zero-Risk Test Mode (Log Only)**: Run new rules in passive Test Mode with activity logging before switching them to active Live Mode.
 
 ---
 
@@ -114,8 +114,8 @@ mod360pro replaces fragmented moderation bots and competing sticky comments with
 
 1. **Install**: Add **mod360pro** to your subreddit from the Reddit App Directory.
 2. **Open Control Center**: Navigate to **Mod Tools > mod360pro: Control Center**.
-3. **Verify Settings in Shadow Mode**: Test rules and run simulations using the in-dashboard test benches.
-4. **Switch to Live Enforcement**: Toggle operational status to **Live** in the Overview tab.
+3. **Verify Settings in Test Mode (Log Only)**: Test rules and run simulations using the in-dashboard safe rule testers.
+4. **Switch to Live Mode**: Toggle operational status to **Live** in the Overview tab.
 
 ---
 
@@ -123,13 +123,13 @@ mod360pro replaces fragmented moderation bots and competing sticky comments with
 
 | Control Domain | Core Functions | Direct Moderator Action |
 | :--- | :--- | :--- |
-| **Overview & Triage** | Community health audit score, 8-section Sub Setup foundation auditor, quarantine queue, activity pulse | Run setup audit, toggle mode, test pipeline, release posts |
-| **Content Policies** | Keywords & regex engine, domain & link shortener blockers, title & format syntax | Add, test, and tune content rules |
-| **Users & Rate Limits** | Karma minimums, account age milestones, verification tiers, sliding burst rate limiters | Adjust contributor trust tiers and post quotas |
-| **Enforcement & Actions** | Timed quarantine state machine, duplicate hashing, sticky templates | Review quarantine, inspect reports, release posts |
-| **Storage & Backups** | Two-way wiki policy sync, manual Redis backups, and modmail disaster recovery | Export or import configs, sync with subreddit wiki |
-| **Migrate & Integrations** | AutoMod to Automations migration, AutoMod backup vault (30 snapshots), intelligent conflict-only scanner | Convert AutoMod rules, restore vault snapshots, safe deconfliction |
-| **Help & Manual** | 32-article operational manual with in-app deep linking, interactive search, and return navigation | Browse articles, search topics, context-link from settings |
+| **Overview** | Community health score, Testing & Logs, Rule & Safety Check, 8-section Subreddit Setup audit, Import & Advisor (AutoMod/YAML & GrantDB App conflicts) | Run setup audit, toggle Test/Live Mode, simulate posts, deconflict apps |
+| **Posts & Words** | Keywords & regex engine, domain & link shortener blockers, title & post-type rules, local AI image/text forensics, Topic Guides | Add, test, and tune content rules |
+| **Users & Limits** | Account age & karma minimums, verified email, suspended account verification, sliding burst & per-flair post limits, repeat offenders | Adjust contributor trust tiers and post quotas |
+| **Flair & Sticky** | Auto-flair rules, auto-lock on removal, mod notes, sticky comment templates with `!sticky` shortcuts | Configure post flairing, locking, and sticky templates |
+| **Queue & Tools** | Held Posts, Reported Posts, Spam Rescue, plus opt-in Add-Ons (Needs Review Inspector, Team Dispatch, Modmail Cleanup, Queue Health alerts) | Review held items, claim queue items, archive modmail, restore false positives |
+| **Backups & Wiki** | Two-way wiki policy sync, Modmail Inbox/JSON backups, and 1-click version rollback history | Export or import configs, roll back revisions, sync with subreddit wiki |
+| **Header Search & Guide** | Global `Ctrl+K` settings & help search plus 50-article operational manual with contextual deep linking | Search any setting or browse articles with exact return navigation |
 
 ---
 
