@@ -3,7 +3,7 @@
 # AutoMod Easy
 
 Category: Moderation  
-Version: v0.0.157  
+Version: v0.0.158  
 Visibility: Public  
 Summary: No-code visual rule builder and testing studio for AutoModerator.
 
@@ -54,14 +54,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.158 — 2026-12-14
+- Zero Wildcard postMessage('*') compliance: remove exitExpandedModeDirect() fallback from src/client/App.tsx and rely solely on official exitExpandedMode(event).
+
 0.0.157 — 2026-12-13
 - Remove external Google Fonts links from index.html and rebuild webroot for Zero External Webview Assets compliance.
 
 0.0.156 — 2026-11-11
 - Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.
-
-0.0.155 — 2026-10-28
-- Standard fleet synchronization and maintenance.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/automod-easy/TERMS.md)
