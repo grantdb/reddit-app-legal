@@ -1,46 +1,56 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/sgteam-dispatch">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
 <h1>SG Team Dispatch</h1>
 <blockquote><p><strong>Lead elite SG-1 tactical squads through offworld Stargate operations directly inside Reddit.</strong></p></blockquote>
-<p>Commanders assemble specialist rosters, balance vital offworld squad resources, and navigate multi-phase branching tactical encounters against Goa'uld and offworld hazards. Compete on subreddit all-time and daily seed leaderboards with server-authoritative state security.</p>
-<h3>Key Highlights</h3>
+<p><strong>SG Team Dispatch</strong> is a 5-phase branching tactical mission game built for Reddit custom posts. Commanders assemble 4-member specialist squads from 8 distinct SGC roles, balance vital squad resources across offworld encounters, and compete on subreddit all-time and daily seed leaderboards with server-authoritative scoring.</p>
+<hr>
+<h2>At a Glance</h2>
 <ul>
-<li><strong>Specialist Squad Synergy</strong>: Assemble 4-member rosters across Commander, Archaeologist, Engineer, Heavy Specialist, and Tactical Specialist roles.</li>
-<li><strong>Dynamic Branching Missions</strong>: 5 multi-tier encounter stages with risk-reward tactical decisions shaped by specialist perks.</li>
-<li><strong>Subreddit Leaderboards</strong>: True server-authoritative scoring with zero client trust, monotonic personal best tracking, and daily seeded challenges.</li>
-<li><strong>Zero Scroll Traps</strong>: Native inline preview with 8px gesture drag guard and seamless high-contrast tactical webview console.</li>
+<li><strong>8 Specialist Roles</strong>: Assemble 4-member rosters across Team Leader, Scientist, Linguist, Medic, Heavy, Scout, Engineer, and Jaffa Ally roles with unique stat bonuses and situational perks.</li>
+<li><strong>5-Phase Branching Missions</strong>: Navigate multi-tier offworld encounters while balancing Health, Time, Intel, Morale, and Goa'uld Alert meters.</li>
+<li><strong>Subreddit Leaderboards</strong>: Server-authoritative state validation, terminal-state scoring enforcement, monotonic personal best tracking, and deterministic daily seeds.</li>
+<li><strong>Responsive Tactical Console</strong>: Native Feed Card briefing and full Expanded View mission console with native Reddit Exit support.</li>
 </ul>
-<h2>How It Works</h2>
-<h3>The 5-Step Mission Lifecycle</h3>
-<p>1. <strong>Mission Briefing</strong>: Commanders review offworld sector data in an inline Reddit post and select Procedural Dispatch or Daily SGC Operation.</p>
-<p>2. <strong>Squad Loadout</strong>: Select 4 specialists whose unique stat bonuses and role perks provide tactical advantages in offworld scenarios.</p>
-<p>3. <strong>Offworld Exploration</strong>: Progress through 5 encounter phases, balancing Health, Time, Intel, Morale, and Goa'uld Alert meters.</p>
-<p>4. <strong>Tactical Decisions</strong>: Choose between aggressive, diplomatic, or technical solutions based on active squad composition.</p>
-<p>5. <strong>Debrief & Extraction</strong>: Extract through the Stargate to receive a comprehensive scoring breakdown and lock in subreddit rankings.</p>
-<h2>Quick Setup (60-Second Onboarding)</h2>
-<p>1. <strong>Install</strong>: Add <strong>SG Team Dispatch</strong> to your subreddit from the Reddit Developer portal or app directory.</p>
-<p>2. <strong>Launch Post</strong>: Open the subreddit Moderator Menu and select <strong>"Create SG Team Dispatch Post"</strong>.</p>
-<p>3. <strong>Configure Options</strong>: The post embeds an interactive tactical mission command console directly in your community feed.</p>
-<p>4. <strong>Deploy & Compete</strong>: Subreddit members assemble squads, deploy offworld, and compete for top commander rankings.</p>
-<h2>Core Capabilities</h2>
-<h3>Squad Composition & Role Perks</h3>
-<p>Assemble your dream team from 5 distinct SGC specializations. Archaeologists excel at Goa'uld artifact diplomacy, Engineers bypass Ancient defense grids, Heavy Specialists neutralize enemy patrols, Tactical Specialists minimize alarm escalation, and Commanders maintain squad morale in crisis situations.</p>
-<h3>Dual Mission Modes</h3>
-<ul>
-<li><strong>Procedural Dispatch</strong>: Endless randomized offworld missions with dynamic biomes (Ancient Ruins, Goa'uld Stronghold, Alien Outpost).</li>
-<li><strong>Daily SGC Operation</strong>: A synchronized, deterministic daily mission seed shared across all subreddit members for fair daily competition.</li>
-</ul>
-<h3>Server-Authoritative State Engine</h3>
-<p>Every tactical choice, resource mutation, and score calculation is validated and resolved inside Devvit server endpoints. Player choices cannot be spoofed, and scores are verified server-side with atomic Redis sorted-set storage.</p>
-<h2>Privacy & Fair Play</h2>
-<p>SG Team Dispatch stores only standard Reddit usernames, anonymized user IDs, and mission scores in subreddit-scoped Redis storage. No personal data, tracking cookies, or external server calls are utilized. All gameplay is purely server-verified for community fair play.</p>
+<hr>
+<h2>How It Works: The 4-Step Operational Pipeline</h2>
+<h3>01 · Mission Briefing</h3>
+<blockquote><p><strong>Feed Card Entry</strong></p></blockquote>
+<blockquote><p>- Moderators create an SG Team Dispatch custom post from the subreddit menu (<strong>Create SG Team Dispatch Post</strong>).</p></blockquote>
+<blockquote><p>- Commanders choose <strong>Launch Random Mission</strong>, <strong>Daily Subreddit Challenge</strong>, or <strong>Subreddit Leaderboard</strong> directly from the Feed Card.</p></blockquote>
+<hr>
+<h3>02 · Squad Loadout</h3>
+<blockquote><p><strong>4-Specialist Roster Selection</strong></p></blockquote>
+<blockquote><p>- Select 4 unique specialists from the 8 available SGC roles to unlock tailored tactical options during encounters.</p></blockquote>
+<blockquote><p>- The server validates squad selection and initializes a seeded 5-encounter mission in Redis.</p></blockquote>
+<hr>
+<h3>03 · Offworld Encounters</h3>
+<blockquote><p><strong>Server-Validated Branching Decisions</strong></p></blockquote>
+<blockquote><p>- Progress through 5 encounter phases across Ancient Ruins, Goa'uld Stronghold, and Alien Outpost biomes.</p></blockquote>
+<blockquote><p>- Each tactical decision is resolved server-side, updating Health, Time, Intel, Morale, and Alert.</p></blockquote>
+<hr>
+<h3>04 · Extract & Rank</h3>
+<blockquote><p><strong>Debrief & Leaderboard Recording</strong></p></blockquote>
+<blockquote><p>- Once all 5 encounters conclude (or squad Health reaches 0), the server computes the ending tier and canonical score breakdown.</p></blockquote>
+<blockquote><p>- Authenticated commanders' personal bests and daily challenge scores are recorded in subreddit-scoped Redis sorted sets.</p></blockquote>
+<hr>
+<h2>Quick Setup</h2>
+<ol>
+<li><strong>Install</strong>: Add <strong>SG Team Dispatch</strong> to your subreddit via the Reddit App Directory.</li>
+<li><strong>Create Post</strong>: Open the subreddit Moderator Menu (<code>...</code>) and select <strong>Create SG Team Dispatch Post</strong>.</li>
+<li><strong>Deploy & Compete</strong>: Community members assemble squads and launch missions directly from the post Feed Card.</li>
+</ol>
+<hr>
 <h2>Support</h2>
-<p>For help, bug reports, or feature requests, post in r/grantdb.</p>
-<p>Please include the app name, what you expected, what happened, and any error text or screenshots.</p>
+<blockquote><p><strong>Official Support Community</strong></p></blockquote>
+<blockquote><p>- Post questions, bug reports, or feature requests in <a href="https://www.reddit.com/r/grantdb">https://www.reddit.com/r/grantdb</a>.</p></blockquote>
+<blockquote><p>- Include the app name, what you expected, what happened, and any error text or screenshots.</p></blockquote>
+<blockquote><p>- <a href="https://www.reddit.com/r/grantdb/wiki/sgteam-dispatch/">Full User Guide</a></p></blockquote>
+<blockquote><p>- <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/sgteam-dispatch/">Technical Reference & Settings Spec</a></p></blockquote>
+<hr>
 <h2>Legal</h2>
-<p>This application is subject to standard legal agreements:</p>
+<p>This application is subject to the following legal agreements:</p>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/sgteam-dispatch/TERMS.md">Terms of Service</a></li>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/sgteam-dispatch/PRIVACY.md">Privacy Policy</a></li>
 </ul>
-<p>---</p>
+<hr>
 <p>*Built for fun on Reddit*</p>

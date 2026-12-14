@@ -41,7 +41,7 @@
   },
   "distrofeed-bot": {
     "name": "DistroFeed Bot",
-    "version": "0.1.113",
+    "version": "0.1.114",
     "visibility": "unlisted"
   },
   "linux-quest": {
@@ -161,7 +161,7 @@
   },
   "chevron-lock": {
     "name": "Chevron Lock",
-    "version": "0.0.18",
+    "version": "0.0.19",
     "visibility": "unlisted"
   },
   "reference-reply-bot": {

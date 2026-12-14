@@ -1,7 +1,9 @@
+> [Full User Guide](https://www.reddit.com/r/grantdb/wiki/sgteam-dispatch/) | **Technical Reference & Settings Spec**
+
 # SG Team Dispatch
 
 Category: Interactive  
-Version: v0.0.10  
+Version: v0.0.11  
 Visibility: Unlisted  
 Summary: Replayable Stargate SG-1 inspired tactical mission command game.
 
@@ -44,23 +46,22 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key patterns: node:http, sgtd:daily
 
 ## Setup and Usage
-- Install: Add SG Team Dispatch to your subreddit from the Reddit Developer portal or app directory.
-- Launch Post: Open the subreddit Moderator Menu and select "Create SG Team Dispatch Post"**.
-- Configure Options: The post embeds an interactive tactical mission command console directly in your community feed.
-- Deploy & Compete: Subreddit members assemble squads, deploy offworld, and compete for top commander rankings.
+- Install: Add SG Team Dispatch to your subreddit via the Reddit App Directory.
+- Create Post: Open the subreddit Moderator Menu (`...`) and select Create SG Team Dispatch Post.
+- Deploy & Compete: Community members assemble squads and launch missions directly from the post Feed Card.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.11 — 2026-12-14
+- Audit fixes: enforce terminal-state & idempotency checks on /api/complete-mission, replace wildcard postMessage('*') with official exitExpandedMode, eliminate unsanitized innerHTML in leaderboard, isolate anonymous runs from leaderboard writes, add subreddit fallback on post-create, fix Expanded Mode scroll CSS, batch leaderboard Redis lookups with Promise.all, target node22+treeShaking, fix role SVGs, and upgrade README to 3-Tier standard.
+
 0.0.10 — 2026-11-09
 - Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.
 
 0.0.9 — 2026-10-27
-- Standard fleet synchronization and maintenance.
-
-0.0.8 — 2026-10-17
 - Standard fleet synchronization and maintenance.
 
 ## Links
