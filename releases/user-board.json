@@ -1,16 +1,16 @@
 {
   "slug": "user-board",
   "title": "User Board",
-  "version": "0.0.53",
-  "date": "2026-12-13",
+  "version": "0.0.54",
+  "date": "2026-12-14",
   "category": "Utility",
   "description": "Interactive subreddit contributor leaderboard and gamification dashboard.",
   "visibility": "Public",
-  "notes": "- Remove external Google Fonts links from webviews/settings.html for Zero External Webview Assets compliance.",
-  "postTitle": "[App Update] User Board v0.0.53 Released",
-  "postBody": "# User Board v0.0.53 is Now Available\n\n> **Interactive subreddit contributor leaderboard and gamification dashboard.**\n\n---\n\n### What's New in v0.0.53\n- Remove external Google Fonts links from webviews/settings.html for Zero External Webview Assets compliance.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Utility\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/user-board)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/user-board)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **User Board** and click **Update** (or verify it displays `v0.0.53`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
+  "notes": "- Address Devvit review finding: remove wildcard postMessage('*') exitExpandedModeDirect() fallback and popstate listener from webviews/leaderboard.html (rely solely on official exitExpandedMode from @devvit/web/client) and rebuild webroot.",
+  "postTitle": "[App Update] User Board v0.0.54 Released",
+  "postBody": "# User Board v0.0.54 is Now Available\n\n> **Interactive subreddit contributor leaderboard and gamification dashboard.**\n\n---\n\n### What's New in v0.0.54\n- Address Devvit review finding: remove wildcard postMessage('*') exitExpandedModeDirect() fallback and popstate listener from webviews/leaderboard.html (rely solely on official exitExpandedMode from @devvit/web/client) and rebuild webroot.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Utility\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/user-board)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/user-board)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **User Board** and click **Update** (or verify it displays `v0.0.54`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
   "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/user-board",
   "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/user-board-flowchart.png",
   "directoryUrl": "https://developers.reddit.com/apps/user-board",
-  "generatedAt": "2026-12-13T18:14:49.646Z"
+  "generatedAt": "2026-12-14T13:52:47.924Z"
 }
