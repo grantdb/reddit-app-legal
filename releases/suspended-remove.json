@@ -1,16 +1,16 @@
 {
   "slug": "suspended-remove",
   "title": "Suspended Remove",
-  "version": "1.0.110",
-  "date": "2026-12-14",
+  "version": "1.0.111",
+  "date": "2026-12-15",
   "category": "Security",
   "description": "High-precision account purification engine. Fleet-wide security infrastructure.",
   "visibility": "Public",
-  "notes": "- Preserve prior Spam/Removed queue attribution during temp_remove_waiting, update temp-removed prior items with [CHECK COMPLETE] on recovery, add 350ms settle delay before addRemovalNote on prior-removed transitions, and tighten removal-reason cache TTL to 24h.",
-  "postTitle": "[App Update] Suspended Remove v1.0.110 Released",
-  "postBody": "# Suspended Remove v1.0.110 is Now Available\n\n> **High-precision account purification engine. Fleet-wide security infrastructure.**\n\n---\n\n### What's New in v1.0.110\n- Preserve prior Spam/Removed queue attribution during temp_remove_waiting, update temp-removed prior items with [CHECK COMPLETE] on recovery, add 350ms settle delay before addRemovalNote on prior-removed transitions, and tighten removal-reason cache TTL to 24h.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Security\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/suspended-remove)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/suspended-remove)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Suspended Remove** and click **Update** (or verify it displays `v1.0.110`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
+  "notes": "- Option A concise queue attribution: shorten Removal Reason titles to <= 26 chars (Suspended Remove (Spam)/(Filter)/(AutoMod)/(Mod/App)/(Wait)/(Done)) with v2 cache keys, shorten default final/waiting notes with legacy-default normalization, compact [Orig: ...] source labels, and word-boundary clampModNote.",
+  "postTitle": "[App Update] Suspended Remove v1.0.111 Released",
+  "postBody": "# Suspended Remove v1.0.111 is Now Available\n\n> **High-precision account purification engine. Fleet-wide security infrastructure.**\n\n---\n\n### What's New in v1.0.111\n- Option A concise queue attribution: shorten Removal Reason titles to <= 26 chars (Suspended Remove (Spam)/(Filter)/(AutoMod)/(Mod/App)/(Wait)/(Done)) with v2 cache keys, shorten default final/waiting notes with legacy-default normalization, compact [Orig: ...] source labels, and word-boundary clampModNote.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Security\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/suspended-remove)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/suspended-remove)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Suspended Remove** and click **Update** (or verify it displays `v1.0.111`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
   "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/suspended-remove",
   "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/suspended-remove-flowchart.png",
   "directoryUrl": "https://developers.reddit.com/apps/suspended-remove",
-  "generatedAt": "2026-12-14T18:33:20.692Z"
+  "generatedAt": "2026-12-15T08:06:16.983Z"
 }
