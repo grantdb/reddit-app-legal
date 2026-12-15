@@ -3,7 +3,7 @@
 # DomainGuard
 
 Category: Security  
-Version: v0.0.180  
+Version: v0.0.181  
 Visibility: Unlisted  
 Summary: Professional URL and domain moderation engine with singleton architecture and hardened API gates.
 
@@ -62,14 +62,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.181 — 2026-12-15
+- Skip ModNote and user Modmail calls for [deleted]/[removed]/unavailable authors and silently ignore missing-user gRPC errors for suspended accounts across all engine paths.
+
 0.0.180 — 2026-12-15
 - Support bare web domains without http/https/www (e.g. discord.com, play.google.com) in Allowlist & Required Link extraction via isSafeBareDomain while still rejecting filenames, emails, and Android reverse-DNS package IDs.
 
 0.0.179 — 2026-12-15
 - Fix controlled input stripping newlines/commas in RuleEditor (Domains, Required Domains, and Exempt Post Flairs) using raw local text state + clean README footer.
-
-0.0.178 — 2026-12-14
-- Add Required Link enforcement on allowlist rules (requireLink, optional requiredDomains override, exemptFlairs, missingLinkReason/Template) checking all post types (link/text/image/video/gallery) on submissions while enforcing non-whitelisted links on both posts and comments, with edit-recheck recovery, Needs Review badges, and Test Console support.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/domain-guard/TERMS.md)
