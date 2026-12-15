@@ -91,7 +91,7 @@
   },
   "domain-guard": {
     "name": "DomainGuard",
-    "version": "0.0.177",
+    "version": "0.0.178",
     "visibility": "unlisted"
   },
   "user-guard": {

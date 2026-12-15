@@ -3,7 +3,7 @@
 # DomainGuard
 
 Category: Security  
-Version: v0.0.178  
+Version: v0.0.179  
 Visibility: Unlisted  
 Summary: Professional URL and domain moderation engine with singleton architecture and hardened API gates.
 
@@ -62,14 +62,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.179 — 2026-12-15
+- Fix controlled input stripping newlines/commas in RuleEditor (Domains, Required Domains, and Exempt Post Flairs) using raw local text state + clean README footer.
+
 0.0.178 — 2026-12-14
 - Add Required Link enforcement on allowlist rules (requireLink, optional requiredDomains override, exemptFlairs, missingLinkReason/Template) checking all post types (link/text/image/video/gallery) on submissions while enforcing non-whitelisted links on both posts and comments, with edit-recheck recovery, Needs Review badges, and Test Console support.
 
 0.0.177 — 2026-12-14
 - Audit fixes & upgrades: add configurable delayed post check (postCheckDelaySeconds + delayedPostCheckJob) so AutoMod/companion bots run first, add hour-level grace period (filterExpirationHours 1h-48h / 2-day max with 2h/4h/6h/12h/1d/2d presets), upgrade Status Overview & Feed Card with live operational telemetry and last-recheck summary, remove wildcard postMessage('*') exitExpandedModeDirect(), hydrate Post/Comment before addRemovalNote/report + attach removal notes on manual/expired removals + clamp modNotes <= 99 chars, retry reddit.approve() on transient 500 without evicting queue on failure, switch modmailEnabled from sendPrivateMessage to subreddit modmail, bound runScheduledRecheck to 20s + skip self-authored approvelink, replace native alert() with in-app toasts, lazy-load secondary tabs, target node22+treeShaking, and clean up GuardHub/terminology/README drift.
-
-0.0.176 — 2026-12-04
-- Queue Attribution Standard: attach visible DomainGuard removal notes (addRemovalNote) and attributed filter/report reasons on all moderation actions
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/domain-guard/TERMS.md)

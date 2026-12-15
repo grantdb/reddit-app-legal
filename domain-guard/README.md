@@ -79,4 +79,4 @@ DomainGuard inspects links and domain mentions across submissions and comments, 
 - [Privacy Policy](https://github.com/grantdb/reddit-app-legal/blob/main/domain-guard/PRIVACY.md)
 
 ---
-*Built for Reddit's moderator community. Part of the GuardHub family.*
+*Built for Reddit's moderator community.*
