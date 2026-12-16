@@ -3,7 +3,7 @@
 # Gate Defender
 
 Category: Interactive  
-Version: v0.0.110  
+Version: v0.0.111  
 Visibility: Unlisted  
 Summary: Arcade survival shooter for Stargate SG-1 fans. Defend the SGC wormhole from waves of Goa'uld invaders, fortify Ancient ruins, and compete on the global SGC Operatives leaderboard.
 
@@ -54,14 +54,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.111 — 2026-12-16
+- Remove wildcard postMessage('*') exitExpandedModeDirect() and popstate listener, set overflow: hidden inline on splash.html, and bump canvas HUD text and topbar buttons to >= 12px.
+
 0.0.110 — 2026-12-16
 - Remove wildcard postMessage('*') exitExpandedModeDirect() and popstate listener, set overflow: hidden inline on splash.html, and bump canvas HUD text and topbar buttons to >= 12px.
 
 0.0.109 — 2026-12-16
 - Remove wildcard postMessage('*') exitExpandedModeDirect() and popstate listener, set overflow: hidden inline on splash.html, and bump canvas HUD text and topbar buttons to >= 12px.
-
-0.0.108 — 2026-12-14
-- Address Devvit review findings: remove wildcard postMessage('*') fallback exitExpandedModeDirect() and popstate listener (rely solely on official exitExpandedMode), set overflow: hidden inline on webviews/splash.html, and bump canvas HUD text (mini gauges & status line) and topbar buttons to >= 12px.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/gate-defender/TERMS.md)

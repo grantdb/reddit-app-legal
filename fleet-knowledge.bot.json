@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T04:26:34.246Z",
+  "generatedAt": "2026-12-16T04:53:37.780Z",
   "subreddit": "grantdb",
   "apps": [
     {
@@ -2804,10 +2804,8 @@
         "customPost": true
       },
       "triggers": [],
-      "menuItems": [
-        "Run Subreddit Setup Audit"
-      ],
-      "settingsCount": 3,
+      "menuItems": [],
+      "settingsCount": 0,
       "links": {
         "readme": "https://www.reddit.com/r/grantdb/wiki/sub-setup",
         "wiki": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/sub-setup",
@@ -3220,9 +3218,9 @@
         "observability"
       ],
       "setupSteps": [
-        "Update `permissions.http.domains` in `apps/logscan/devvit.json` to your exact Logscan collector hostname (no wildcards, protocols, or paths).",
-        "Configure the developer-managed App-scoped settings (`logscan_endpoint` and secret `logscan_api_key`) via the Devvit CLI.",
-        "Install the app on a test subreddit and run the moderator menu item Logscan: Run Diagnostic Sample Events to verify end-to-end delivery."
+        "Add Logscan to your subreddit from the Reddit App Directory.",
+        "Open Mod Tools > Installed Apps > Logscan to adjust Enable Logscan Structured Reporting, Logscan Minimum Log Level, or sample rates (developer-managed collector credentials are configured separately via the Devvit CLI).",
+        "Open your subreddit menu (`...`) and select Logscan: Run Diagnostic Sample Events to verify end-to-end delivery."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -3423,9 +3421,9 @@
         "subsignals"
       ],
       "setupSteps": [
-        "Install: Add Sub Signals to your subreddit from the Reddit Developer Portal.",
-        "Open Dashboard: Select Open Sub Signals from the subreddit moderator menu to create or open the dashboard post.",
-        "Capture Initial Snapshot: Open Status and click Sync Now to populate your initial metrics immediately, then let the hourly UTC collectors build 7-day and 30-day history automatically."
+        "Add Sub Signals to your subreddit from the Reddit App Directory.",
+        "Open your subreddit menu (`...`) and select Open Sub Signals to create or open your dashboard post.",
+        "Click Sync Now inside the dashboard to load your first snapshot immediately, then let the hourly collectors build 7-day and 30-day history automatically."
       ],
       "commonIssues": [],
       "troubleshooting": {
