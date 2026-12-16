@@ -3,7 +3,7 @@
 # Mod Dispatch
 
 Category: Moderation  
-Version: v0.0.8  
+Version: v0.0.9  
 Visibility: Unlisted  
 Summary: Mod Dispatch adds shared ownership, live coordination, suggestions, and handoffs to the Reddit mod queue.
 
@@ -50,22 +50,22 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 ## Setup and Usage
 - Add Mod Dispatch to your subreddit from the Reddit App Directory.
 - Open your subreddit menu (`...`) and select Mod Dispatch: Dashboard.
-- Customize your preferences in the dashboard Settings tab.
-- Open any post or comment menu (`...`) and select Mod Dispatch.
+- Open the dashboard Settings tab to configure your claim timeout, senior moderators, retention period, and optional webhook alerts.
+- Open any post or comment menu (`...`) and select Mod Dispatch to start coordinating cases.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.9 — 2026-12-16
+- Standard fleet synchronization and maintenance.
+
 0.0.6 — 2026-11-16
 - Replace unsupported Redis Set/List calls with Sorted Sets, add scheduler crons, fix ModAction IDs, filter queue leaks, add Slack alerts, and align README
 
 0.0.5 — 2026-11-13
 - Merge 16 post/comment menu triggers into unified Mod Dispatch menu, implement all /internal/form/* handlers with Form specs, and add live getModQueue() sync
-
-0.0.4 — 2026-11-13
-- Security & efficiency hardening: fail-closed moderator auth, webhook SSRF/masking/senior-mod guard, redis.mGet batching, atomic forceSetLock override, realtime broadcasts, and README standardization.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/moddispatch/TERMS.md)

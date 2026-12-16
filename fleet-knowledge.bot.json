@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T03:59:15.235Z",
+  "generatedAt": "2026-12-16T04:26:34.246Z",
   "subreddit": "grantdb",
   "apps": [
     {
@@ -2660,9 +2660,9 @@
         "wiki sync bot"
       ],
       "setupSteps": [
-        "Install: Add WikiSync Bot to your subreddit.",
-        "Configure: Open Mod Tools > App Settings > WikiSync Bot to toggle `enable_release_announcements`.",
-        "Trigger Operations: Open the subreddit `...` menu, select WikiSync Bot, and run incremental sync, single-app sync, force sync, `bot_knowledge` sync, or manual release broadcast."
+        "Add WikiSync Bot to your subreddit from the Reddit App Directory.",
+        "Open Mod Tools > Installed Apps > WikiSync Bot to toggle Enable App Release Announcements (enabled by default).",
+        "Open your subreddit menu (`...`) and select WikiSync Bot whenever you want to run an on-demand sync, update a single app page, lock `bot_knowledge` to moderators, or broadcast a release announcement."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -2841,9 +2841,9 @@
         "ultimate wwe"
       ],
       "setupSteps": [
-        "Install: Add Ultimate WWE Hub to your subreddit via the Reddit Developer portal.",
-        "Launch Anchor Hub: From your subreddit menu (`...`), select Create WWE Belts & Stats Hub Post and pin it as a community anchor.",
-        "Deploy Live Megathread: On broadcast night, select Create Monday Night Raw Live Megathread or Create Friday Night SmackDown Live Megathread, then run the show from the Moderator Console."
+        "Add Ultimate WWE Hub to your subreddit from the Reddit App Directory.",
+        "Open your subreddit menu (`...`) and select Create WWE Belts & Stats Hub Post, then pin it as your community anchor.",
+        "On show night, select Create Monday Night Raw Live Megathread or Create Friday Night SmackDown Live Megathread and manage the broadcast from Moderator Controls."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -3163,8 +3163,8 @@
       "setupSteps": [
         "Add Mod Dispatch to your subreddit from the Reddit App Directory.",
         "Open your subreddit menu (`...`) and select Mod Dispatch: Dashboard.",
-        "Customize your preferences in the dashboard Settings tab.",
-        "Open any post or comment menu (`...`) and select Mod Dispatch."
+        "Open the dashboard Settings tab to configure your claim timeout, senior moderators, retention period, and optional webhook alerts.",
+        "Open any post or comment menu (`...`) and select Mod Dispatch to start coordinating cases."
       ],
       "commonIssues": [],
       "troubleshooting": {

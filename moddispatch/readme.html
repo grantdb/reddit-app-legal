@@ -1,34 +1,62 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/moddispatch">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
 <h1>Mod Dispatch</h1>
-<blockquote><p><strong>Mod Dispatch adds shared ownership, live coordination, suggestions, and handoffs to the Reddit mod queue.</strong></p></blockquote>
-<h2>What It Includes</h2>
+<blockquote><p>Mod Dispatch adds shared ownership, live coordination, suggestions, and handoffs to the Reddit mod queue.</p></blockquote>
+<p>Mod Dispatch helps moderator teams coordinate who is handling each reported post or comment so teammates never duplicate work or step on each other's actions. Everything works through native Reddit post/comment menus and a moderator-only coordination dashboard.</p>
+<hr>
+<h2>At a Glance</h2>
 <ul>
-<li><strong>Interactive Post</strong>: Shows a compact Feed Card in your subreddit with an Expanded Full View.</li>
-<li><strong>Mod Dispatch: Dashboard</strong> (Subreddit menu, moderators only) — Open the interactive moderation coordination center.</li>
-<li><strong>Mod Dispatch</strong> (Post & Comment menus, moderators only) — Claim, note, suggest, hand off, escalate, or inspect case status.</li>
-<li><strong>Automatic</strong>: Stays in sync when moderators approve, remove, or act on items.</li>
-<li><strong>Background Maintenance</strong>: Stale Claim Sweeper (every 5 minutes), Stale Case Reminder (every 15 minutes), Escalation Followup (every 30 minutes), Presence Cleanup (every 5 minutes), Data Retention Cleanup (daily at 03:00 UTC).</li>
-<li><strong>Settings</strong>: Configured inside the <strong>Mod Dispatch</strong> dashboard's Settings tab (saved per subreddit).</li>
+<li><strong>Interactive Coordination Post</strong>: Displays a compact Feed Card with live queue counts and active team coverage, expanding into a Full View dashboard with Queue Overview, My Work, Batch Operations, Team Workload, Activity Stream, and Settings tabs.</li>
+<li><strong>Native Post & Comment Menu</strong>: Select <strong>Mod Dispatch</strong> from any post or comment menu (<code>...</code>) to claim an item, release a claim, add a shared moderator note, suggest a case to a teammate, hand off ownership, escalate to senior mods, mark resolved, or check case status.</li>
+<li><strong>Automatic Native Action Sync</strong>: Listens to subreddit moderator actions (<code>onModAction</code>) and automatically releases claims and reconciles cases when a moderator approves, removes, spams, or bans natively on Reddit.</li>
+<li><strong>Automated Background Maintenance</strong>: Runs scheduled sweeps for stale claims (every 5 minutes), stale case reminders (every 15 minutes), escalation follow-ups (every 30 minutes), presence cleanup (every 5 minutes), and case data retention cleanup (daily at 03:00 UTC).</li>
+<li><strong>Dashboard Settings</strong>: Configure claim inactivity timeouts (<code>10</code>, <code>15</code>, <code>30</code>, or <code>60</code> minutes), terminal actions, case grouping, senior moderator overrides, retention periods (<code>14</code>–<code>90</code> days), and optional Discord/Slack alerts inside the <strong>Settings</strong> tab.</li>
 </ul>
+<hr>
+<h2>How It Works</h2>
+<h3>1. Open the Coordination Dashboard</h3>
+<ul>
+<li>Open your subreddit menu (<code>...</code>) and select <strong>Mod Dispatch: Dashboard</strong> to create or open your subreddit's pinned coordination post.</li>
+<li>Review live unclaimed, active, suggested, escalated, and resolved counts on the Feed Card, or click <strong>Full Dashboard</strong> for the expanded view.</li>
+</ul>
+<h3>2. Claim & Coordinate Items Natively</h3>
+<ul>
+<li>On any post or comment, open the overflow menu (<code>...</code>) and select <strong>Mod Dispatch</strong>.</li>
+<li>Claim the item so teammates see you are reviewing it, attach moderator-only notes, suggest it to another moderator, hand off ownership at shift change, or escalate it to senior moderators.</li>
+</ul>
+<h3>3. Batch Actions & Shift Handoffs</h3>
+<ul>
+<li>Use <strong>Batch Operations</strong> in the expanded dashboard to claim, release, suggest, hand off, note, escalate, or resolve up to 50 items at once with automatic conflict checks.</li>
+<li>Use <strong>Start Shift Handoff</strong> under <strong>Team Workload</strong> to transfer your active claims to an incoming moderator without losing history.</li>
+</ul>
+<h3>4. Stay Synced Automatically</h3>
+<ul>
+<li>When a moderator takes a terminal action natively on Reddit, Mod Dispatch reconciles the case and releases the claim automatically (uncertain matches are flagged under <strong>Needs Review</strong>).</li>
+<li>Expired claims return to the queue automatically so nothing sits locked indefinitely.</li>
+</ul>
+<hr>
 <h2>Quick Setup</h2>
 <ol>
 <li>Add <strong>Mod Dispatch</strong> to your subreddit from the Reddit App Directory.</li>
 <li>Open your subreddit menu (<code>...</code>) and select <strong>Mod Dispatch: Dashboard</strong>.</li>
-<li>Customize your preferences in the dashboard <strong>Settings</strong> tab.</li>
-<li>Open any post or comment menu (<code>...</code>) and select <strong>Mod Dispatch</strong>.</li>
+<li>Open the dashboard <strong>Settings</strong> tab to configure your claim timeout, senior moderators, retention period, and optional webhook alerts.</li>
+<li>Open any post or comment menu (<code>...</code>) and select <strong>Mod Dispatch</strong> to start coordinating cases.</li>
 </ol>
+<hr>
 <h2>Fetch Domains</h2>
 <ul>
-<li><code>discord.com</code> — Optional moderator alerts sent to a Discord webhook.</li>
-<li><code>hooks.slack.com</code> — Optional moderator alerts sent to a Slack webhook.</li>
+<li><code>discord.com</code> — Optional senior-mod-configured Discord webhook for structured operational alerts (no private moderator notes or Reddit user content are sent externally).</li>
+<li><code>hooks.slack.com</code> — Optional senior-mod-configured Slack webhook for structured operational alerts (no private moderator notes or Reddit user content are sent externally).</li>
 </ul>
+<hr>
 <h2>Support</h2>
-<p>Need help, found a bug, or have a feature request? Post in <strong><a href="https://www.reddit.com/r/grantdb">r/grantdb</a></strong> with the app name (<code>moddispatch</code>), what you expected, what happened, and any error details or screenshots.</p>
+<p>Need help, found a bug, or have a feature request? Post in <a href="https://www.reddit.com/r/grantdb">r/grantdb</a> with the app name (<code>moddispatch</code>), what you expected, what happened, and any error details or screenshots.</p>
+<hr>
 <h2>Documentation</h2>
 <ul>
 <li><a href="https://www.reddit.com/r/grantdb/wiki/moddispatch/">Full User Guide</a></li>
 <li><a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/moddispatch/">Technical Reference & Settings Spec</a></li>
 </ul>
+<hr>
 <h2>Legal</h2>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/moddispatch/TERMS.md">Terms of Service</a></li>

@@ -2,7 +2,7 @@
 <h1>Mod Dispatch</h1>
 
 <p>Category: Moderation<br>
-Version: v0.0.8<br>
+Version: v0.0.9<br>
 Visibility: Unlisted<br>
 Summary: Mod Dispatch adds shared ownership, live coordination, suggestions, and handoffs to the Reddit mod queue.</p>
 
@@ -54,8 +54,8 @@ Summary: Mod Dispatch adds shared ownership, live coordination, suggestions, and
 <ul>
 <li>Add Mod Dispatch to your subreddit from the Reddit App Directory.</li>
 <li>Open your subreddit menu (`...`) and select Mod Dispatch: Dashboard.</li>
-<li>Customize your preferences in the dashboard Settings tab.</li>
-<li>Open any post or comment menu (`...`) and select Mod Dispatch.</li>
+<li>Open the dashboard Settings tab to configure your claim timeout, senior moderators, retention period, and optional webhook alerts.</li>
+<li>Open any post or comment menu (`...`) and select Mod Dispatch to start coordinating cases.</li>
 </ul>
 
 <h2>Troubleshooting</h2>
@@ -65,12 +65,12 @@ Summary: Mod Dispatch adds shared ownership, live coordination, suggestions, and
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.9 — 2026-12-16<br>
+Standard fleet synchronization and maintenance.</p>
 <p>0.0.6 — 2026-11-16<br>
 Replace unsupported Redis Set/List calls with Sorted Sets, add scheduler crons, fix ModAction IDs, filter queue leaks, add Slack alerts, and align README</p>
 <p>0.0.5 — 2026-11-13<br>
 Merge 16 post/comment menu triggers into unified Mod Dispatch menu, implement all /internal/form/* handlers with Form specs, and add live getModQueue() sync</p>
-<p>0.0.4 — 2026-11-13<br>
-Security & efficiency hardening: fail-closed moderator auth, webhook SSRF/masking/senior-mod guard, redis.mGet batching, atomic forceSetLock override, realtime broadcasts, and README standardization.</p>
 
 <h2>Links</h2>
 <ul>
