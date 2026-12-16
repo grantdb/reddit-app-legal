@@ -1,27 +1,56 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/logscan">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
 <h1>Logscan</h1>
-<blockquote><p><strong>Structured, cross-subreddit operational log buffering, redaction, and scheduled telemetry reporting to a central Logscan collector.</strong></p></blockquote>
-<h2>What It Includes</h2>
+<blockquote><p>Structured, redacted operational log buffering and scheduled telemetry reporting to a central Logscan collector.</p></blockquote>
+<p>Logscan buffers redacted operational errors, scheduler lifecycle events, and warnings inside each subreddit installation and flushes them in batches to a central Logscan collector so recurring failures across installations can be grouped and diagnosed quickly — without ever transmitting Reddit user content or personal information.</p>
+<hr>
+<h2>At a Glance</h2>
 <ul>
-<li><strong>Logscan: Run Diagnostic Sample Events</strong> (Subreddit menu, moderators only)</li>
-<li><strong>Logscan: Flush Queue Now</strong> (Subreddit menu, moderators only)</li>
+<li><strong>Client-Side Redaction & Local Buffering</strong>: Filters context fields through a strict allowlist, strips tokens/keys/PII, caps stack traces at 20 lines, and buffers events in priority-aware installation storage so critical errors are preserved first.</li>
+<li><strong>Scheduled Batch Delivery</strong>: Runs 3 recurring background jobs — a 1-minute queue flush (up to 50 events per batch), a 15-minute rollup, and a daily 03:00 UTC cleanup — with a single bounded HTTPS fallback if local storage fails.</li>
+<li><strong>Hidden Developer Credentials & Mod Controls</strong>: Keeps the collector endpoint URL and secret API key in developer-managed App settings (invisible to subreddit moderators), while giving moderators simple installation toggles for enabling reporting, minimum log level, and sample rates.</li>
+<li><strong>Diagnostic Menu Action</strong>: Includes a moderator menu item (<strong>Logscan: Run Diagnostic Sample Events</strong>) to test end-to-end event delivery on demand.</li>
 </ul>
+<hr>
+<h2>How It Works</h2>
+<h3>1. Redact & Buffer Locally</h3>
+<ul>
+<li>Application handlers log structured operational events with a correlation ID, allowlisted technical context, redacted strings, and capped stack traces.</li>
+<li>Events are queued locally in priority order so lower-severity entries are evicted first if the buffer fills up.</li>
+</ul>
+<h3>2. Flush Batches on Schedule</h3>
+<ul>
+<li>Every minute, the background flush job drains up to 50 buffered events and sends them over HTTPS to the configured Logscan collector.</li>
+<li>If delivery fails, events stay queued for the next tick without recursive error loops.</li>
+</ul>
+<h3>3. Group Incidents Across Subreddits</h3>
+<ul>
+<li>The central collector deduplicates batches and groups matching app error signatures across installations into actionable incident reports.</li>
+</ul>
+<hr>
 <h2>Quick Setup</h2>
 <ol>
 <li>Add <strong>Logscan</strong> to your subreddit from the Reddit App Directory.</li>
-<li>Open your subreddit menu (<code>...</code>) and select <strong>Logscan: Run Diagnostic Sample Events</strong>.</li>
+<li>Open <strong>Mod Tools > Installed Apps > Logscan</strong> to adjust <strong>Enable Logscan Structured Reporting</strong>, <strong>Logscan Minimum Log Level</strong>, or sample rates (developer-managed collector credentials are configured separately via the Devvit CLI).</li>
+<li>Open your subreddit menu (<code>...</code>) and select <strong>Logscan: Run Diagnostic Sample Events</strong> to verify end-to-end delivery.</li>
 </ol>
+<hr>
 <h2>Fetch Domains</h2>
 <ul>
-<li><code>zboivpuygpsapoejfbpf.supabase.co</code> — Allowed external connection for this app.</li>
+<li><code>zboivpuygpsapoejfbpf.supabase.co</code> — Dedicated Supabase project hosting the central Logscan ingest endpoint (<code>POST /functions/v1/logscan-ingest/v1/events/batch</code>).</li>
+<li><strong>Why external storage is required</strong>: Per-installation Devvit storage is isolated per subreddit and cannot correlate recurring app failures across multiple communities.</li>
+<li><strong>Data sent</strong>: Strictly allowlist-filtered, redacted operational telemetry only (app name, version, subreddit name, severity level, error code, component, and stack traces capped at 20 lines). No Reddit user posts, comments, private messages, PII, or credentials are transmitted.</li>
+<li><strong>Security</strong>: Outbound requests use HTTPS only and authenticate with a developer-managed, App-scoped secret API key.</li>
 </ul>
+<hr>
 <h2>Support</h2>
-<p>Need help, found a bug, or have a feature request? Post in <strong><a href="https://www.reddit.com/r/grantdb">r/grantdb</a></strong> with the app name (<code>logscan</code>), what you expected, what happened, and any error details or screenshots.</p>
+<p>Need help, found a bug, or have a feature request? Post in <a href="https://www.reddit.com/r/grantdb">r/grantdb</a> with the app name (<code>logscan</code>), what you expected, what happened, and any error details or screenshots.</p>
+<hr>
 <h2>Documentation</h2>
 <ul>
 <li><a href="https://www.reddit.com/r/grantdb/wiki/logscan/">Full User Guide</a></li>
 <li><a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/logscan/">Technical Reference & Settings Spec</a></li>
 </ul>
+<hr>
 <h2>Legal</h2>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/logscan/TERMS.md">Terms of Service</a></li>

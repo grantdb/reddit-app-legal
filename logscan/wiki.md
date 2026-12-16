@@ -3,7 +3,7 @@
 # Logscan
 
 Category: Observability  
-Version: v0.0.6  
+Version: v0.0.7  
 Visibility: Unlisted  
 Summary: Structured, cross-subreddit operational log buffering, redaction, and scheduled telemetry reporting to a central Logscan collector.
 
@@ -49,25 +49,26 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 
 - Key-Value Strings (deduplication & cooldown markers)
 - Hashes (structured records & alias indices)
-- Key patterns: logscan:scheduler:job_ids, logscan:rollup:error_count, logscan:queue:v1, node:fs, node:path
+- Key patterns: logscan:scheduler:job_ids, logscan:rollup:error_count, logscan:queue:v1, node:fs, node:url
 
 ## Setup and Usage
 - Add Logscan to your subreddit from the Reddit App Directory.
-- Open your subreddit menu (`...`) and select Logscan: Run Diagnostic Sample Events.
+- Open Mod Tools > Installed Apps > Logscan to adjust Enable Logscan Structured Reporting, Logscan Minimum Log Level, or sample rates (developer-managed collector credentials are configured separately via the Devvit CLI).
+- Open your subreddit menu (`...`) and select Logscan: Run Diagnostic Sample Events to verify end-to-end delivery.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.7 — 2026-12-16
+- Standard fleet synchronization and maintenance.
+
 0.0.6 — 2026-11-24
 - Fix 404 Terms of Service and Privacy Policy links in README.md to point to reddit-app-legal GitHub URLs
 
 0.0.4 — 2026-11-24
 - Standard fleet synchronization and maintenance.
-
-0.0.3 — 2026-11-22
-- Initial Logscan reference Devvit app demonstrating @devvit-fleet/logscan-sdk integration, Redis buffering, and scheduled flushing
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/logscan/TERMS.md)
