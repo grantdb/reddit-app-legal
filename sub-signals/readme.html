@@ -1,26 +1,53 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/sub-signals">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
 <h1>Sub Signals</h1>
-<blockquote><p><strong>Sub Signals is a moderator dashboard custom post for monitoring subreddit moderation activity.</strong></p></blockquote>
-<h2>What It Includes</h2>
+<blockquote><p>A strictly read-only moderator analytics dashboard for tracking moderation activity, queue health, content trends, and contributor insights inside Reddit.</p></blockquote>
+<p>Sub Signals gives subreddit moderation teams a fast analytics workspace inside a custom post. It combines live moderation logs with automated hourly snapshots so moderators can review 24-hour, 7-day, and 30-day trends without ever modifying posts, comments, or user states.</p>
+<hr>
+<h2>At a Glance</h2>
 <ul>
-<li><strong>Interactive Post</strong>: Runs directly inside a custom post in your subreddit.</li>
-<li><strong>Open Sub Signals</strong> (Subreddit menu, moderators only) — Create or open the Sub Signals moderator dashboard post.</li>
-<li><strong>Automatic</strong>: Cleans up tracking when a post is deleted.</li>
-<li><strong>Automatic</strong>: Checks new comments automatically when they are submitted.</li>
-<li><strong>Background Maintenance</strong>: Hourly Mod Snapshot (on a recurring schedule), Hourly Content Snapshot (on a recurring schedule), Daily Rollup (daily at 00:20 UTC), Daily Cleanup (daily at 00:40 UTC).</li>
+<li><strong>Strictly Read-Only & Moderator-Gated</strong>: Never removes, approves, locks, bans, or changes any post, comment, or user. All dashboard data is restricted to subreddit moderators — non-moderators cannot access metrics.</li>
+<li><strong>24h / 7d / 30d Overview & Queue Health</strong>: Track mod actions, removals, approvals, bans, active moderators vs. team size, human vs. AutoMod/bot split, subscriber and online trends, 4-queue backlog counts (Needs Review, Reported, Unmoderated, Spam), queue wait-time age buckets, and read-only Modmail counts.</li>
+<li><strong>Automated Hourly Snapshots & Manual Sync</strong>: Hourly collectors, daily rollups, passive comment counters, and a <strong>Sync Now</strong> button (5-minute cooldown) keep metrics fresh inside Reddit with zero external API calls.</li>
+<li><strong>Content & Contributor Insights</strong>: View post type and flair engagement, removal rates, posting volume by day of week and hour, top linked domains, top removal reasons, Top Posts, Top Posters, Top Commenters, Most Moderated Users, and the Moderator Leaderboard — plus a <strong>Hide Bots</strong> toggle and Light/Dark theme switcher.</li>
 </ul>
+<hr>
+<h2>How It Works</h2>
+<h3>1. Open the Dashboard Post</h3>
+<ul>
+<li>Open your subreddit menu (<code>...</code>) and select <strong>Open Sub Signals</strong>.</li>
+<li>Reopens your subreddit's existing dashboard post or creates a new custom post if one does not exist yet.</li>
+</ul>
+<h3>2. Collect Signals Automatically</h3>
+<ul>
+<li>Hourly background snapshots gather recent moderation log activity, queue backlog counts, recent posts, and community stats, while passive triggers track daily comment counts and scrub deleted posts from cached top-post lists.</li>
+<li>Daily maintenance builds compact 90-day rollups and prunes older raw daily snapshots automatically.</li>
+</ul>
+<h3>3. Protect Moderator Data</h3>
+<ul>
+<li>Every dashboard data request verifies moderator permissions on Reddit's servers before returning any metrics.</li>
+</ul>
+<h3>4. Review Trends in Feed Card or Full View</h3>
+<ul>
+<li>Check key numbers at a glance on the compact Feed Card (mod actions, Needs Review backlog, subscribers/online, active moderators, and human vs. bot split).</li>
+<li>Click <strong>Open Full Dashboard</strong> (or any quick-jump tab) to explore <strong>Overview</strong>, searchable <strong>Mod Actions</strong>, <strong>Content</strong>, and <strong>Users</strong> views on desktop or mobile.</li>
+</ul>
+<hr>
 <h2>Quick Setup</h2>
 <ol>
 <li>Add <strong>Sub Signals</strong> to your subreddit from the Reddit App Directory.</li>
-<li>Open your subreddit menu (<code>...</code>) and select <strong>Open Sub Signals</strong>.</li>
+<li>Open your subreddit menu (<code>...</code>) and select <strong>Open Sub Signals</strong> to create or open your dashboard post.</li>
+<li>Click <strong>Sync Now</strong> inside the dashboard to load your first snapshot immediately, then let the hourly collectors build 7-day and 30-day history automatically.</li>
 </ol>
+<hr>
 <h2>Support</h2>
-<p>Need help, found a bug, or have a feature request? Post in <strong><a href="https://www.reddit.com/r/grantdb">r/grantdb</a></strong> with the app name (<code>sub-signals</code>), what you expected, what happened, and any error details or screenshots.</p>
+<p>Need help, found a bug, or have a feature request? Post in <a href="https://www.reddit.com/r/grantdb">r/grantdb</a> with the app name (<code>sub-signals</code>), what you expected, what happened, and any error details or screenshots.</p>
+<hr>
 <h2>Documentation</h2>
 <ul>
 <li><a href="https://www.reddit.com/r/grantdb/wiki/sub-signals/">Full User Guide</a></li>
 <li><a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/sub-signals/">Technical Reference & Settings Spec</a></li>
 </ul>
+<hr>
 <h2>Legal</h2>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/sub-signals/TERMS.md">Terms of Service</a></li>

@@ -3,7 +3,7 @@
 # Sub Signals
 
 Category: Moderation  
-Version: v0.0.5  
+Version: v0.0.6  
 Visibility: Public  
 Summary: Strictly read-only moderator analytics dashboard tracking live moderation activity, queue health, content trends, and contributor insights.
 
@@ -51,21 +51,22 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 
 ## Setup and Usage
 - Add Sub Signals to your subreddit from the Reddit App Directory.
-- Open your subreddit menu (`...`) and select Open Sub Signals.
+- Open your subreddit menu (`...`) and select Open Sub Signals to create or open your dashboard post.
+- Click Sync Now inside the dashboard to load your first snapshot immediately, then let the hourly collectors build 7-day and 30-day history automatically.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.6 — 2026-12-16
+- Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.
+
 0.0.5 — 2026-12-13
 - Phase 1 zero-scroll Inline Feed Card (eliminates clipped inline view) + openSafePermalink user profile links; Option A Community Pulse (subscribers/growth, online/peak, mod team participation, banned/muted); Option B 4-queue health (Needs Review, Reported, Unmoderated, Spam), SLA age buckets (24h), and read-only Modmail counts; Option C Human vs. AutoMod/Bot split, daily Removals vs. Approvals trend, 24h Mod Coverage vs. Posting Hours overlay, Mon-Sun day-of-week volume, post removal rate, and avg score/comments by post type and flair.
 
 0.0.4 — 2026-12-13
 - Phase 4A hardening: daily-partitioned seen-ID Redis hashes, onPostDelete Top Posts scrubbing, onAppInstall/onAppUpgrade bootstrap, zero-PII cron logs, 90s fail-closed mod auth cache, and React.lazy tab code-splitting with ErrorBoundary.
-
-0.0.3 — 2026-12-11
-- Update README.md to exact fleet standard template (Support blockquote and Legal links pointing to https://github.com/grantdb/reddit-app-legal/blob/main/sub-signals/TERMS.md and PRIVACY.md).
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/sub-signals/TERMS.md)
