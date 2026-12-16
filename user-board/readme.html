@@ -1,53 +1,27 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/user-board">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
 <h1>User Board</h1>
-<blockquote><p><strong>Gamify community engagement and showcase your top contributors in a live, quality-driven leaderboard with a Top-3 podium, search, and moderator tuning console.</strong></p></blockquote>
-<p>User Board recognizes and rewards your most valuable community members. Calculating participation scores based on community reception (post upvotes, comment upvotes, post discussions, and replies) rather than raw post volume, it renders an interactive Top-3 podium and contributor leaderboard directly inside your subreddit feed, with an Expanded Dashboard for full standings, live username search, and moderator controls.</p>
-<hr>
-<h2>At a Glance</h2>
+<blockquote><p><strong>Interactive subreddit contributor leaderboard and gamification dashboard.</strong></p></blockquote>
+<h2>What It Includes</h2>
 <ul>
-<li><strong>Top-3 Podium & Zero-Scroll Inline Board</strong>: Showcases <code>#1 Gold</code>, <code>#2 Silver</code>, and <code>#3 Bronze</code> contributors above compact ranked rows with relative score bars, trend pills, and clean pagination.</li>
-<li><strong>Engagement-first scoring</strong>: Rewards positive community reception (post upvotes, comment upvotes, discussion sparked, and replies received) while clamping downvoted posts to zero.</li>
-<li><strong>Expanded Dashboard & Live Search</strong>: Anyone can open <strong>Full Board</strong> to browse 7D/30D/90D standings, filter by username, sort by Type, Level, or Trends, and inspect per-user metric drawers with direct profile links.</li>
-<li><strong>1-Click Scoring Presets & Custom Weights</strong>: Moderators can choose *Balanced*, *Quality-First*, *Discussion-Focused*, or *Consistent Regulars* presets—or fine-tune all 7 weights independently.</li>
-<li><strong>Themes, Accent Colors & Exclusions</strong>: Supports Dark and Light modes, 5 Accent Color presets (Blue, Emerald, Amber, Violet, Crimson), moderator exclusion, and a custom excluded users/bots list.</li>
-<li><strong>Scheduled Background Refresh</strong>: Devvit Web scheduler (<code>recomputeLeaderboardJob</code>) automatically refreshes cached Redis snapshots on your configured interval (1h to 24h).</li>
+<li><strong>Interactive Post</strong>: Shows a compact Feed Card in your subreddit with an Expanded Full View.</li>
+<li><strong>Create Subreddit User Board</strong> (Subreddit menu, moderators only) — Submit a new User Board leaderboard post</li>
+<li><strong>Background Maintenance</strong>: Recompute Leaderboard Job.</li>
 </ul>
-<hr>
-<h2>How It Works: The 4-Step Operational Pipeline</h2>
-<h3>01 · Deploy</h3>
-<blockquote><p><strong>Generate the community leaderboard post</strong></p></blockquote>
-<blockquote><p>- A moderator clicks <strong>Create Subreddit User Board</strong> from Subreddit Mod Tools to publish the interactive custom post (automatically respecting SFW and 18+/NSFW subreddit settings).</p></blockquote>
-<hr>
-<h3>02 · Collect</h3>
-<blockquote><p><strong>Scan recent posts and comment threads</strong></p></blockquote>
-<blockquote><p>- On install, scheduled refresh, or manual recompute, the server scans recent submissions and top comment threads within the active timeframe window while filtering out removed, spam, moderator (optional), and excluded bot accounts.</p></blockquote>
-<hr>
-<h3>03 · Score & Rank</h3>
-<blockquote><p><strong>Calculate weighted engagement standings</strong></p></blockquote>
-<blockquote><p>- Each contributor is scored across post upvotes, comment upvotes, post discussions, replies received, baseline volume, and active days, then assigned a contributor role (*Top Poster*, *Commenter*, *Engager*, *Consistent*, *Rising Star*) and level tier (*Bronze* to *Diamond*).</p></blockquote>
-<hr>
-<h3>04 · Showcase & Tune</h3>
-<blockquote><p><strong>Interactive podium, full board, and moderator console</strong></p></blockquote>
-<blockquote><p>- Visitors browse the Top-3 podium and ranked list directly in the feed or open <strong>Full Board</strong> to search and inspect detailed stats. Moderators click <strong>Settings</strong> to tune weights, apply presets, pick an accent color, or trigger an immediate recount.</p></blockquote>
-<hr>
 <h2>Quick Setup</h2>
 <ol>
-<li><strong>Install</strong>: Add <strong>User Board</strong> to your subreddit through the Reddit App Directory.</li>
-<li><strong>Create Board</strong>: Select <strong>Create Subreddit User Board</strong> from Subreddit Mod Tools.</li>
-<li><strong>Customize (Optional)</strong>: Click <strong>Settings</strong> in the board header to pick a scoring preset, accent color, timeframe, or excluded bots list.</li>
-<li><strong>Pin</strong>: Sticky the generated post to showcase your top community contributors.</li>
+<li>Add <strong>User Board</strong> to your subreddit from the Reddit App Directory.</li>
+<li>Open your subreddit menu (<code>...</code>) and select <strong>Create Subreddit User Board</strong>.</li>
 </ol>
-<hr>
 <h2>Support</h2>
-<blockquote><p><strong>Need Help?</strong> Post in <a href="https://www.reddit.com/r/grantdb">https://www.reddit.com/r/grantdb</a> with the app name, what you expected, what happened, and any error text or screenshots.</p></blockquote>
-<blockquote><p>- <strong>User Guide</strong>: <a href="https://www.reddit.com/r/grantdb/wiki/user-board/">https://www.reddit.com/r/grantdb/wiki/user-board/</a></p></blockquote>
-<blockquote><p>- <strong>Technical Reference</strong>: <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/user-board/">https://www.reddit.com/r/grantdb/wiki/index/all-apps/user-board/</a></p></blockquote>
-<hr>
+<p>Need help, found a bug, or have a feature request? Post in <strong><a href="https://www.reddit.com/r/grantdb">r/grantdb</a></strong> with the app name (<code>user-board</code>), what you expected, what happened, and any error details or screenshots.</p>
+<h2>Documentation</h2>
+<ul>
+<li><a href="https://www.reddit.com/r/grantdb/wiki/user-board/">Full User Guide</a></li>
+<li><a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/user-board/">Technical Reference & Settings Spec</a></li>
+</ul>
 <h2>Legal</h2>
-<p>This application is subject to the following legal agreements:</p>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/user-board/TERMS.md">Terms of Service</a></li>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/user-board/PRIVACY.md">Privacy Policy</a></li>
 </ul>
-<hr>
 <p>*Built for Reddit's moderator community.*</p>

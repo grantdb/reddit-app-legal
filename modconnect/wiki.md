@@ -47,9 +47,9 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key patterns: node:http, node:crypto
 
 ## Setup and Usage
-- Install: Add ModConnect to your subreddit from the Reddit App Directory.
-- Open Dashboard: Launch ModConnect: Moderator Dashboard from your subreddit moderation menu.
-- Publish First Role: Click Create Role, choose a template, configure any eligibility rules and questions, and click Create & Open Role.
+- Add ModConnect to your subreddit from the Reddit App Directory.
+- Open your subreddit menu (`...`) and select ModConnect: Moderator Dashboard.
+- Customize your preferences in the dashboard Settings tab.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.

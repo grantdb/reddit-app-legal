@@ -3,7 +3,7 @@
 # DistroFeed Bot
 
 Category: Automation  
-Version: v0.1.114  
+Version: v0.1.117  
 Visibility: Unlisted  
 Summary: Linux aggregator. Upgraded to Gemini 2.5 metadata extraction. Fixed network permissions.
 
@@ -49,23 +49,23 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key patterns: distrofeed:scouted_candidates, distrofeed:scout_status, distrofeed:active_edit, distrofeed:posted_urls
 
 ## Setup and Usage
-- Install: Add DistroFeed Bot to your subreddit via the Reddit App Directory.
-- Configure API Key: Navigate to Mod Tools > Installed Apps > DistroFeed Bot and provide a Google Gemini API Key (from `aistudio.google.com`).
-- Run on Demand: Open the subreddit menu (`...`), click DistroFeed Bot, and scout or review updates on your schedule.
+- Add DistroFeed Bot to your subreddit from the Reddit App Directory.
+- Open Mod Tools > Installed Apps > DistroFeed Bot and add your Google Gemini API key (from Google AI Studio).
+- Open your subreddit menu (`...`) and select DistroFeed Bot whenever you want to scout or review updates.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
-0.1.114 — 2026-12-14
+0.1.117 — 2026-12-16
 - Transition to unlisted release track for future sunsetting.
 
-0.1.113 — 2026-11-18
-- Migrate Gemini model from deprecated gemini-2.5-flash to gemini-3.5-flash-lite
+0.1.116 — 2026-12-16
+- Transition to unlisted release track for future sunsetting.
 
-0.1.112 — 2026-11-09
-- Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.
+0.1.115 — 2026-12-16
+- Transition to unlisted release track for future sunsetting.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/distrofeed-bot/TERMS.md)

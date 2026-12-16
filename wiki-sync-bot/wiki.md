@@ -45,9 +45,9 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key patterns: announcement:posted:, announcement:lock:, wikisync:hash:, wikisync:run:lock, wikisync:bot_knowledge:last_enforced
 
 ## Setup and Usage
-- Install: Add WikiSync Bot to your subreddit.
-- Configure: Open Mod Tools > App Settings > WikiSync Bot to toggle `enable_release_announcements`.
-- Trigger Operations: Open the subreddit `...` menu, select WikiSync Bot, and run incremental sync, single-app sync, force sync, `bot_knowledge` sync, or manual release broadcast.
+- Add WikiSync Bot to your subreddit from the Reddit App Directory.
+- Open your subreddit menu (`...`) and select WikiSync Bot.
+- Customize your options in Mod Tools > Installed Apps > WikiSync Bot.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.

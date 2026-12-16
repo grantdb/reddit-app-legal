@@ -43,11 +43,9 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key-Value Strings (deduplication & cooldown markers)
 
 ## Setup and Usage
-- Install: Add Archive All Modmail to your subreddit through the Reddit App Directory.
-- Configure Queues: Open Mod Tools > App Settings > Archive All Modmail and pick your target queues.
-- Start Cleanup: Open the subreddit menu (`...`), select Archive All Modmail, and choose Start Background Archive.
-- Monitor: Open Archive All Modmail and choose Check Status anytime to observe real-time progress.
-- No repetitive manual clicking. Safe, automated Inbox Zero in your native workflow.*
+- Add Archive All MM to your subreddit from the Reddit App Directory.
+- Open your subreddit menu (`...`) and select Archive All Modmail.
+- Open any post or comment menu (`...`) and select Archive All Modmail.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.

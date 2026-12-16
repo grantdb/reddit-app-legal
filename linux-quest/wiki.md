@@ -45,9 +45,8 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key patterns: node:test, leaderboard:t3_1, node:http
 
 ## Setup and Usage
-- Install: Add Linux Quest to your subreddit from the Reddit App Directory.
-- Create a Post: Open your subreddit's moderator menu and click Create Linux Quest Post.
-- Share with Members: Pin the post or link to it in your subreddit sidebar, rules, or help wiki so new users can practice before opening a support thread.
+- Add Linux Quest to your subreddit from the Reddit App Directory.
+- Open your subreddit menu (`...`) and select Create Linux Quest Post.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.

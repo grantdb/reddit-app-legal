@@ -11,22 +11,7 @@ Summary: Unified 360-degree moderation engine and waterfall pipeline consolidati
 Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.
 
 ## Key Features
-- Sliding-Window Frequency Limiter: Configurable post-per-minute counters that clamp burst submissions and coordinated spam floods.
-- Duplicate Content Fingerprinting: Per-subreddit hash caching that catches identical link and text spam across multiple accounts.
-- Suspended & Shadowban Filter: Real-time user API check identifying deleted or suspended accounts before they clutter the moderation queue.
-- Domain & URL Shortener Engine: Native detection for link shorteners, tracking parameters, chat links, and blacklisted domains.
-- Multi-Group Keyword & Regex Engine: Case-insensitive matching, word boundaries, and customizable match thresholds with built-in test simulators.
-- Author Verification Tiers: Restrict posting privileges based on verified email requirements, subreddit flair templates, or minimum karma milestones.
-- Configurable Countdown Windows: Hold flagged items for 15m, 30m, 1h, 2h, 4h, 8h, 24h, or 48h.
-- Auto-Expiration Handling: Unreviewed held items automatically expire to permanent removal once the timer concludes.
-- Click Mod Release: Release and approve held items directly from the mod dashboard.
-- –100 Community Safety Score: Calculated from author age, karma ratios, email verification, and community post history.
-- Native Post & Comment Menu Actions:
-- `mod360pro: Check Reputation`: Displays comprehensive trust breakdown and account signals on posts and comments.
-- `mod360pro: Sticky Notice`: Posts and pins a pre-configured sticky notice (with optional expiry timer) or removes an active sticky on a submission.
-- Two-Way Wiki Synchronization: Edit your rules in `r/subreddit/wiki/mod360_rules` or in the visual dashboard; changes sync bi-directionally.
-- Archivable Modmail Inbox Backups: Export complete multi-part JSON/Markdown configuration snapshots directly to your Subreddit Modmail Inbox for permanent archival.
-- Zero-Risk Test Mode (Log Only)**: Run new rules in passive Test Mode with activity logging before switching them to active Live Mode.
+- Not documented yet.
 
 ## Permissions Used
 - reddit: Reddit API access (moderation actions, post/comment fetching, modmail)
@@ -76,10 +61,9 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key patterns: mod360:dashboard_post_id, mod360:rules:config, node:http, mod360:dispatch:claim:, mod360:dispatch:note:, mod360:emoji_heal_v1_done
 
 ## Setup and Usage
-- Install: Add mod360pro to your subreddit from the Reddit App Directory.
-- Open Control Center: Navigate to Mod Tools > mod360pro: Control Center.
-- Verify Settings in Test Mode (Log Only)**: Test rules and run simulations using the in-dashboard safe rule testers.
-- Switch to Live Mode: Toggle operational status to Live in the Overview tab.
+- Add Mod360 Pro to your subreddit from the Reddit App Directory.
+- Open your subreddit menu (`...`) and select mod360pro: Control Center.
+- Open any post or comment menu (`...`) and select mod360pro: Check Reputation.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.

@@ -3,7 +3,7 @@
 # Ring Escape: Serpent Flagship
 
 Category: Interactive  
-Version: v0.0.75  
+Version: v0.0.76  
 Visibility: Unlisted  
 Summary: Stealth infiltration game. Sabotage four systems aboard a Serpent Empire warship and escape through the rings.
 
@@ -45,23 +45,23 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key patterns: node:http
 
 ## Setup and Usage
-- Install: Add Ring Escape to your subreddit from the Reddit App Directory.
-- Create a Post: Open the subreddit menu and select Create Ring Escape Post.
-- Play & Compete: Members tap Play Mission on the post to start their run and climb the live leaderboard.
+- Add Ring Escape to your subreddit from the Reddit App Directory.
+- Open your subreddit menu (`...`) and select Create Ring Escape Post.
+- Tap Play Mission on the new post to start playing and climb the leaderboard.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.76 — 2026-12-16
+- Remove wildcard postMessage('*') exitExpandedModeDirect() and popstate listeners from webviews/game.html and webviews/leaderboard.html, and derive userId/subredditId exclusively from server-verified Devvit context/headers in src/server/routes/scores.ts.
+
 0.0.75 — 2026-12-14
 - Address Devvit review findings: remove wildcard postMessage('*') exitExpandedModeDirect() and popstate listeners from webviews/game.html and webviews/leaderboard.html (rely solely on official exitExpandedMode from @devvit/web/client), and derive userId/subredditId exclusively from server-verified Devvit context/headers in src/server/routes/scores.ts (fail closed 401 when missing).
 
 0.0.74 — 2026-12-13
 - Remove external Google Fonts links/imports from webviews CSS/HTML and rebuild webroot for Zero External Webview Assets compliance.
-
-0.0.73 — 2026-11-09
-- Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/ring-escape/TERMS.md)

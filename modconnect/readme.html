@@ -1,64 +1,29 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/modconnect">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
 <h1>ModConnect</h1>
-<blockquote><p><strong>Connect the right people to the right community roles.</strong></p></blockquote>
-<p>ModConnect is a Reddit-native moderator recruiting, evaluation, and onboarding platform built with Devvit Web. It helps moderation teams publish structured application posts with automated account eligibility checks, privately review and score candidates, manage a clear recruiting pipeline with reversible decisions and audit exports, send respectful Modmail notifications, and guide accepted moderators through an onboarding checklist.</p>
-<h2>At a Glance</h2>
+<blockquote><p><strong>ModConnect helps community moderators recruit, review, and onboard moderators directly inside Reddit.</strong></p></blockquote>
+<h2>What It Includes</h2>
 <ul>
-<li><strong>Structured Roles & Automated Eligibility</strong>: Launch open roles from 3 built-in templates (Basic Moderator, Community Volunteer, Event Helper) with 6 question types, openings caps, optional deadlines, and automatic checks for account age, karma, verified email, and subreddit ban status.</li>
-<li><strong>Interactive Recruitment Posts & Custom Themes</strong>: Opening a role publishes a subreddit-branded recruitment post with 3 selectable theme templates (<strong>Professional</strong>, <strong>Fun</strong>, <strong>Spotlight</strong>), Dark/Light color modes, and 6 accent color presets (plus custom hex) where community members verify eligibility, apply, track their own status, and withdraw before a final decision.</li>
-<li><strong>Private Moderator Review & Audit Trail</strong>: Score candidates (1-5), record recommendations and private notes, advance applicants through the pipeline, safely reopen rejected applications or revoke acceptances when plans change, and export audit logs as CSV or Markdown.</li>
-<li><strong>Archivable Modmail & Onboarding</strong>: Receive archivable Modmail Inbox alerts on new applications, send polite decision notices without leaking private notes, and track 6 customizable onboarding tasks for accepted candidates.</li>
+<li><strong>Interactive Post</strong>: Shows a compact Feed Card in your subreddit with an Expanded Full View.</li>
+<li><strong>ModConnect: Moderator Dashboard</strong> (Subreddit menu, moderators only) — Open the private ModConnect recruiting, review, and onboarding dashboard.</li>
+<li><strong>ModConnect: Create Open Role</strong> (Subreddit menu, moderators only) — Create and publish a new moderator recruitment role.</li>
+<li><strong>Settings</strong>: Configured inside the <strong>ModConnect</strong> dashboard's Settings tab (saved per subreddit).</li>
 </ul>
-<h2>How It Works: The 5-Step Operational Pipeline</h2>
-<h3>01 · Create & Open a Role</h3>
-<blockquote><p><strong>Publish a recruitment post with structured screening questions and eligibility rules</strong></p></blockquote>
-<blockquote><p>- Open <strong>ModConnect: Moderator Dashboard</strong> or <strong>ModConnect: Create Open Role</strong> from your subreddit moderation menu.</p></blockquote>
-<blockquote><p>- Pick a default template or build custom questions (<code>shortText</code>, <code>longText</code>, <code>singleSelect</code>, <code>multiSelect</code>, <code>number</code>, <code>checkbox</code>) and optional account eligibility rules (minimum account age, karma, verified email, or ban-list exclusion).</p></blockquote>
-<blockquote><p>- Save as a Draft to iterate freely, or Open the role to publish an interactive recruitment post with safe publication recovery if Reddit's API is interrupted.</p></blockquote>
-<hr>
-<h3>02 · Screen & Collect Community Applications</h3>
-<blockquote><p><strong>Validated, duplicate-free submissions scoped to your subreddit</strong></p></blockquote>
-<blockquote><p>- Community members open the recruitment post, see live openings, deadline countdown, and their account eligibility status, and submit their answers.</p></blockquote>
-<blockquote><p>- ModConnect enforces eligibility requirements server-side and blocks duplicate submissions, paused or closed roles, passed deadlines, and roles with zero remaining openings.</p></blockquote>
-<blockquote><p>- Moderators immediately receive an archivable Modmail Inbox notification with a direct link to review the candidate.</p></blockquote>
-<hr>
-<h3>03 · Review, Score & Discuss Privately</h3>
-<blockquote><p><strong>Collaborative moderator evaluation with strict privacy isolation</strong></p></blockquote>
-<blockquote><p>- Each moderator can submit and update one review per candidate with a 1-5 score, recommendation (<code>accept</code>, <code>maybe</code>, <code>reject</code>), and private notes.</p></blockquote>
-<blockquote><p>- ModConnect aggregates average scores and recommendation counts without ever auto-accepting or auto-rejecting candidates.</p></blockquote>
-<blockquote><p>- Applicants can never see other applicants, reviewer identities, scores, notes, or audit history.</p></blockquote>
-<hr>
-<h3>04 · Advance Pipeline & Notify Candidates</h3>
-<blockquote><p><strong>Controlled status transitions with full audit logging</strong></p></blockquote>
-<blockquote><p>- Moderators move candidates through <code>submitted -> inReview -> interview -> trial -> accepted | rejected</code>.</p></blockquote>
-<blockquote><p>- Accepting a candidate enforces the role's openings limit and dispatches a polite Modmail notice with a link to their onboarding checklist; rejecting sends a respectful notice with zero internal details exposed.</p></blockquote>
-<blockquote><p>- Moderators can reopen a rejected application back to In Review or remove an accepted candidate if needed, with every change recorded in the exportable audit log.</p></blockquote>
-<hr>
-<h3>05 · Track Onboarding & Recruiting Metrics</h3>
-<blockquote><p><strong>Guided checklists and clear pipeline visibility</strong></p></blockquote>
-<blockquote><p>- Accepted candidates automatically receive 6 default onboarding tasks that moderators can customize, reorder, assign due dates to, or verify.</p></blockquote>
-<blockquote><p>- Both the accepted candidate and the moderation team can track completion progress in real time.</p></blockquote>
-<blockquote><p>- Moderators view recruiting metrics (total/open roles, applications by status, acceptance rate, average time to decision, and onboarding completion rate) and export audit history as CSV or Markdown.</p></blockquote>
 <h2>Quick Setup</h2>
 <ol>
-<li><strong>Install</strong>: Add <strong>ModConnect</strong> to your subreddit from the Reddit App Directory.</li>
-<li><strong>Open Dashboard</strong>: Launch <strong>ModConnect: Moderator Dashboard</strong> from your subreddit moderation menu.</li>
-<li><strong>Publish First Role</strong>: Click <strong>Create Role</strong>, choose a template, configure any eligibility rules and questions, and click <strong>Create & Open Role</strong>.</li>
+<li>Add <strong>ModConnect</strong> to your subreddit from the Reddit App Directory.</li>
+<li>Open your subreddit menu (<code>...</code>) and select <strong>ModConnect: Moderator Dashboard</strong>.</li>
+<li>Customize your preferences in the dashboard <strong>Settings</strong> tab.</li>
 </ol>
-<hr>
 <h2>Support</h2>
-<blockquote><p><strong>Community Support & Feature Requests</strong></p></blockquote>
-<blockquote><p>For questions, troubleshooting, or bug reports, join the official community:</p></blockquote>
-<blockquote><p><strong><a href="https://www.reddit.com/r/grantdb">https://www.reddit.com/r/grantdb</a></strong></p></blockquote>
+<p>Need help, found a bug, or have a feature request? Post in <strong><a href="https://www.reddit.com/r/grantdb">r/grantdb</a></strong> with the app name (<code>modconnect</code>), what you expected, what happened, and any error details or screenshots.</p>
+<h2>Documentation</h2>
 <ul>
-<li><strong>User Guide</strong>: <a href="https://www.reddit.com/r/grantdb/wiki/modconnect/">https://www.reddit.com/r/grantdb/wiki/modconnect/</a></li>
-<li><strong>Technical Reference</strong>: <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/modconnect/">https://www.reddit.com/r/grantdb/wiki/index/all-apps/modconnect/</a></li>
+<li><a href="https://www.reddit.com/r/grantdb/wiki/modconnect/">Full User Guide</a></li>
+<li><a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/modconnect/">Technical Reference & Settings Spec</a></li>
 </ul>
-<hr>
 <h2>Legal</h2>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/modconnect/TERMS.md">Terms of Service</a></li>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/modconnect/PRIVACY.md">Privacy Policy</a></li>
 </ul>
-<hr>
 <p>*Built for Reddit's moderator community.*</p>

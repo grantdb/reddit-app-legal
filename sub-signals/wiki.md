@@ -50,9 +50,8 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key patterns: sub-signals:dashboard-post:v1:, ss:index:action-days, ss:index:content-days, ss:index:comment-days, ss:index:queue-days, ss:index:community-days
 
 ## Setup and Usage
-- Install: Add Sub Signals to your subreddit from the Reddit Developer Portal.
-- Open Dashboard: Select Open Sub Signals from the subreddit moderator menu to create or open the dashboard post.
-- Capture Initial Snapshot: Open Status and click Sync Now to populate your initial metrics immediately, then let the hourly UTC collectors build 7-day and 30-day history automatically.
+- Add Sub Signals to your subreddit from the Reddit App Directory.
+- Open your subreddit menu (`...`) and select Open Sub Signals.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.

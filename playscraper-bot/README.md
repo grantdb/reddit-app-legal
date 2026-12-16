@@ -1,78 +1,54 @@
 > **User Guide & Overview** | [View Deep Technical Reference & Settings Spec](https://www.reddit.com/r/grantdb/wiki/index/all-apps/playscraper-bot)
 
 # Playscraper Bot
+> **Automatically extracts and summarizes app store and open-source repository links in stickied moderator comments.**
 
-> **Instantly extract, summarize, and display app store metadata, cost, and developer details for community submissions.**
-
-**Playscraper Bot** is a moderator utility that leverages AI to extract and summarize metadata from app stores and open-source repositories. By automatically posting standardized, informative comment headers on submissions containing links to these platforms, it helps moderators and users verify shared software content at a glance.
-
----
+Playscraper Bot helps moderators and community members verify shared apps at a glance. When someone shares a supported app store or repository link, the bot checks that the post is still live, retrieves public listing metadata, uses Google Gemini to extract standardized details, and posts a stickied summary comment with clear AI-assisted disclosure.
 
 ## At a Glance
+- **Multi-Source Detection**: Supports links from Google Play Store, F-Droid, GitHub, GitLab, and Codeberg (configurable per subreddit).
+- **Cost & Pricing Transparency**: Shows app pricing (Free or Paid) and in-app purchase info directly in the summary comment.
+- **AI-Assisted Metadata Summaries**: Uses Google Gemini (with your subreddit's configured API key) to extract developer/owner, downloads or stars, category/language, ratings, content rating/license, and an optional short description.
+- **Eligibility-First Delay**: Waits a configurable delay (5–100 seconds, default 20s) to confirm a new post is still live before calling external APIs, or processes immediately when a moderator approves a queued post.
+- **Manual Moderator Controls**: Run **Playscraper Bot: Scan Post** or **Playscraper Bot: Enter App Link** on demand from any post's moderator menu (`...`).
+- **Configurable Detail Levels**: Choose between **Confirmed Only**, **General Details**, or **Full Details** in app settings.
 
-- **Multi-Source Detection**: Identifies links from the Google Play Store, F-Droid, GitHub, GitLab, and Codeberg.
-- **Cost & Pricing Transparency**: Highlights app pricing (Free, Paid) and in-app purchase requirements directly in summary comments.
-- **AI-Powered Summaries**: Integrates with Gemini to extract key metrics like developer name, download counts, categories, user ratings, and content ratings.
-- **Eligibility-First Processing**: Waits a configurable delay to confirm a new post is still live (or auto-processes immediately when a moderator approves a queued post) before making external API calls.
-- **Manual Scan & Link Override**: Moderators can trigger **Playscraper Bot: Scan Post** or **Playscraper Bot: Enter App Link** directly from the post menu.
-- **Configurable Detail Levels**: Choose between "Confirmed Only", "General Details", or "Full Details".
+## How It Works
+### 1. Detect Submission
+- Detects supported app store or repository links in new posts, OP comments, moderator-approved posts, or manual post-menu scans.
 
----
+### 2. Check Eligibility
+- Waits the configured delay (bypassed on moderator approval) and confirms the post has not been removed or marked as spam.
 
-## How It Works: The 5-Step Operational Pipeline
+### 3. Fetch Public Listing & Extract Metadata
+- Fetches the public store or repository page with a bounded timeout, strips scripts/styles, and sends the cleaned public listing snippet to Google Gemini to extract structured metadata.
 
-### 01 · Detect Submission
-> **Post, comment, or moderator approval trigger**
-> - A user posts a link to a supported app store or repository, or a moderator approves a queued post or triggers **Scan Post** / **Enter App Link**.
-
----
-
-### 02 · Eligibility Gate
-> **Delayed spam and removal check**
-> - The bot waits the configured delay (bypassed on moderator approval) and confirms the post was not removed by Reddit's filters or AutoModerator.
-
----
-
-### 03 · Fetch Source HTML
-> **Bounded external metadata retrieval**
-> - If eligible, Playscraper Bot fetches the target store or repository page with a bounded timeout and parses structured HTML tags.
-
----
-
-### 04 · AI Extraction
-> **Isolated Gemini metadata synthesis**
-> - Parsed tags and sanitized HTML are sent to Gemini with untrusted-data isolation to extract standardized metadata.
-
----
-
-### 05 · Post Summary
-> **Distinguished sticky comment**
-> - A formatted, stickied moderator comment summarizing the app is posted to the thread.
-
----
+### 4. Post Stickied Summary
+- Posts and locks a distinguished sticky comment with the extracted details, a direct link to the listing, and a clear AI-assisted summary disclosure in the footer.
 
 ## Quick Setup
+1. Add **Playscraper Bot** to your subreddit from the Reddit App Directory.
+2. Open **Mod Tools > Installed Apps > Playscraper Bot** and add your Google Gemini API key (from Google AI Studio).
+3. Choose your enabled sources, automation mode (Auto or Manual Only), check delay, and Comment Detail Level.
 
-1. **Install**: Add **Playscraper Bot** via the Reddit App Directory.
-2. **Configure API Key**: Obtain a Google Gemini API Key from Google AI Studio and add it in **Mod Tools > App Settings > Playscraper Bot**.
-3. **Customize**: Choose enabled sources, delay settings, and your preferred Comment Detail Level.
-
----
+## Fetch Domains
+Playscraper Bot makes outbound HTTPS requests exclusively to the following allowlisted domains:
+- `generativelanguage.googleapis.com` — Calls Google Gemini (using the moderator-configured API key) to extract structured app/repository metadata from cleaned public listing HTML.
+- `play.google.com` — Fetches public Google Play Store app listing pages.
+- `f-droid.org` — Fetches public F-Droid app listing pages.
+- `github.com` — Fetches public GitHub repository pages.
+- `gitlab.com` — Fetches public GitLab repository pages.
+- `codeberg.org` — Fetches public Codeberg repository pages.
 
 ## Support
+Need help, found a bug, or have a feature request? Post in **[r/grantdb](https://www.reddit.com/r/grantdb)** with the app name (`playscraper-bot`), what you expected, what happened, and any error details or screenshots.
 
-> **Need Help?** Post in [https://www.reddit.com/r/grantdb](https://www.reddit.com/r/grantdb) with the app name, what you expected, what happened, and any error text or screenshots.
->
-> - **User Guide**: [https://www.reddit.com/r/grantdb/wiki/playscraper-bot/](https://www.reddit.com/r/grantdb/wiki/playscraper-bot/)
-> - **Technical Reference**: [https://www.reddit.com/r/grantdb/wiki/index/all-apps/playscraper-bot/](https://www.reddit.com/r/grantdb/wiki/index/all-apps/playscraper-bot/)
-
----
+## Documentation
+- [Full User Guide](https://www.reddit.com/r/grantdb/wiki/playscraper-bot/)
+- [Technical Reference & Settings Spec](https://www.reddit.com/r/grantdb/wiki/index/all-apps/playscraper-bot/)
 
 ## Legal
-
-This application is subject to the following legal agreements:
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/playscraper-bot/TERMS.md)
 - [Privacy Policy](https://github.com/grantdb/reddit-app-legal/blob/main/playscraper-bot/PRIVACY.md)
 
----
 *Built for Reddit's moderator community.*

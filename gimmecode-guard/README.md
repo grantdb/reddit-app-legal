@@ -1,79 +1,42 @@
 > **User Guide & Overview** | [View Deep Technical Reference & Settings Spec](https://www.reddit.com/r/grantdb/wiki/index/all-apps/gimmecode-guard)
 
 # GimmeCode Guard
+> **Weighted comment scoring to detect and handle low-effort "give me code" and link requests automatically.**
 
-> **Automated low-effort code-request detection and weighted scoring engine for developer communities.**
-
-**GimmeCode Guard** evaluates incoming posts and comments in developer and programming subreddits to detect low-effort "give me the code" requests. It uses weighted pattern scoring, configurable exemptions for OPs, moderators, and approved users, and non-destructive moderation actions so communities stay focused on constructive help.
-
----
+GimmeCode Guard evaluates new comments on your subreddit using a weighted scoring engine to catch low-effort code or link requests while sparing helpful comments, code snippets, and appreciative replies. Moderators configure thresholds, phrase lists, and warning templates inside the **GimmeCode Guard Dashboard** custom post.
 
 ## At a Glance
+- **Weighted Scoring Engine**: Scores incoming comments based on matched request phrases (built-in default phrases plus custom phrases), word count, code blocks, and appreciation signals so legitimate discussion is not penalized.
+- **Graduated Enforcement Thresholds**: Tracks cumulative user scores across comments and escalates cleanly through configurable **Warn** (default 3), **Report** (default 9), and **Remove** (default 15) thresholds.
+- **Smart Exemptions**: Automatically exempts subreddit moderators, approved users, and post authors (configurable in the dashboard).
+- **Dashboard, Simulator & Logs**: Open **GimmeCode Guard Dashboard** from the subreddit menu (`...`) to inspect stats, review flagged comments, edit phrases and warning templates, and test sample comments in the built-in Simulator.
+- **Delete Cleanup**: Cleans up comment tracking automatically when comments are deleted.
 
-- **Weighted Pattern Scoring**: Evaluates submissions and comments against configurable low-effort request signals before taking action.
-- **Smart Exemptions**: Automatically exempts OPs on their own threads, moderators, and approved users (with Redis caching and transient-error retries).
-- **Atomic Metrics & Cooldowns**: Tracks evaluations and enforcement actions with atomic Redis counters and per-user cooldowns.
-- **Interactive Control Center**: Manage thresholds, exemptions, and live stats from a clean custom-post moderator dashboard.
+## How It Works
+### 1. Open Dashboard & Configure
+- Open your subreddit menu (`...`) and select **GimmeCode Guard Dashboard** to create or view the control center custom post.
+- Adjust Warn, Report, and Remove score thresholds, enable or customize phrases, set exemptions, and customize the warning reply template.
 
----
+### 2. Score Incoming Comments
+- When a new comment is submitted, GimmeCode Guard evaluates it against your phrase list and scoring signals, updating the author's cumulative score.
 
-## How It Works: The 4-Step Operational Pipeline
-
-### 01 · Event Ingestion
-
-> **Post & Comment Trigger Capture**
-> - Listens for new posts and comments in the subreddit.
-> - Skips deleted authors and checks exemption rules for OPs, moderators, and approved users.
-
----
-
-### 02 · Weighted Scoring
-
-> **Pattern & Context Evaluation**
-> - Runs the content through the `ScoringEngine` to measure low-effort code-request signals.
-> - Compares the resulting score against the configured enforcement threshold (with `0` disabling enforcement).
-
----
-
-### 03 · Cooldown & Action Gate
-
-> **Controlled Moderation Response**
-> - Enforces configured moderation actions (remove, filter, or report) when a submission exceeds the threshold.
-> - Applies Tier 1 per-user cooldowns to prevent duplicate notifications or repeated actions.
-
----
-
-### 04 · Telemetry & Dashboard
-
-> **Atomic Stats & Moderator Review**
-> - Increments atomic Redis counters for evaluated and actioned items.
-> - Surfaces live metrics and configuration controls inside the subreddit's GimmeCode Guard dashboard.
-
----
+### 3. Warn, Report, or Remove
+- Depending on the score tier reached, GimmeCode Guard posts your configured warning reply, reports the comment to the mod queue, or removes it and logs the action in the dashboard.
 
 ## Quick Setup
-
-1. **Install**: Add **GimmeCode Guard** to your subreddit via the Reddit App Directory.
-2. **Configure Thresholds**: Open **Mod Tools > App Settings > GimmeCode Guard** (or the Control Center) to tune scoring thresholds, exemptions, and cooldowns.
-3. **Verify**: Monitor initial evaluations in the dashboard and adjust thresholds to fit your community's norms.
-
----
+1. Add **GimmeCode Guard** to your subreddit from the Reddit App Directory.
+2. Open your subreddit menu (`...`) and select **GimmeCode Guard Dashboard**.
+3. Review your thresholds, phrases, and exemptions in the dashboard, and test sample comments in the built-in Simulator.
 
 ## Support
+Need help, found a bug, or have a feature request? Post in **[r/grantdb](https://www.reddit.com/r/grantdb)** with the app name (`gimmecode-guard`), what you expected, what happened, and any error details or screenshots.
 
-> **Official Support Community**
-> - Post questions, bug reports, or feature requests in [https://www.reddit.com/r/grantdb](https://www.reddit.com/r/grantdb).
-> - Include the app name, what you expected, what happened, and any error text or screenshots.
-> - [Full User Guide](https://www.reddit.com/r/grantdb/wiki/gimmecode-guard/)
-> - [Technical Reference & Settings Spec](https://www.reddit.com/r/grantdb/wiki/index/all-apps/gimmecode-guard/)
-
----
+## Documentation
+- [Full User Guide](https://www.reddit.com/r/grantdb/wiki/gimmecode-guard/)
+- [Technical Reference & Settings Spec](https://www.reddit.com/r/grantdb/wiki/index/all-apps/gimmecode-guard/)
 
 ## Legal
-
-This application is subject to the following legal agreements:
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/gimmecode-guard/TERMS.md)
 - [Privacy Policy](https://github.com/grantdb/reddit-app-legal/blob/main/gimmecode-guard/PRIVACY.md)
 
----
-*Built for Reddit's moderator community. Part of the GuardHub family.*
+*Built for Reddit's moderator community.*

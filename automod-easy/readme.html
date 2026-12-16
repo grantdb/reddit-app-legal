@@ -1,54 +1,26 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/automod-easy">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
 <h1>AutoMod Easy</h1>
-<blockquote><p><strong>Write, test, and optimize AutoModerator rules in a visual, safe sandbox.</strong></p></blockquote>
-<p>AutoMod Easy replaces error-prone YAML editing with an interactive rule builder and testing studio inside Reddit. Audit existing <code>config/automoderator</code> rules for safety risks, test configurations against sample posts in a secure sandbox, customize starter templates, check Rules Hub / Automations compatibility, and deploy changes to your subreddit wiki with automated pre-mutation rollback snapshots.</p>
-<h2>At a Glance</h2>
+<blockquote><p><strong>No-code visual rule builder and testing studio for AutoModerator.</strong></p></blockquote>
+<h2>What It Includes</h2>
 <ul>
-<li><strong>Visual Sandbox Simulator</strong>: Test multi-document AutoMod YAML against sample posts and comments with accurate word-boundary matching without touching live submissions.</li>
-<li><strong>Rule Health & Regex Linter</strong>: Inspect your active <code>config/automoderator</code> page for syntax errors, unescaped regexes, risky wildcards, and schema issues.</li>
-<li><strong>Rules Hub & Automations Advisor</strong>: Automatically detects legacy AutoMod vs. Rules Hub communities and provides copyable migration blueprints for common filter patterns.</li>
-<li><strong>Safe Wiki Deployment & Rollback</strong>: Deploy verified rules directly to <code>config/automoderator</code> (requires <code>all</code> or <code>wiki</code> mod permissions) with automatic deduplicated rollback snapshots (up to 20 revisions).</li>
+<li><strong>Interactive Post</strong>: Shows a compact Feed Card in your subreddit with an Expanded Full View.</li>
+<li><strong>AutoMod Easy</strong> (Subreddit menu, moderators only) — Launch the beginner-friendly AutoModerator learning and testing app.</li>
 </ul>
-<h2>How It Works: The 4-Step Operational Pipeline</h2>
-<h3>01 · Launch & Audit Existing Rules</h3>
-<blockquote><p><strong>Instant health scorecard and Rules Hub compatibility check</strong></p></blockquote>
-<blockquote><p>- Open <strong>AutoMod Easy</strong> from your subreddit menu to load your current <code>config/automoderator</code> wiki page.</p></blockquote>
-<blockquote><p>- The app inspects syntax, regex safety, and Rules Hub / Automations compatibility automatically.</p></blockquote>
-<hr>
-<h3>02 · Draft or Customize Rules</h3>
-<blockquote><p><strong>Curated starter templates and visual YAML authoring</strong></p></blockquote>
-<blockquote><p>- Customize starter templates for profanity, spam links, title tags, and account age gates, or edit rules directly in the editor.</p></blockquote>
-<blockquote><p>- On Rules Hub communities, use the <strong>Migration</strong> tab to translate legacy enforcement patterns into natural-language Rules Hub / Automations policies.</p></blockquote>
-<hr>
-<h3>03 · Simulate in the Sandbox</h3>
-<blockquote><p><strong>Zero-risk testing against sample posts and comments</strong></p></blockquote>
-<blockquote><p>- Run your draft YAML against sample titles, bodies, domains, and account metadata to verify which rules trigger and why.</p></blockquote>
-<blockquote><p>- Catch syntax mistakes, missing quotes, or overly broad wildcards before publishing to live traffic.</p></blockquote>
-<hr>
-<h3>04 · Deploy With Automatic Snapshots</h3>
-<blockquote><p><strong>Permission-gated wiki saves and 1-click diff rollback</strong></p></blockquote>
-<blockquote><p>- Before any save, append, or restore writes to <code>config/automoderator</code>, AutoMod Easy captures a timestamped pre-mutation snapshot in Redis.</p></blockquote>
-<blockquote><p>- Compare side-by-side diffs and restore any of the last 20 unique revisions at any time.</p></blockquote>
 <h2>Quick Setup</h2>
 <ol>
-<li><strong>Install</strong>: Add <strong>AutoMod Easy</strong> to your subreddit from the Reddit App Directory.</li>
-<li><strong>Open Studio</strong>: Launch <strong>AutoMod Easy</strong> from your subreddit moderation menu.</li>
-<li><strong>Audit & Test</strong>: Review your health scorecard, test new rules in the <strong>Sandbox</strong>, and deploy safely with automatic snapshot backups.</li>
+<li>Add <strong>AutoMod Easy</strong> to your subreddit from the Reddit App Directory.</li>
+<li>Open your subreddit menu (<code>...</code>) and select <strong>AutoMod Easy</strong>.</li>
 </ol>
-<hr>
 <h2>Support</h2>
-<blockquote><p><strong>Community Support & Feature Requests</strong></p></blockquote>
-<blockquote><p>For questions, troubleshooting, or bug reports, join the official community:</p></blockquote>
-<blockquote><p><strong><a href="https://www.reddit.com/r/grantdb">https://www.reddit.com/r/grantdb</a></strong></p></blockquote>
+<p>Need help, found a bug, or have a feature request? Post in <strong><a href="https://www.reddit.com/r/grantdb">r/grantdb</a></strong> with the app name (<code>automod-easy</code>), what you expected, what happened, and any error details or screenshots.</p>
+<h2>Documentation</h2>
 <ul>
-<li><strong>User Guide</strong>: <a href="https://www.reddit.com/r/grantdb/wiki/automod-easy/">https://www.reddit.com/r/grantdb/wiki/automod-easy/</a></li>
-<li><strong>Technical Reference</strong>: <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/automod-easy/">https://www.reddit.com/r/grantdb/wiki/index/all-apps/automod-easy/</a></li>
+<li><a href="https://www.reddit.com/r/grantdb/wiki/automod-easy/">Full User Guide</a></li>
+<li><a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/automod-easy/">Technical Reference & Settings Spec</a></li>
 </ul>
-<hr>
 <h2>Legal</h2>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/automod-easy/TERMS.md">Terms of Service</a></li>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/automod-easy/PRIVACY.md">Privacy Policy</a></li>
 </ul>
-<hr>
 <p>*Built for Reddit's moderator community.*</p>

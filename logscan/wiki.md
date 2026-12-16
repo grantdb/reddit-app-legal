@@ -52,9 +52,8 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key patterns: logscan:scheduler:job_ids, logscan:rollup:error_count, logscan:queue:v1, node:fs, node:path
 
 ## Setup and Usage
-- Update `permissions.http.domains` in `apps/logscan/devvit.json` to your exact Logscan collector hostname (no wildcards, protocols, or paths).
-- Configure the developer-managed App-scoped settings (`logscan_endpoint` and secret `logscan_api_key`) via the Devvit CLI.
-- Install the app on a test subreddit and run the moderator menu item Logscan: Run Diagnostic Sample Events to verify end-to-end delivery.
+- Add Logscan to your subreddit from the Reddit App Directory.
+- Open your subreddit menu (`...`) and select Logscan: Run Diagnostic Sample Events.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.

@@ -1,54 +1,32 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/wiki-sync-bot">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
 <h1>WikiSync Bot</h1>
-<blockquote><p><strong>Automated subreddit wiki synchronization, <code>bot_knowledge</code> schema deployment, and release announcements for <code>r/grantdb</code>.</strong></p></blockquote>
-<p>WikiSync Bot provides subreddit moderators with a high-reliability engine to publish, manage, and synchronize wiki documentation and support schemas directly within Reddit. It dual-writes across modern (<code>v2</code>) and legacy (<code>v1</code>) Reddit wiki stores and posts public app release announcements to <code>r/grantdb</code>.</p>
-<hr>
-<h2>At a Glance</h2>
+<blockquote><p><strong>Subreddit wiki synchronization engine for Reddit communities.</strong></p></blockquote>
+<h2>What It Includes</h2>
 <ul>
-<li><strong>Dual-Version Subreddit Wiki Writes</strong>: Synchronizes documentation to both modern (<code>v2</code>) and legacy (<code>v1</code>) Reddit wiki endpoints.</li>
-<li><strong>Support Schema Synchronization</strong>: Deploys <code>fleet-knowledge.bot.json</code> to <code>r/grantdb/wiki/bot_knowledge</code> for <code>reference-reply-bot</code>.</li>
-<li><strong>Incremental & Locked Fleet Sync</strong>: Compares <code>wiki-manifest.json</code> hashes in Redis, uses a Redis run mutex to prevent overlapping syncs, and batches updates safely.</li>
-<li><strong>Automated Release Announcements</strong>: Detects newly shipped public apps from <code>releases/manifest.json</code> and posts formatted update threads to <code>r/grantdb</code> with Redis deduplication.</li>
+<li><strong>WikiSync Bot</strong> (Subreddit menu, moderators only) — Manage wiki documentation synchronization and schemas</li>
+<li><strong>Background Maintenance</strong>: Action.</li>
+<li><strong>Settings</strong> (Mod Tools > Installed Apps > WikiSync Bot): Enable App Release Announcements.</li>
 </ul>
-<hr>
-<h2>How It Works: The 4-Step Operational Pipeline</h2>
-<h3>01 · Install & Schedule</h3>
-<blockquote><p><strong>Initialize recurring background syncs</strong></p></blockquote>
-<blockquote><p>- On <code>AppInstall</code> and <code>AppUpgrade</code>, cancels stale <code>wiki_sync_poll</code> jobs and schedules a recurring 15-minute cron plus an initial 5-second sync.</p></blockquote>
-<hr>
-<h3>02 · Fetch Remote Manifests</h3>
-<blockquote><p><strong>Check for documentation and release updates</strong></p></blockquote>
-<blockquote><p>- Fetches <code>wiki-manifest.json</code> and <code>releases/manifest.json</code> from <code>raw.githubusercontent.com</code> using bounded 10-second timeouts and strict slug validation.</p></blockquote>
-<hr>
-<h3>03 · Dual-Write & Broadcast Engine</h3>
-<blockquote><p><strong>Publish wiki pages and public release threads</strong></p></blockquote>
-<blockquote><p>- Strips <code>shields.io</code> badges and writes <code>index/all-apps/<slug></code> and <code><slug></code> to both <code>v2</code> and <code>v1</code> wiki stores in bounded batches.</p></blockquote>
-<blockquote><p>- Posts release announcements for newly shipped public apps when <code>enable_release_announcements</code> is enabled.</p></blockquote>
-<hr>
-<h3>04 · Verification & Deduplication</h3>
-<blockquote><p><strong>Prevent stale caches and duplicate announcements</strong></p></blockquote>
-<blockquote><p>- Caches manifest hashes in Redis only after at least one wiki write succeeds, performs live <code>v2</code> read-back verification on single-app syncs, and tracks posted announcement versions in Redis.</p></blockquote>
-<hr>
 <h2>Quick Setup</h2>
 <ol>
-<li><strong>Install</strong>: Add <strong>WikiSync Bot</strong> to your subreddit.</li>
-<li><strong>Configure</strong>: Open <strong>Mod Tools > App Settings > WikiSync Bot</strong> to toggle <code>enable_release_announcements</code>.</li>
-<li><strong>Trigger Operations</strong>: Open the subreddit <code>...</code> menu, select <strong>WikiSync Bot</strong>, and run incremental sync, single-app sync, force sync, <code>bot_knowledge</code> sync, or manual release broadcast.</li>
+<li>Add <strong>WikiSync Bot</strong> to your subreddit from the Reddit App Directory.</li>
+<li>Open your subreddit menu (<code>...</code>) and select <strong>WikiSync Bot</strong>.</li>
+<li>Customize your options in <strong>Mod Tools > Installed Apps > WikiSync Bot</strong>.</li>
 </ol>
-<hr>
-<h2>Support</h2>
-<blockquote><p><strong>Community Support & Feature Requests</strong></p></blockquote>
-<blockquote><p>For questions, troubleshooting, or bug reports, join the official community:</p></blockquote>
-<blockquote><p><strong><a href="https://www.reddit.com/r/grantdb">https://www.reddit.com/r/grantdb</a></strong></p></blockquote>
+<h2>Fetch Domains</h2>
 <ul>
-<li><strong>User Guide</strong>: <a href="https://www.reddit.com/r/grantdb/wiki/wiki-sync-bot/">https://www.reddit.com/r/grantdb/wiki/wiki-sync-bot/</a></li>
-<li><strong>Technical Reference</strong>: <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/wiki-sync-bot/">https://www.reddit.com/r/grantdb/wiki/index/all-apps/wiki-sync-bot/</a></li>
+<li><code>raw.githubusercontent.com</code> — Allowed external connection for this app.</li>
 </ul>
-<hr>
+<h2>Support</h2>
+<p>Need help, found a bug, or have a feature request? Post in <strong><a href="https://www.reddit.com/r/grantdb">r/grantdb</a></strong> with the app name (<code>wiki-sync-bot</code>), what you expected, what happened, and any error details or screenshots.</p>
+<h2>Documentation</h2>
+<ul>
+<li><a href="https://www.reddit.com/r/grantdb/wiki/wiki-sync-bot/">Full User Guide</a></li>
+<li><a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/wiki-sync-bot/">Technical Reference & Settings Spec</a></li>
+</ul>
 <h2>Legal</h2>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/wiki-sync-bot/TERMS.md">Terms of Service</a></li>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/wiki-sync-bot/PRIVACY.md">Privacy Policy</a></li>
 </ul>
-<hr>
 <p>*Built for Reddit's moderator community.*</p>

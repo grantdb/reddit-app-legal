@@ -45,9 +45,8 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key patterns: node:http, automod_easy:meta
 
 ## Setup and Usage
-- Install: Add AutoMod Easy to your subreddit from the Reddit App Directory.
-- Open Studio: Launch AutoMod Easy from your subreddit moderation menu.
-- Audit & Test: Review your health scorecard, test new rules in the Sandbox, and deploy safely with automatic snapshot backups.
+- Add AutoMod Easy to your subreddit from the Reddit App Directory.
+- Open your subreddit menu (`...`) and select AutoMod Easy.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.

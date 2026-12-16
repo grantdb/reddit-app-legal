@@ -49,8 +49,10 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Hashes (structured records & alias indices)
 
 ## Setup and Usage
-- Baseline version confirmation
-- Update your apps via Reddit's Mod Tools > Installed Apps, then run Sync All Apps as Updated in the menu popout to lock in baselines.
+- Add App Update Checker to your subreddit from the Reddit App Directory.
+- Open your subreddit menu (`...`) and select App Update Checker.
+- Customize your options in Mod Tools > Installed Apps > App Update Checker.
+- Open any post or comment menu (`...`) and select App Update Checker.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.

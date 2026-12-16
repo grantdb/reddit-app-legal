@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T02:08:24.540Z",
+  "generatedAt": "2026-12-16T03:59:15.235Z",
   "subreddit": "grantdb",
   "apps": [
     {
@@ -216,9 +216,9 @@
         "playscraperbot"
       ],
       "setupSteps": [
-        "Install: Add Playscraper Bot via the Reddit App Directory.",
-        "Configure API Key: Obtain a Google Gemini API Key from Google AI Studio and add it in Mod Tools > App Settings > Playscraper Bot.",
-        "Customize: Choose enabled sources, delay settings, and your preferred Comment Detail Level."
+        "Add Playscraper Bot to your subreddit from the Reddit App Directory.",
+        "Open Mod Tools > Installed Apps > Playscraper Bot and add your Google Gemini API key (from Google AI Studio).",
+        "Choose your enabled sources, automation mode (Auto or Manual Only), check delay, and Comment Detail Level."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -536,9 +536,9 @@
         "distrofeedbot"
       ],
       "setupSteps": [
-        "Install: Add DistroFeed Bot to your subreddit via the Reddit App Directory.",
-        "Configure API Key: Navigate to Mod Tools > Installed Apps > DistroFeed Bot and provide a Google Gemini API Key (from `aistudio.google.com`).",
-        "Run on Demand: Open the subreddit menu (`...`), click DistroFeed Bot, and scout or review updates on your schedule."
+        "Add DistroFeed Bot to your subreddit from the Reddit App Directory.",
+        "Open Mod Tools > Installed Apps > DistroFeed Bot and add your Google Gemini API key (from Google AI Studio).",
+        "Open your subreddit menu (`...`) and select DistroFeed Bot whenever you want to scout or review updates."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -721,9 +721,9 @@
         "ring escape"
       ],
       "setupSteps": [
-        "Install: Add Ring Escape to your subreddit from the Reddit App Directory.",
-        "Create a Post: Open the subreddit menu and select Create Ring Escape Post.",
-        "Play & Compete: Members tap Play Mission on the post to start their run and climb the live leaderboard."
+        "Add Ring Escape to your subreddit from the Reddit App Directory.",
+        "Open your subreddit menu (`...`) and select Create Ring Escape Post.",
+        "Tap Play Mission on the new post to start playing and climb the leaderboard."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -1786,7 +1786,8 @@
       ],
       "setupSteps": [
         "Add GimmeCode Guard to your subreddit from the Reddit App Directory.",
-        "Open your subreddit menu (`...`) and select GimmeCode Guard Dashboard."
+        "Open your subreddit menu (`...`) and select GimmeCode Guard Dashboard.",
+        "Review your thresholds, phrases, and exemptions in the dashboard, and test sample comments in the built-in Simulator."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -2292,9 +2293,9 @@
         "sgteam dispatch"
       ],
       "setupSteps": [
-        "Install: Add SG Team Dispatch to your subreddit via the Reddit App Directory.",
-        "Create Post: Open the subreddit Moderator Menu (`...`) and select Create SG Team Dispatch Post.",
-        "Deploy & Compete: Community members assemble squads and launch missions directly from the post Feed Card."
+        "Add SG Team Dispatch to your subreddit from the Reddit App Directory.",
+        "Open your subreddit menu (`...`) and select Create SG Team Dispatch Post.",
+        "Launch a mission directly from the new post's Feed Card."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -2404,9 +2405,9 @@
         "utility"
       ],
       "setupSteps": [
-        "Install App: Install TestRank to your subreddit from the Reddit App Directory.",
-        "Generate Leaderboard Post: Open the subreddit overflow menu (`...`) and click Create TestRank Leaderboard Post to provision the pinned community board.",
-        "Reward & Rank: Developers click comment menus on helpful replies to confirm points and immediately trigger leaderboard and flair updates."
+        "Add TestRank to your subreddit from the Reddit App Directory.",
+        "Open your subreddit menu (`...`) and select Create TestRank Leaderboard Post to create the pinned community leaderboard.",
+        "Configure onboarding delivery and flair rules in Mod Tools > Installed Apps > TestRank."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -2469,15 +2470,18 @@
         "referencereplybot"
       ],
       "setupSteps": [
-        "Install: Add Reference Reply Bot to your subreddit and ensure a `Fixed` post flair template exists.",
-        "Configure: Open Mod Tools > App Settings > Reference Reply Bot to adjust `supportFlairs`, `completenessThreshold`, `fixedFlairName`, and `fixedFollowUpText`.",
-        "Seed Knowledge: Open the subreddit `...` menu and run GrantDB Support: Moderator Hub > Seed / Sync Knowledge Database (auto-seeds on first post if empty)."
+        "Add Reference Reply Bot to your subreddit and make sure a `Fixed` post flair template exists.",
+        "Open Mod Tools > Installed Apps > Reference Reply Bot to review your monitored support flairs, cooldown window, link cap, and custom reply templates.",
+        "Open the subreddit menu (`...`) and select GrantDB Support: Moderator Hub to seed or sync the knowledge base (it also auto-seeds on the first support post if empty)."
       ],
       "commonIssues": [],
       "troubleshooting": {
         "install_setup": [],
         "permissions_access": [],
-        "configuration": [],
+        "configuration": [
+          "Replies with your custom intro template, tailored troubleshooting tips, and up to your configured link cap (default 2).",
+          "Appends an optional resolution footer inviting the author to reply `fixed` once the problem is solved."
+        ],
         "syntax_formatting": [],
         "expected_behavior": [],
         "bug_report": [],
@@ -2534,9 +2538,9 @@
         "malp scout"
       ],
       "setupSteps": [
-        "Install: Add MALP-Scout to your subreddit via the Reddit App Directory.",
-        "Configure Settings (Optional)**: Open Mod Tools > Installed Apps > MALP-Scout to adjust Minimum Candidate Quality Tier (`Low` / `Medium` / `High`) or Default Post Flair Template ID.",
-        "Run on Demand: Select MALP: Launch Reconnaissance from the Subreddit or Post menu whenever you want to draft a spotlight post."
+        "Add MALP-Scout to your subreddit from the Reddit App Directory.",
+        "Open Mod Tools > Installed Apps > MALP-Scout to set your Minimum Candidate Quality Tier (`Low`, `Medium`, or `High`) and optional Default Post Flair Template ID.",
+        "Select MALP: Launch Reconnaissance from the subreddit or post menu (`...`) whenever you want to draft a spotlight post."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -2719,9 +2723,9 @@
         "rescue guard"
       ],
       "setupSteps": [
-        "Install: Add RescueGuard to your subreddit through the Reddit App Directory.",
-        "Launch Review: Open the subreddit menu and select GuardHub: RescueGuard Review Hub.",
-        "Configure: Open the Settings tab inside the Review Hub dashboard to set your batch size, minimum post age, lookback days, deduplication strategy, and spotlight flair/comment text."
+        "Add RescueGuard to your subreddit from the Reddit App Directory.",
+        "Open your subreddit menu (`...`) and select RescueGuard Review Hub.",
+        "Open the dashboard Settings tab to set your batch size, minimum post age, lookback window, deduplication mode, and spotlight flair/comment options."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -2777,11 +2781,7 @@
         "subsetup"
       ],
       "setupSteps": [
-        "![Reddit](https://img.shields.io/badge/Reddit-FF4500?style=for-the-badge&logo=reddit&logoColor=white)",
-        "![Devvit](https://img.shields.io/badge/Devvit-FF4500?style=for-the-badge)",
-        "![Security](https://img.shields.io/badge/Security-Hardened-red?style=for-the-badge)",
-        "![Category](https://img.shields.io/badge/Category-Moderation-blue?style=for-the-badge)",
-        "![Type](https://img.shields.io/badge/Type-Setup_Wizard-8A2BE2?style=for-the-badge)"
+        "Open your subreddit menu (`...`) and select Run Subreddit Setup Audit to open or create your private moderator-only setup post."
       ],
       "commonIssues": [],
       "troubleshooting": {

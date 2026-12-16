@@ -3,7 +3,7 @@
 # TestRank
 
 Category: Utility  
-Version: v0.0.48  
+Version: v0.0.51  
 Visibility: Unlisted  
 Summary: Automated community tester recognition, reputation, and leaderboard engine for beta testing subreddits.
 
@@ -52,23 +52,23 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key patterns: node:http, tr:dashboard_post_url:global, tr:leaderboard_post_url:global
 
 ## Setup and Usage
-- Install App: Install TestRank to your subreddit from the Reddit App Directory.
-- Generate Leaderboard Post: Open the subreddit overflow menu (`...`) and click Create TestRank Leaderboard Post to provision the pinned community board.
-- Reward & Rank: Developers click comment menus on helpful replies to confirm points and immediately trigger leaderboard and flair updates.
+- Add TestRank to your subreddit from the Reddit App Directory.
+- Open your subreddit menu (`...`) and select Create TestRank Leaderboard Post to create the pinned community leaderboard.
+- Configure onboarding delivery and flair rules in Mod Tools > Installed Apps > TestRank.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
-0.0.48 — 2026-12-14
+0.0.51 — 2026-12-16
 - Zero Wildcard postMessage('*') compliance: remove exitExpandedModeDirect() fallback from src/client/index.ts and rely solely on official exitExpandedMode(event).
 
-0.0.47 — 2026-12-13
-- Remove external Google Fonts links from public/index.html and public/leaderboard.html for Zero External Webview Assets compliance.
+0.0.50 — 2026-12-16
+- Remove unused legacy @devvit/public-api import/Devvit.addSettings block from src/server/index.ts and package.json (settings already declared natively in devvit.json).
 
-0.0.46 — 2026-11-16
-- Escape innerHTML XSS vectors, fail closed on mod checks, add nx dedupe lock, clamp leaderboard reversal & revoke badges, fix light-mode toast contrast, and align README
+0.0.49 — 2026-12-16
+- Zero Wildcard postMessage('*') compliance: remove exitExpandedModeDirect() fallback from src/client/index.ts and rely solely on official exitExpandedMode(event).
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/testrank/TERMS.md)

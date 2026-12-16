@@ -3,7 +3,7 @@
 # RescueGuard
 
 Category: Moderation  
-Version: v0.0.29  
+Version: v0.0.30  
 Visibility: Unlisted  
 Summary: Subreddit post-discovery & manual spotlight moderation engine for Reddit.
 
@@ -44,23 +44,23 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key patterns: node:http
 
 ## Setup and Usage
-- Install: Add RescueGuard to your subreddit through the Reddit App Directory.
-- Launch Review: Open the subreddit menu and select GuardHub: RescueGuard Review Hub.
-- Configure: Open the Settings tab inside the Review Hub dashboard to set your batch size, minimum post age, lookback days, deduplication strategy, and spotlight flair/comment text.
+- Add RescueGuard to your subreddit from the Reddit App Directory.
+- Open your subreddit menu (`...`) and select RescueGuard Review Hub.
+- Open the dashboard Settings tab to set your batch size, minimum post age, lookback window, deduplication mode, and spotlight flair/comment options.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.30 — 2026-12-16
+- Zero Wildcard postMessage('*') compliance: remove exitExpandedModeDirect() fallback from src/client/app.ts and rely solely on official exitExpandedMode(event).
+
 0.0.29 — 2026-12-14
 - Zero Wildcard postMessage('*') compliance: remove exitExpandedModeDirect() fallback from src/client/app.ts and rely solely on official exitExpandedMode(event).
 
 0.0.28 — 2026-11-16
 - Enforce moderator auth & cross-subreddit check on /api/*, add null-post guard, sanitize settings, batch scanner Redis lookups, and align README/version
-
-0.0.27 — 2026-11-09
-- Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/rescue-guard/TERMS.md)

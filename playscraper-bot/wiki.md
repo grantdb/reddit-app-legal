@@ -3,15 +3,12 @@
 # Playscraper Bot
 
 Category: Metadata  
-Version: v1.0.159  
+Version: v1.0.162  
 Visibility: Unlisted  
 Summary: AI-powered metadata extraction via Gemini 2.5. Eligibility-first processing with configurable delay. Security-hardened moderator gates.
 
 ## Overview
-> **Distinguished sticky comment**
-> - A formatted, stickied moderator comment summarizing the app is posted to the thread.
-
----
+- Posts and locks a distinguished sticky comment with the extracted details, a direct link to the listing, and a clear AI-assisted summary disclosure in the footer.
 
 ## Key Features
 - Not documented yet.
@@ -59,24 +56,23 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key patterns: playscraper:gemini_cooldown_until, playscraper:gemini_cooldown_streak, og:title
 
 ## Setup and Usage
-- Install: Add Playscraper Bot via the Reddit App Directory.
-- Configure API Key: Obtain a Google Gemini API Key from Google AI Studio and add it in Mod Tools > App Settings > Playscraper Bot.
-- Customize: Choose enabled sources, delay settings, and your preferred Comment Detail Level.
+- Add Playscraper Bot to your subreddit from the Reddit App Directory.
+- Open Mod Tools > Installed Apps > Playscraper Bot and add your Google Gemini API key (from Google AI Studio).
+- Choose your enabled sources, automation mode (Auto or Manual Only), check delay, and Comment Detail Level.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
-1.0.159 — 2026-12-04
-- Fix ModAction post approval trigger (match approvelink), verify live bot comment existence on approved Needs Review posts, clear stale processed markers, add 30s dedup lock and processOnModApprove setting
-- Fix `ModAction` trigger to match Reddit's `approvelink` post approval action (instead of `'approve'`), verify whether a live non-removed bot comment exists on approved posts (including posts released from the Needs Review queue), clear stale `processed:` markers when missing, add a 30s dedup lock, respect `automation_mode`, and expose the `processOnModApprove` setting toggle
+1.0.162 — 2026-12-16
+- Fleet SDK baseline upgrade to Devvit v0.15.0 (Expanded mode navigation and header title enhancements); verified 100% type-safe compilation, 276 passing unit tests, and 0 audit errors.
 
-1.0.158 — 2026-11-30
-- Fix Gemini HTTP 429 rate-limit bursts by skipping Gemini when HTML/JSON-LD already extracted core fields, gating Google Search grounding to empty-HTML fallback only, trimming HTML context to 12k chars, and escalating 429 cooldown (60s -> 5m -> 15m)
+1.0.161 — 2026-12-16
+- Fleet SDK baseline upgrade to Devvit v0.15.0 (Expanded mode navigation and header title enhancements); verified 100% type-safe compilation, 276 passing unit tests, and 0 audit errors.
 
-1.0.157 — 2026-11-24
-- Fail fast on Gemini HTTP 429 with immediate Redis cooldown to prevent Devvit job timeouts, fix Play Store downloads HTML regex, and merge HTML-extracted IAP status
+1.0.160 — 2026-12-16
+- Fleet SDK baseline upgrade to Devvit v0.15.0 (Expanded mode navigation and header title enhancements); verified 100% type-safe compilation, 276 passing unit tests, and 0 audit errors.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/playscraper-bot/TERMS.md)

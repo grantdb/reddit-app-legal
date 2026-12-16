@@ -50,9 +50,9 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key-Value Strings (deduplication & cooldown markers)
 
 ## Setup and Usage
-- Install: Add Screen Shot Bot to your subreddit via the Reddit App Directory.
-- Configure API Key & Target: Open Mod Tools > App Settings > Screen Shot Bot, add your Google Gemini API key, and select an Extraction Target.
-- Verify: Submit a test terminal screenshot or trigger Extract text from image (Gemini)** from a post's mod menu.
+- Add Screen-Shot Bot to your subreddit from the Reddit App Directory.
+- Customize your options in Mod Tools > Installed Apps > Screen-Shot Bot.
+- Open any post or comment menu (`...`) and select Screenshot Bot: Extract Text.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.

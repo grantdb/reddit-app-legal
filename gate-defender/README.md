@@ -51,23 +51,15 @@ Gate Defender is an interactive custom-post arcade survival shooter that runs di
 2. **Create a Game Post**: Open the subreddit menu and select **Create Gate Defender Game**.
 3. **Play & Compete**: Tap **LAUNCH GAME** on the new post to start defending the gate and climb the SGC Operatives leaderboard.
 
----
-
 ## Support
+Need help, found a bug, or have a feature request? Post in **[r/grantdb](https://www.reddit.com/r/grantdb)** with the app name (`gate-defender`), what you expected, what happened, and any error details or screenshots.
 
-> **Community Support & Feature Requests**
-> For questions, troubleshooting, or bug reports, join the official community:
-> **[https://www.reddit.com/r/grantdb](https://www.reddit.com/r/grantdb)**
-
-- **User Guide**: [https://www.reddit.com/r/grantdb/wiki/gate-defender/](https://www.reddit.com/r/grantdb/wiki/gate-defender/)
-- **Technical Reference**: [https://www.reddit.com/r/grantdb/wiki/index/all-apps/gate-defender/](https://www.reddit.com/r/grantdb/wiki/index/all-apps/gate-defender/)
-
----
+## Documentation
+- [Full User Guide](https://www.reddit.com/r/grantdb/wiki/gate-defender/)
+- [Technical Reference & Settings Spec](https://www.reddit.com/r/grantdb/wiki/index/all-apps/gate-defender/)
 
 ## Legal
-
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/gate-defender/TERMS.md)
 - [Privacy Policy](https://github.com/grantdb/reddit-app-legal/blob/main/gate-defender/PRIVACY.md)
 
----
 *Built for fun on Reddit*

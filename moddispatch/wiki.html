@@ -2,32 +2,12 @@
 <h1>Mod Dispatch</h1>
 
 <p>Category: Moderation<br>
-Version: v0.0.6<br>
+Version: v0.0.8<br>
 Visibility: Unlisted<br>
 Summary: Mod Dispatch adds shared ownership, live coordination, suggestions, and handoffs to the Reddit mod queue.</p>
 
 <h2>Overview</h2>
 <p>Mod Dispatch adds shared ownership, live coordination, suggestions, and handoffs to the Reddit mod queue.</p>
-
-<h2>Key Features</h2>
-<ul>
-<li>Claim for Review: Marks item as actively claimed. Automatically prevents simultaneous claims with informative collision notices ("This item is already claimed by u/example").</li>
-<li>Release Claim: Allows the claimant to return an item to the unclaimed queue with optional context (e.g., "Need more context", "Not my area").</li>
-<li>Inactivity Timeout: Claims automatically release back to the team after a configurable duration (10, 15, 30, or 60 minutes) if no action is taken.</li>
-<li>Senior Moderator Overrides: Senior moderators can safely override stale or stalled claims, with every override recorded in the immutable audit trail.</li>
-<li>Suggest to Another Mod: Routes cases to specific teammates with urgency flags (Normal, Needs review soon, Urgent) and contextual notes.</li>
-<li>Hand Off Ownership: Transfers active ownership during shift changes, preserving all prior notes, claim history, and audit events.</li>
-<li>Shared Moderator Notes: Attach private notes with quick presets ("Needs second opinion", "Waiting on user", "Repeat offender", "Escalate", "Needs rule clarification") or free text. Notes persist permanently.</li>
-<li>Team Escalation: Flag complex cases for senior review with standardized escalation categories (safety/legal, rule changes, repeated abuse, appeals).</li>
-<li>Standard Non-Scrollable Status Page: Strict Canonical Scroller Standard v2.1 compliance. Fits within the visible feed viewport without internal vertical scrolling.</li>
-<li>Live 6-Tile Queue Summary: Instant scannability across Unclaimed, Mine, Teammates, Suggested, Escalated, and Resolved items.</li>
-<li>Team Presence Tracking: Real-time detection of active moderators and high-level workload indicators (e.g. "u/modA — reviewing 2 items").</li>
-<li>Expanded Dashboard: Full tabbed interface featuring queue filtering, search, multi-item batch operations, workload balance, and audit activity streams.</li>
-<li>Select multiple queue items for bulk claim, release, suggest, handoff, note, or escalation.</li>
-<li>Automated pre-flight check detects items already claimed by teammates and skips them with clear conflict reporting, guaranteeing safety across concurrent operations.</li>
-<li>Native Action Detection (`onModAction`)**: Automatically detects approve, remove, spam, and ban actions taken in Reddit's native interface, closes the corresponding coordination case, releases the lock, and logs the outcome.</li>
-<li>Discord & Slack Webhooks: Optional real-time alerts for urgent escalations, queue thresholds, or handoffs.</li>
-</ul>
 
 <h2>Permissions Used</h2>
 <ul>
@@ -72,10 +52,10 @@ Summary: Mod Dispatch adds shared ownership, live coordination, suggestions, and
 
 <h2>Setup and Usage</h2>
 <ul>
-<li>Install App: Install Mod Dispatch on your subreddit via the Reddit Developer Portal.</li>
-<li>Open Dashboard: From your subreddit menu, select Mod Dispatch: Dashboard to initialize the pinned control center.</li>
-<li>Configure Team Rules: In the dashboard Settings tab, set your team claim timeout (default: 15 minutes) and designate senior moderators.</li>
-<li>Coordinate from the Queue: Open the unified Mod Dispatch menu item on any post or comment in your native Reddit queue to claim, release, add shared notes, suggest, hand off, escalate, resolve, or inspect case status.</li>
+<li>Add Mod Dispatch to your subreddit from the Reddit App Directory.</li>
+<li>Open your subreddit menu (`...`) and select Mod Dispatch: Dashboard.</li>
+<li>Customize your preferences in the dashboard Settings tab.</li>
+<li>Open any post or comment menu (`...`) and select Mod Dispatch.</li>
 </ul>
 
 <h2>Troubleshooting</h2>

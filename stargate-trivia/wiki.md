@@ -45,9 +45,8 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key patterns: node:http, node:events
 
 ## Setup and Usage
-- Install: Add Stargate Trivia to your subreddit via the Reddit App Directory.
-- Launch: Open the subreddit menu (`...`) and select Create Stargate Trivia Post.
-- Play: Community members tap the post to play and compete on the persistent leaderboard with zero ongoing moderation required.
+- Add Stargate Trivia to your subreddit from the Reddit App Directory.
+- Open your subreddit menu (`...`) and select Create Stargate Trivia Post.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.

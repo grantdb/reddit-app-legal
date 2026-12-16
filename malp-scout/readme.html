@@ -1,56 +1,57 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/malp-scout">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
 <h1>MALP-Scout</h1>
-<blockquote><p><strong>Manual-only Stargate SG-1 content scouting and post drafting tool for Reddit moderators.</strong></p></blockquote>
-<p><strong>MALP-Scout</strong> is an on-demand Stargate SG-1 content scout built for subreddit moderators. Using a local, hand-curated SG-1 knowledge base with strict zero-crossover filtering, it surfaces cast birthdays, episode spotlights, and show milestones for moderator preview, editing, and optional publishing — with zero external network calls, background schedulers, or automatic posting.</p>
+<blockquote><p>Manual-only Stargate SG-1 content scout and post drafting tool for subreddit moderators.</p></blockquote>
+<p>MALP-Scout is an on-demand Stargate SG-1 content scout built for subreddit moderators. Using a bundled, hand-curated SG-1 knowledge base with strict zero-crossover filtering, it surfaces cast birthdays, episode spotlights, and show anniversaries for moderator review, editing, and optional publishing — with zero external network calls, background schedulers, or automatic posting.</p>
 <hr>
 <h2>At a Glance</h2>
 <ul>
-<li><strong>100% Manual & Moderator Control</strong>: Triggered strictly via <strong>MALP: Launch Reconnaissance</strong> in the Subreddit or Post Mod Menu. Zero auto-posting or background crons.</li>
-<li><strong>Local Curated SG-1 Knowledge Base</strong>: Hand-reviewed dataset covering SG-1 main/recurring cast birthdays, notable episode air dates, and franchise milestones.</li>
-<li><strong>Strict Zero-Crossover Policy</strong>: Enforces SG-1-only filtering, excluding Stargate Atlantis (SGA) and Stargate Universe (SGU) crossover content.</li>
-<li><strong>Configurable Quality Floor & Flair</strong>: Moderators can configure the minimum quality tier (<code>Low</code>, <code>Medium</code>, <code>High</code>) and default post flair template ID in <strong>Mod Tools > Installed Apps > MALP-Scout</strong>.</li>
+<li><strong>100% Manual Moderator Control</strong>: Runs only when a moderator selects <strong>MALP: Launch Reconnaissance</strong> from the subreddit or post menu (<code>...</code>). Never auto-posts or runs background schedules.</li>
+<li><strong>Bundled Curated SG-1 Knowledge Base</strong>: Hand-reviewed local dataset covering SG-1 cast birthdays, notable episode spotlights, and franchise anniversaries — zero external API calls and zero Redis storage.</li>
+<li><strong>Strict SG-1-Only Filtering</strong>: Enforces zero-crossover filtering so Stargate Atlantis (SGA) and Stargate Universe (SGU) crossover items are excluded.</li>
+<li><strong>Configurable Quality Floor & Default Flair</strong>: Set your <strong>Minimum Candidate Quality Tier</strong> (<code>Low</code>, <code>Medium</code>, or <code>High</code>) and <strong>Default Post Flair Template ID</strong> in <strong>Mod Tools > Installed Apps > MALP-Scout</strong>.</li>
 </ul>
 <hr>
-<h2>How It Works: The 4-Step Operational Pipeline</h2>
-<h3>01 · Launch Reconnaissance</h3>
-<blockquote><p><strong>Moderator Menu Trigger</strong></p></blockquote>
-<blockquote><p>- Open the Subreddit Mod Menu (<code>...</code>) or any Post overflow menu and select <strong>MALP: Launch Reconnaissance</strong>.</p></blockquote>
-<blockquote><p>- Reads the subreddit's configured <strong>Minimum Candidate Quality Tier</strong> setting.</p></blockquote>
-<hr>
-<h3>02 · Score & Filter Candidates</h3>
-<blockquote><p><strong>Deterministic Local Scouting</strong></p></blockquote>
-<blockquote><p>- Evaluates records in the bundled <code>sg1_curated_knowledge.json</code> dataset, prioritizes today's birthdays/anniversaries, enforces SG-1-only filtering, and generates up to 10 ranked candidates.</p></blockquote>
-<blockquote><p>- Returns fewer candidates if fewer items meet the configured quality floor — never pads with filler.</p></blockquote>
-<hr>
-<h3>03 · Inspect & Edit</h3>
-<blockquote><p><strong>Pre-Publish Confirmation Form</strong></p></blockquote>
-<blockquote><p>- Choose a candidate from the picker to open the full title and Markdown editor.</p></blockquote>
-<blockquote><p>- Customize the title, body Markdown, spoiler flag, and optional default MALP post flair before publishing.</p></blockquote>
-<hr>
-<h3>04 · Publish Post</h3>
-<blockquote><p><strong>Moderator-Approved Submission</strong></p></blockquote>
-<blockquote><p>- Click <strong>Publish Post Now</strong> to submit the text post to the subreddit via the App Account.</p></blockquote>
-<blockquote><p>- If a configured flair template ID is rejected by Reddit, the app automatically retries submission without flair so publishing still succeeds.</p></blockquote>
+<h2>How It Works</h2>
+<h3>1. Launch Reconnaissance</h3>
+<ul>
+<li>Open the subreddit menu (<code>...</code>) or any post menu and select <strong>MALP: Launch Reconnaissance</strong>.</li>
+<li>Reads your configured <strong>Minimum Candidate Quality Tier</strong> setting.</li>
+</ul>
+<h3>2. Score & Filter Candidates</h3>
+<ul>
+<li>Evaluates the bundled Stargate SG-1 knowledge base, prioritizes today's birthdays and anniversaries, enforces SG-1-only filtering, and generates up to 10 ranked candidates.</li>
+<li>Returns only candidates that meet your quality floor — never pads the list with filler.</li>
+</ul>
+<h3>3. Review & Edit the Draft</h3>
+<ul>
+<li>Pick a candidate in <strong>MALP-Scout: Select Candidate</strong> to open <strong>MALP-Scout: Review & Edit Post</strong>.</li>
+<li>Edit the post title and Markdown body, toggle the spoiler flag, and choose whether to apply your default MALP post flair.</li>
+</ul>
+<h3>4. Publish on Approval</h3>
+<ul>
+<li>Click <strong>Publish Post Now</strong> to submit the text post to your subreddit.</li>
+<li>If a configured flair template ID is rejected by Reddit, MALP-Scout automatically retries publishing without flair so your post still goes through.</li>
+</ul>
 <hr>
 <h2>Quick Setup</h2>
 <ol>
-<li><strong>Install</strong>: Add <strong>MALP-Scout</strong> to your subreddit via the Reddit App Directory.</li>
-<li><strong>Configure Settings (Optional)</strong>: Open <strong>Mod Tools > Installed Apps > MALP-Scout</strong> to adjust <strong>Minimum Candidate Quality Tier</strong> (<code>Low</code> / <code>Medium</code> / <code>High</code>) or <strong>Default Post Flair Template ID</strong>.</li>
-<li><strong>Run on Demand</strong>: Select <strong>MALP: Launch Reconnaissance</strong> from the Subreddit or Post menu whenever you want to draft a spotlight post.</li>
+<li>Add <strong>MALP-Scout</strong> to your subreddit from the Reddit App Directory.</li>
+<li>Open <strong>Mod Tools > Installed Apps > MALP-Scout</strong> to set your <strong>Minimum Candidate Quality Tier</strong> (<code>Low</code>, <code>Medium</code>, or <code>High</code>) and optional <strong>Default Post Flair Template ID</strong>.</li>
+<li>Select <strong>MALP: Launch Reconnaissance</strong> from the subreddit or post menu (<code>...</code>) whenever you want to draft a spotlight post.</li>
 </ol>
 <hr>
 <h2>Support</h2>
-<blockquote><p><strong>Official Support Community</strong></p></blockquote>
-<blockquote><p>- Post questions, bug reports, or feature requests in <a href="https://www.reddit.com/r/grantdb">https://www.reddit.com/r/grantdb</a>.</p></blockquote>
-<blockquote><p>- Include the app name, what you expected, what happened, and any error text or screenshots.</p></blockquote>
-<blockquote><p>- <a href="https://www.reddit.com/r/grantdb/wiki/malp-scout/">Full User Guide</a></p></blockquote>
-<blockquote><p>- <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/malp-scout/">Technical Reference & Settings Spec</a></p></blockquote>
+<p>Need help, found a bug, or have a feature request? Post in <a href="https://www.reddit.com/r/grantdb">r/grantdb</a> with the app name (<code>malp-scout</code>), what you expected, what happened, and any error details or screenshots.</p>
+<hr>
+<h2>Documentation</h2>
+<ul>
+<li><a href="https://www.reddit.com/r/grantdb/wiki/malp-scout/">Full User Guide</a></li>
+<li><a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/malp-scout/">Technical Reference & Settings Spec</a></li>
+</ul>
 <hr>
 <h2>Legal</h2>
-<p>This application is subject to the following legal agreements:</p>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/malp-scout/TERMS.md">Terms of Service</a></li>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/malp-scout/PRIVACY.md">Privacy Policy</a></li>
 </ul>
-<hr>
 <p>*Built for Reddit's moderator community.*</p>

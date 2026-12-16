@@ -50,9 +50,8 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key patterns: node:http, wwe:hub:sub_123, wwe:show:raw-101, wwe:show:raw-101:matches, wwe:show:raw-101:match:m-1, wwe:show:show-1:predictions:wrestlingfan:m-1
 
 ## Setup and Usage
-- Install: Add Ultimate WWE Hub to your subreddit via the Reddit Developer portal.
-- Launch Anchor Hub: From your subreddit menu (`...`), select Create WWE Belts & Stats Hub Post and pin it as a community anchor.
-- Deploy Live Megathread: On broadcast night, select Create Monday Night Raw Live Megathread or Create Friday Night SmackDown Live Megathread, then run the show from the Moderator Console.
+- Add Ultimate WWE Hub to your subreddit from the Reddit App Directory.
+- Open your subreddit menu (`...`) and select Create WWE Belts & Stats Hub Post.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.

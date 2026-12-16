@@ -67,10 +67,8 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key-Value Strings (deduplication & cooldown markers)
 
 ## Setup and Usage
-- Install: Add AI Checker to your subreddit through the Reddit App Directory.
-- Choose Mode: Open Mod Tools > Installed Apps > AI Checker and select Smart Hybrid (recommended) or Local Forensics Only (no API keys required).
-- Configure Output: Set your Minimum AI Score to Post Public Comment (default `6/10`) and Manual Scan Output Mode.
-- Optional API Keys: Add one or more provider API keys (Gemini, Sightengine, Hive, or GPTZero) for escalated consensus on inconclusive posts.
+- Add AI Checker to your subreddit from the Reddit App Directory.
+- Open any post or comment menu (`...`) and select AI Checker: Scan Post.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.

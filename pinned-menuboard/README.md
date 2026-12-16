@@ -1,72 +1,29 @@
 > **User Guide & Overview** | [View Deep Technical Reference & Settings Spec](https://www.reddit.com/r/grantdb/wiki/index/all-apps/pinned-menuboard)
 
 # Pinned Menuboard
+> **A centralized menu board for pinned posts**
 
-> **Overcome Reddit's 2-pin limit with an interactive, visual showcase featuring high-resolution previews, customizable themes, and in-webview moderator controls.**
-
-Pinned Menuboard gives your subreddit a stylish navigation hub and game launcher. By creating a persistent showcase of featured threads, announcements, or community resources, moderators can spotlight up to twelve posts simultaneously with single-tap post menu toggles or direct in-webview management.
-
----
-
-## At a Glance
-
-- **Bypass the 2-pin limit**: Feature from two to twelve community threads, wikis, or games simultaneously in an adaptive card grid (up to six cards per page that expand or shrink cleanly to fit the active count).
-- **Rich thumbnails & Reddit-hosted uploads**: Automatically extracts artwork from Reddit posts, rich previews, gallery items, and markdown body links, with direct **Upload Image** hosting to `i.redd.it`, Reddit image link support, and optional generic vector icons (external image links are not supported).
-- **Themes & Accent Colors**: Switch between Dark and Light themes and choose from five accent colors (Blue, Emerald, Amber, Violet, Crimson) with a single click.
-- **Community Highlights auto-unpin**: Automatically unpins posts from Reddit's native Community Highlights when featured, eliminating duplicate feed cards.
-- **In-webview moderator controls**: Customize board headers, adjust capacity, and reorder or remove cards directly inside the post.
-- **One-tap menu toggling**: Feature or remove posts instantly from the native Reddit post overflow menu.
-
----
-
-## How It Works: The 4-Step Operational Pipeline
-
-### 01 · Generate
-> **Create the master menuboard post**
-> - A moderator clicks **Generate Pinned Menuboard** from Subreddit Mod Tools to create the master custom post.
-
----
-
-### 02 · Sticky
-> **Pin to community highlights**
-> - The custom post is stickied to the top of your subreddit feed.
-
----
-
-### 03 · Feature & Unpin
-> **Curate posts from the menu or board**
-> - Open any post and click **Toggle on Menuboard** (or paste the post URL into the Customize panel). The post is added to the board and automatically unpinned from Community Highlights.
-
----
-
-### 04 · Customize
-> **Live board styling and ordering**
-> - Click **Customize** in the board header to adjust themes, change the board title, adjust slot capacity, or reorder active cards.
-
----
+## What It Includes
+- **Interactive Post**: Shows a compact Feed Card in your subreddit with an Expanded Full View.
+- **Generate Pinned Menuboard** (Subreddit menu, moderators only) — Create a new pinned menuboard post
+- **Toggle on Menuboard** (Post menu, moderators only) — Add or remove post from the menuboard
+- **Settings**: Configured inside the **Pinned Menuboard** dashboard's Settings tab (saved per subreddit).
 
 ## Quick Setup
-
-1. **Install**: Add **Pinned Menuboard** to your subreddit through the Reddit App Directory.
-2. **Generate Board**: Select **Generate Pinned Menuboard** from Subreddit Mod Tools.
-3. **Feature Threads**: Open any post menu (`...`) and click **Toggle on Menuboard**, or use the in-webview **Customize** panel.
-
----
+1. Add **Pinned Menuboard** to your subreddit from the Reddit App Directory.
+2. Open your subreddit menu (`...`) and select **Generate Pinned Menuboard**.
+3. Customize your preferences in the dashboard **Settings** tab.
+4. Open any post or comment menu (`...`) and select **Toggle on Menuboard**.
 
 ## Support
+Need help, found a bug, or have a feature request? Post in **[r/grantdb](https://www.reddit.com/r/grantdb)** with the app name (`pinned-menuboard`), what you expected, what happened, and any error details or screenshots.
 
-> **Need Help?** Post in [https://www.reddit.com/r/grantdb](https://www.reddit.com/r/grantdb) with the app name, what you expected, what happened, and any error text or screenshots.
->
-> - **User Guide**: [https://www.reddit.com/r/grantdb/wiki/pinned-menuboard/](https://www.reddit.com/r/grantdb/wiki/pinned-menuboard/)
-> - **Technical Reference**: [https://www.reddit.com/r/grantdb/wiki/index/all-apps/pinned-menuboard/](https://www.reddit.com/r/grantdb/wiki/index/all-apps/pinned-menuboard/)
-
----
+## Documentation
+- [Full User Guide](https://www.reddit.com/r/grantdb/wiki/pinned-menuboard/)
+- [Technical Reference & Settings Spec](https://www.reddit.com/r/grantdb/wiki/index/all-apps/pinned-menuboard/)
 
 ## Legal
-
-This application is subject to the following legal agreements:
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/pinned-menuboard/TERMS.md)
 - [Privacy Policy](https://github.com/grantdb/reddit-app-legal/blob/main/pinned-menuboard/PRIVACY.md)
 
----
 *Built for Reddit's moderator community.*

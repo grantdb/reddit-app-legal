@@ -3,7 +3,7 @@
 # MALP-Scout
 
 Category: Moderation  
-Version: v0.0.24  
+Version: v0.0.25  
 Visibility: Unlisted  
 Summary: Manual-only Stargate SG-1 content scout for subreddit moderators.
 
@@ -42,23 +42,23 @@ Subreddit moderators configure the app in Mod Tools -> App Settings.
 This app does not store persistent state in Redis.
 
 ## Setup and Usage
-- Install: Add MALP-Scout to your subreddit via the Reddit App Directory.
-- Configure Settings (Optional)**: Open Mod Tools > Installed Apps > MALP-Scout to adjust Minimum Candidate Quality Tier (`Low` / `Medium` / `High`) or Default Post Flair Template ID.
-- Run on Demand: Select MALP: Launch Reconnaissance from the Subreddit or Post menu whenever you want to draft a spotlight post.
+- Add MALP-Scout to your subreddit from the Reddit App Directory.
+- Open Mod Tools > Installed Apps > MALP-Scout to set your Minimum Candidate Quality Tier (`Low`, `Medium`, or `High`) and optional Default Post Flair Template ID.
+- Select MALP: Launch Reconnaissance from the subreddit or post menu (`...`) whenever you want to draft a spotlight post.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.25 — 2026-12-16
+- No pending release queued
+
 0.0.24 — 2026-12-14
 - Audit fixes: add importance_floor and default_flair_id app settings, add automatic no-flair retry fallback on submitPost, and upgrade README to 3-Tier standard (remove shields badges and legacy flowchart image).
 
 0.0.23 — 2026-11-09
 - Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.
-
-0.0.22 — 2026-11-03
-- Standard fleet synchronization and maintenance.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/malp-scout/TERMS.md)

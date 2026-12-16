@@ -74,10 +74,8 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key-Value Strings (deduplication & cooldown markers)
 
 ## Setup and Usage
-- Install: Add Post Title Check to your subreddit through the Reddit App Directory.
-- Configure Rules: Open Mod Tools > Installed Apps > Post Title Check to configure title rules, optional body checks, exemptions, and locking options.
-- Add Banned Words: Enter prohibited clickbait phrases separated by commas.
-- Save: Automated title validation begins immediately on all incoming community submissions.
+- Add Post Title Check to your subreddit from the Reddit App Directory.
+- Customize your options in Mod Tools > Installed Apps > Post Title Check.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.

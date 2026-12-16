@@ -61,9 +61,9 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key patterns: piracy-guard:circuit-breaker, piracy-guard:onboarding:tested, node:http, piracy-guard:config:current, piracy-guard:config:history, piracy-guard:config:lock
 
 ## Setup and Usage
-- Install: Add Piracy Guard to your subreddit from the Reddit App Directory.
-- Open Control Center: Launch Piracy Guard: Dashboard from your subreddit moderation menu.
-- Configure & Test: Set your Enforcement Mode, Minimum Confidence, and categories in the Configuration and Preset Rules tabs, then verify behavior with the Test Console.
+- Add Piracy Guard to your subreddit from the Reddit App Directory.
+- Open your subreddit menu (`...`) and select Piracy Guard: Dashboard.
+- Open any post or comment menu (`...`) and select Piracy Guard: Mark false positive.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.

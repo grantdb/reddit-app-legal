@@ -2,7 +2,7 @@
 <h1>RescueGuard</h1>
 
 <p>Category: Moderation<br>
-Version: v0.0.29<br>
+Version: v0.0.30<br>
 Visibility: Unlisted<br>
 Summary: Subreddit post-discovery & manual spotlight moderation engine for Reddit.</p>
 
@@ -38,9 +38,9 @@ Summary: Subreddit post-discovery & manual spotlight moderation engine for Reddi
 
 <h2>Setup and Usage</h2>
 <ul>
-<li>Install: Add RescueGuard to your subreddit through the Reddit App Directory.</li>
-<li>Launch Review: Open the subreddit menu and select GuardHub: RescueGuard Review Hub.</li>
-<li>Configure: Open the Settings tab inside the Review Hub dashboard to set your batch size, minimum post age, lookback days, deduplication strategy, and spotlight flair/comment text.</li>
+<li>Add RescueGuard to your subreddit from the Reddit App Directory.</li>
+<li>Open your subreddit menu (`...`) and select RescueGuard Review Hub.</li>
+<li>Open the dashboard Settings tab to set your batch size, minimum post age, lookback window, deduplication mode, and spotlight flair/comment options.</li>
 </ul>
 
 <h2>Troubleshooting</h2>
@@ -50,12 +50,12 @@ Summary: Subreddit post-discovery & manual spotlight moderation engine for Reddi
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.30 — 2026-12-16<br>
+Zero Wildcard postMessage('*') compliance: remove exitExpandedModeDirect() fallback from src/client/app.ts and rely solely on official exitExpandedMode(event).</p>
 <p>0.0.29 — 2026-12-14<br>
 Zero Wildcard postMessage('*') compliance: remove exitExpandedModeDirect() fallback from src/client/app.ts and rely solely on official exitExpandedMode(event).</p>
 <p>0.0.28 — 2026-11-16<br>
 Enforce moderator auth & cross-subreddit check on /api/*, add null-post guard, sanitize settings, batch scanner Redis lookups, and align README/version</p>
-<p>0.0.27 — 2026-11-09<br>
-Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.</p>
 
 <h2>Links</h2>
 <ul>

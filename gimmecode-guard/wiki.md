@@ -3,7 +3,7 @@
 # GimmeCode Guard
 
 Category: Moderation  
-Version: v0.0.55  
+Version: v0.0.56  
 Visibility: Unlisted  
 Summary: Detects low-effort give me code requests
 
@@ -47,23 +47,23 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key patterns: node:http, gimmecode_guard:dashboard_post_id, gimmecode_guard:creation_lock
 
 ## Setup and Usage
-- Install: Add GimmeCode Guard to your subreddit via the Reddit App Directory.
-- Configure Thresholds: Open Mod Tools > App Settings > GimmeCode Guard (or the Control Center) to tune scoring thresholds, exemptions, and cooldowns.
-- Verify: Monitor initial evaluations in the dashboard and adjust thresholds to fit your community's norms.
+- Add GimmeCode Guard to your subreddit from the Reddit App Directory.
+- Open your subreddit menu (`...`) and select GimmeCode Guard Dashboard.
+- Review your thresholds, phrases, and exemptions in the dashboard, and test sample comments in the built-in Simulator.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.56 — 2026-12-16
+- Adopted full-width sleek slider navigation tab bar with active tab auto-scroll-into-view; eliminated circular flanking arrows (nav-arrow-btn) and floating page scroll controls; implemented fleet standard browser history coordinator (pushState and popstate) with direct platform modal exit dispatch (exitExpandedModeDirect) to prevent accidental webview closure and placeholder flashing inside expanded modal; verified and passed live user playtest on r/word_guard_dev.
+
 0.0.55 — 2026-12-04
 - Queue Attribution Standard: attach visible GimmeCode Guard removal notes (addRemovalNote) on Tier 3 comment removals and unlisted dashboard post
 
 0.0.54 — 2026-11-24
 - Replace broken Collapse button with working Exit button (fix stale isDraggingRef guard, preserve trusted click gesture for exitExpandedMode, remove premature unmount, add html mode classes and viewport zoom compliance)
-
-0.0.53 — 2026-11-18
-- Add single retry for transient gRPC 500 errors during OP post fetch
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/gimmecode-guard/TERMS.md)

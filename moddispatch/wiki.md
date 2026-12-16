@@ -3,7 +3,7 @@
 # Mod Dispatch
 
 Category: Moderation  
-Version: v0.0.6  
+Version: v0.0.8  
 Visibility: Unlisted  
 Summary: Mod Dispatch adds shared ownership, live coordination, suggestions, and handoffs to the Reddit mod queue.
 
@@ -11,22 +11,7 @@ Summary: Mod Dispatch adds shared ownership, live coordination, suggestions, and
 Mod Dispatch adds shared ownership, live coordination, suggestions, and handoffs to the Reddit mod queue.
 
 ## Key Features
-- Claim for Review: Marks item as actively claimed. Automatically prevents simultaneous claims with informative collision notices ("This item is already claimed by u/example").
-- Release Claim: Allows the claimant to return an item to the unclaimed queue with optional context (e.g., "Need more context", "Not my area").
-- Inactivity Timeout: Claims automatically release back to the team after a configurable duration (10, 15, 30, or 60 minutes) if no action is taken.
-- Senior Moderator Overrides: Senior moderators can safely override stale or stalled claims, with every override recorded in the immutable audit trail.
-- Suggest to Another Mod: Routes cases to specific teammates with urgency flags (Normal, Needs review soon, Urgent) and contextual notes.
-- Hand Off Ownership: Transfers active ownership during shift changes, preserving all prior notes, claim history, and audit events.
-- Shared Moderator Notes: Attach private notes with quick presets ("Needs second opinion", "Waiting on user", "Repeat offender", "Escalate", "Needs rule clarification") or free text. Notes persist permanently.
-- Team Escalation: Flag complex cases for senior review with standardized escalation categories (safety/legal, rule changes, repeated abuse, appeals).
-- Standard Non-Scrollable Status Page: Strict Canonical Scroller Standard v2.1 compliance. Fits within the visible feed viewport without internal vertical scrolling.
-- Live 6-Tile Queue Summary: Instant scannability across Unclaimed, Mine, Teammates, Suggested, Escalated, and Resolved items.
-- Team Presence Tracking: Real-time detection of active moderators and high-level workload indicators (e.g. "u/modA — reviewing 2 items").
-- Expanded Dashboard: Full tabbed interface featuring queue filtering, search, multi-item batch operations, workload balance, and audit activity streams.
-- Select multiple queue items for bulk claim, release, suggest, handoff, note, or escalation.
-- Automated pre-flight check detects items already claimed by teammates and skips them with clear conflict reporting, guaranteeing safety across concurrent operations.
-- Native Action Detection (`onModAction`)**: Automatically detects approve, remove, spam, and ban actions taken in Reddit's native interface, closes the corresponding coordination case, releases the lock, and logs the outcome.
-- Discord & Slack Webhooks: Optional real-time alerts for urgent escalations, queue thresholds, or handoffs.
+- Not documented yet.
 
 ## Permissions Used
 - reddit: Reddit API access (moderation actions, post/comment fetching, modmail)
@@ -63,10 +48,10 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key patterns: ModDispatch:AlertSystem, ModDispatch:Sweeper, node:http
 
 ## Setup and Usage
-- Install App: Install Mod Dispatch on your subreddit via the Reddit Developer Portal.
-- Open Dashboard: From your subreddit menu, select Mod Dispatch: Dashboard to initialize the pinned control center.
-- Configure Team Rules: In the dashboard Settings tab, set your team claim timeout (default: 15 minutes) and designate senior moderators.
-- Coordinate from the Queue: Open the unified Mod Dispatch menu item on any post or comment in your native Reddit queue to claim, release, add shared notes, suggest, hand off, escalate, resolve, or inspect case status.
+- Add Mod Dispatch to your subreddit from the Reddit App Directory.
+- Open your subreddit menu (`...`) and select Mod Dispatch: Dashboard.
+- Customize your preferences in the dashboard Settings tab.
+- Open any post or comment menu (`...`) and select Mod Dispatch.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.

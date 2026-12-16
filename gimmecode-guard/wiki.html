@@ -2,7 +2,7 @@
 <h1>GimmeCode Guard</h1>
 
 <p>Category: Moderation<br>
-Version: v0.0.55<br>
+Version: v0.0.56<br>
 Visibility: Unlisted<br>
 Summary: Detects low-effort give me code requests</p>
 
@@ -45,9 +45,9 @@ Summary: Detects low-effort give me code requests</p>
 
 <h2>Setup and Usage</h2>
 <ul>
-<li>Install: Add GimmeCode Guard to your subreddit via the Reddit App Directory.</li>
-<li>Configure Thresholds: Open Mod Tools > App Settings > GimmeCode Guard (or the Control Center) to tune scoring thresholds, exemptions, and cooldowns.</li>
-<li>Verify: Monitor initial evaluations in the dashboard and adjust thresholds to fit your community's norms.</li>
+<li>Add GimmeCode Guard to your subreddit from the Reddit App Directory.</li>
+<li>Open your subreddit menu (`...`) and select GimmeCode Guard Dashboard.</li>
+<li>Review your thresholds, phrases, and exemptions in the dashboard, and test sample comments in the built-in Simulator.</li>
 </ul>
 
 <h2>Troubleshooting</h2>
@@ -57,12 +57,12 @@ Summary: Detects low-effort give me code requests</p>
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.56 — 2026-12-16<br>
+Adopted full-width sleek slider navigation tab bar with active tab auto-scroll-into-view; eliminated circular flanking arrows (nav-arrow-btn) and floating page scroll controls; implemented fleet standard browser history coordinator (pushState and popstate) with direct platform modal exit dispatch (exitExpandedModeDirect) to prevent accidental webview closure and placeholder flashing inside expanded modal; verified and passed live user playtest on r/word_guard_dev.</p>
 <p>0.0.55 — 2026-12-04<br>
 Queue Attribution Standard: attach visible GimmeCode Guard removal notes (addRemovalNote) on Tier 3 comment removals and unlisted dashboard post</p>
 <p>0.0.54 — 2026-11-24<br>
 Replace broken Collapse button with working Exit button (fix stale isDraggingRef guard, preserve trusted click gesture for exitExpandedMode, remove premature unmount, add html mode classes and viewport zoom compliance)</p>
-<p>0.0.53 — 2026-11-18<br>
-Add single retry for transient gRPC 500 errors during OP post fetch</p>
 
 <h2>Links</h2>
 <ul>

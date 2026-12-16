@@ -45,10 +45,8 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key patterns: node:http
 
 ## Setup and Usage
-- Install: Add User Board to your subreddit through the Reddit App Directory.
-- Create Board: Select Create Subreddit User Board from Subreddit Mod Tools.
-- Customize (Optional)**: Click Settings in the board header to pick a scoring preset, accent color, timeframe, or excluded bots list.
-- Pin: Sticky the generated post to showcase your top community contributors.
+- Add User Board to your subreddit from the Reddit App Directory.
+- Open your subreddit menu (`...`) and select Create Subreddit User Board.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.

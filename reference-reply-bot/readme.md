@@ -2,67 +2,59 @@
 
 # Reference Reply Bot
 
-> **Automated support intake, reference guidance, and `fixed` resolution tracking for `r/grantdb`.**
+> Automated support intake, tailored troubleshooting replies, and `fixed` resolution tracking for `r/grantdb`.
 
-Reference Reply Bot monitors new support posts in `r/grantdb`, scores app intent and intake completeness, posts tailored troubleshooting guidance with documentation links, and automatically updates post flair to `Fixed` when the author or a moderator replies `fixed`.
+Reference Reply Bot watches new support posts, identifies which app a post is asking about, replies with practical troubleshooting steps and documentation links, and updates the post flair to `Fixed` when the author or a moderator replies `fixed`.
 
 ---
 
 ## At a Glance
 
-- **Support Intake & App Matching**: Detects support posts (`PostSubmit` / `PostCreate`), matches fleet app aliases from Redis (`rrb:apps`, `rrb:aliases`), and scores intake completeness.
-- **Confidence-Shaped Replies**: Posts concise troubleshooting steps, likely causes, and wiki links while respecting per-user cooldowns and atomic Redis locks.
-- **Automated `fixed` Resolution**: Listens on `CommentSubmit` for `fixed` replies from the post author or a moderator, updates the post flair to `Fixed`, and asks the user to share what solved the issue.
-- **Moderator Hub Controls**: Includes a subreddit Moderator Hub (`Seed / Sync Knowledge Database`, `Clear My Testing Cooldown`, `Clear Knowledge Database`) and on-demand post analysis.
+- **Automatic Support Intake**: Monitors new posts matching your configured support flairs (default: `Support`, `Bug`, `Bug Report`, `Help`, `Question`) or detected support intent, with per-post deduplication and a configurable per-user cooldown (default 15 minutes; moderators bypass cooldown).
+- **App Matching & Completeness Checks**: Matches app names and aliases from the seeded knowledge base, checks whether key details are included, and adds a gentle reminder when important troubleshooting info is missing.
+- **Automated `fixed` Resolution**: Listens for `fixed` replies (also accepts `!fixed` or `/fixed`) from the post author or a moderator, applies the configured `Fixed` post flair template, and posts a follow-up asking what solved the issue.
+- **Moderator Menu Controls**: Includes **GrantDB Support: Moderator Hub** on the subreddit menu (seed/sync knowledge base, clear your testing cooldown, or clear cache) and **GrantDB Support: Analyze & Reply to Post** on any post menu for on-demand replies.
 
 ---
 
-## How It Works: The 4-Step Operational Pipeline
+## How It Works
 
-### 01 · Support Post Intake & Deduplication
-> **Filter, lock, and prevent duplicate replies on new posts**
-> - Evaluates `PostSubmit` and `PostCreate` events against `supportFlairs` and `enabled` settings.
-> - Acquires a 30-second Redis `watch` lock (`rrb:processing:<postId>`) and checks `rrb:replied:<postId>` and user cooldowns.
+### 1. Monitor New Support Posts
+- Checks each new post against your enabled toggle, monitored support flairs, and detected support intent.
+- Prevents duplicate replies with a one-time reply record per post, a short concurrency lock, and your configured per-user cooldown window.
 
----
+### 2. Match the App & Check Intake Details
+- Scans the post title and body against the seeded knowledge base (sourced from `wiki/bot_knowledge`) to identify the app.
+- Scores how complete the report is against your completeness threshold to decide whether to append a missing-details reminder.
 
-### 02 · Intent Scoring & Completeness Analysis
-> **Identify the target app and missing diagnostic details**
-> - Scores post title and body against the seeded Redis knowledge base (`bot_knowledge`).
-> - Evaluates completeness against `completenessThreshold` to choose `normal`, `hybrid`, or `missing_app` reply mode.
+### 3. Post Troubleshooting Guidance
+- Replies with your custom intro template, tailored troubleshooting tips, and up to your configured link cap (default 2).
+- Appends an optional resolution footer inviting the author to reply `fixed` once the problem is solved.
 
----
-
-### 03 · Reference Reply & Prompt Footer
-> **Deliver actionable guidance and invite confirmation**
-> - Posts troubleshooting steps and up to `maxLinksPerReply` documentation links.
-> - Appends `resolutionFooterText` inviting the user to reply `fixed` once resolved.
-
----
-
-### 04 · `fixed` Reply Detection & Flair Update
-> **Close the loop when the issue is resolved**
-> - Listens on `CommentSubmit` for exact `fixed` replies from the post author (OP) or a subreddit moderator.
-> - Applies the `fixedFlairName` post flair template (`Fixed`) and replies asking the user to describe what fixed the issue.
+### 4. Track `fixed` Confirmations
+- When the post author or a subreddit moderator replies `fixed`, applies your configured `Fixed` post flair template.
+- Posts a follow-up asking the user to briefly share what fixed the issue so future readers benefit.
 
 ---
 
 ## Quick Setup
 
-1. **Install**: Add **Reference Reply Bot** to your subreddit and ensure a `Fixed` post flair template exists.
-2. **Configure**: Open **Mod Tools > App Settings > Reference Reply Bot** to adjust `supportFlairs`, `completenessThreshold`, `fixedFlairName`, and `fixedFollowUpText`.
-3. **Seed Knowledge**: Open the subreddit `...` menu and run **GrantDB Support: Moderator Hub > Seed / Sync Knowledge Database** (auto-seeds on first post if empty).
+1. Add **Reference Reply Bot** to your subreddit and make sure a `Fixed` post flair template exists.
+2. Open **Mod Tools > Installed Apps > Reference Reply Bot** to review your monitored support flairs, cooldown window, link cap, and custom reply templates.
+3. Open the subreddit menu (`...`) and select **GrantDB Support: Moderator Hub** to seed or sync the knowledge base (it also auto-seeds on the first support post if empty).
 
 ---
 
 ## Support
 
-> **Community Support & Feature Requests**
-> For questions, troubleshooting, or bug reports, join the official community:
-> **[https://www.reddit.com/r/grantdb](https://www.reddit.com/r/grantdb)**
+Need help, found a bug, or have a feature request? Post in [r/grantdb](https://www.reddit.com/r/grantdb) with the app name (`reference-reply-bot`), what you expected, what happened, and any error details or screenshots.
 
-- **User Guide**: [https://www.reddit.com/r/grantdb/wiki/reference-reply-bot/](https://www.reddit.com/r/grantdb/wiki/reference-reply-bot/)
-- **Technical Reference**: [https://www.reddit.com/r/grantdb/wiki/index/all-apps/reference-reply-bot/](https://www.reddit.com/r/grantdb/wiki/index/all-apps/reference-reply-bot/)
+---
+
+## Documentation
+
+- [Full User Guide](https://www.reddit.com/r/grantdb/wiki/reference-reply-bot/)
+- [Technical Reference & Settings Spec](https://www.reddit.com/r/grantdb/wiki/index/all-apps/reference-reply-bot/)
 
 ---
 
@@ -71,5 +63,4 @@ Reference Reply Bot monitors new support posts in `r/grantdb`, scores app intent
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/reference-reply-bot/TERMS.md)
 - [Privacy Policy](https://github.com/grantdb/reddit-app-legal/blob/main/reference-reply-bot/PRIVACY.md)
 
----
 *Built for Reddit's moderator community.*

@@ -3,7 +3,7 @@
 # SG Team Dispatch
 
 Category: Interactive  
-Version: v0.0.11  
+Version: v0.0.12  
 Visibility: Unlisted  
 Summary: Replayable Stargate SG-1 inspired tactical mission command game.
 
@@ -46,23 +46,23 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key patterns: node:http, sgtd:daily
 
 ## Setup and Usage
-- Install: Add SG Team Dispatch to your subreddit via the Reddit App Directory.
-- Create Post: Open the subreddit Moderator Menu (`...`) and select Create SG Team Dispatch Post.
-- Deploy & Compete: Community members assemble squads and launch missions directly from the post Feed Card.
+- Add SG Team Dispatch to your subreddit from the Reddit App Directory.
+- Open your subreddit menu (`...`) and select Create SG Team Dispatch Post.
+- Launch a mission directly from the new post's Feed Card.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.12 — 2026-12-16
+- Implemented direct platform exit fallback dispatch (exitExpandedModeDirect), header, outcome, and leaderboard exit buttons, and browser back popstate coordinator to ensure pressing browser back returns cleanly to feed from expanded game and leaderboard screens; verified and passed live user playtest on r/word_guard_dev.
+
 0.0.11 — 2026-12-14
 - Audit fixes: enforce terminal-state & idempotency checks on /api/complete-mission, replace wildcard postMessage('*') with official exitExpandedMode, eliminate unsanitized innerHTML in leaderboard, isolate anonymous runs from leaderboard writes, add subreddit fallback on post-create, fix Expanded Mode scroll CSS, batch leaderboard Redis lookups with Promise.all, target node22+treeShaking, fix role SVGs, and upgrade README to 3-Tier standard.
 
 0.0.10 — 2026-11-09
 - Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.
-
-0.0.9 — 2026-10-27
-- Standard fleet synchronization and maintenance.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/sgteam-dispatch/TERMS.md)

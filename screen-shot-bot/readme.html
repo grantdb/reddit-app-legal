@@ -1,56 +1,37 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/screen-shot-bot">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
-<h1>Screen Shot Bot</h1>
-<blockquote><p><strong>Automated AI OCR and terminal-log transcription engine for technical support communities.</strong></p></blockquote>
-<p><strong>Screen Shot Bot</strong> bridges the gap between technical image uploads and searchable community data. Rather than forcing users to manually re-type long error logs from a photo, it uses Google Gemini Vision (<code>gemini-3.5-flash-lite</code>) to transcribe text from terminal windows, boot logs, and configuration screens into clean, indexable comments.</p>
-<hr>
-<h2>At a Glance</h2>
+<h1>Screen-Shot Bot</h1>
+<blockquote><p><strong>Extracts text from screenshots via Gemini</strong></p></blockquote>
+<h2>What It Includes</h2>
 <ul>
-<li><strong>Automated AI Transcription</strong>: Uses Gemini Vision to extract text from complex, grainy, or poorly lit technical screenshots.</li>
-<li><strong>Searchable Indexing</strong>: Converts static crash-log images into formatted code-block comments so future users can search for the same errors.</li>
-<li><strong>Configurable Targets</strong>: Restrict transcription to specific categories (Errors & Crash Logs, System Info, Config Files) or allow all terminal images.</li>
-<li><strong>Mod Approval Coverage</strong>: Safely re-processes held posts if they are later approved by a moderator, plus on-demand Mod Menu extraction.</li>
+<li><strong>Screenshot Bot: Extract Text</strong> (Post menu, moderators only) — Uses Gemini Vision to extract text from screenshots or terminal photos</li>
+<li><strong>Automatic</strong>: Checks new posts automatically when they are submitted.</li>
+<li><strong>Automatic</strong>: Stays in sync when moderators approve, remove, or act on items.</li>
+<li><strong>Background Maintenance</strong>: Process Post Delayed.</li>
+<li><strong>Settings</strong> (Mod Tools > Installed Apps > Screen-Shot Bot): Terms & Privacy, Gemini API Key, Comment Character Limit, Hourly Comment Rate Limit.</li>
 </ul>
-<hr>
-<h2>How It Works: The 4-Step Operational Pipeline</h2>
-<h3>01 · Image Post Detection</h3>
-<blockquote><p><strong>Submission & Mod-Approval Triggers</strong></p></blockquote>
-<blockquote><p>- Monitors new image posts and moderator-approved posts in the subreddit.</p></blockquote>
-<blockquote><p>- Downloads and base64-encodes the image for AI inspection.</p></blockquote>
-<hr>
-<h3>02 · Target Classification</h3>
-<blockquote><p><strong>Contextual Filtering</strong></p></blockquote>
-<blockquote><p>- Evaluates the image against your configured Extraction Target (e.g., Errors & Crash Logs).</p></blockquote>
-<blockquote><p>- Skips non-matching images cleanly without posting noise.</p></blockquote>
-<hr>
-<h3>03 · OCR Extraction</h3>
-<blockquote><p><strong>Gemini Vision Transcription</strong></p></blockquote>
-<blockquote><p>- Extracts terminal output, stack traces, or configuration lines into structured JSON rows.</p></blockquote>
-<blockquote><p>- Uses <code>gemini-3.5-flash-lite</code> with <code>gemini-3.6-flash</code> fallback and rate-limit protection.</p></blockquote>
-<hr>
-<h3>04 · Formatted Reply</h3>
-<blockquote><p><strong>Indexable Code-Block Comment</strong></p></blockquote>
-<blockquote><p>- Posts the transcribed text in a clean Markdown code block on the submission.</p></blockquote>
-<blockquote><p>- Supports on-demand re-runs via the post's <strong>Extract text from image (Gemini)</strong> mod menu action.</p></blockquote>
-<hr>
 <h2>Quick Setup</h2>
 <ol>
-<li><strong>Install</strong>: Add <strong>Screen Shot Bot</strong> to your subreddit via the Reddit App Directory.</li>
-<li><strong>Configure API Key & Target</strong>: Open <strong>Mod Tools > App Settings > Screen Shot Bot</strong>, add your Google Gemini API key, and select an Extraction Target.</li>
-<li><strong>Verify</strong>: Submit a test terminal screenshot or trigger <strong>Extract text from image (Gemini)</strong> from a post's mod menu.</li>
+<li>Add <strong>Screen-Shot Bot</strong> to your subreddit from the Reddit App Directory.</li>
+<li>Customize your options in <strong>Mod Tools > Installed Apps > Screen-Shot Bot</strong>.</li>
+<li>Open any post or comment menu (<code>...</code>) and select <strong>Screenshot Bot: Extract Text</strong>.</li>
 </ol>
-<hr>
+<h2>Fetch Domains</h2>
+<ul>
+<li><code>generativelanguage.googleapis.com</code> — AI analysis and extraction via Google Gemini.</li>
+<li><code>i.redd.it</code> — Reads Reddit-hosted images for inspection.</li>
+<li><code>preview.redd.it</code> — Reads Reddit preview images for inspection.</li>
+<li><code>imgur.com</code> — Allowed external connection for this app.</li>
+</ul>
 <h2>Support</h2>
-<blockquote><p><strong>Official Support Community</strong></p></blockquote>
-<blockquote><p>- Post questions, bug reports, or feature requests in <a href="https://www.reddit.com/r/grantdb">https://www.reddit.com/r/grantdb</a>.</p></blockquote>
-<blockquote><p>- Include the app name, what you expected, what happened, and any error text or screenshots.</p></blockquote>
-<blockquote><p>- <a href="https://www.reddit.com/r/grantdb/wiki/screen-shot-bot/">Full User Guide</a></p></blockquote>
-<blockquote><p>- <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/screen-shot-bot/">Technical Reference & Settings Spec</a></p></blockquote>
-<hr>
+<p>Need help, found a bug, or have a feature request? Post in <strong><a href="https://www.reddit.com/r/grantdb">r/grantdb</a></strong> with the app name (<code>screen-shot-bot</code>), what you expected, what happened, and any error details or screenshots.</p>
+<h2>Documentation</h2>
+<ul>
+<li><a href="https://www.reddit.com/r/grantdb/wiki/screen-shot-bot/">Full User Guide</a></li>
+<li><a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/screen-shot-bot/">Technical Reference & Settings Spec</a></li>
+</ul>
 <h2>Legal</h2>
-<p>This application is subject to the following legal agreements:</p>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/screen-shot-bot/TERMS.md">Terms of Service</a></li>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/screen-shot-bot/PRIVACY.md">Privacy Policy</a></li>
 </ul>
-<hr>
 <p>*Built for Reddit's moderator community.*</p>

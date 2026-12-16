@@ -75,12 +75,9 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Hashes (structured records & alias indices)
 
 ## Setup and Usage
-- Install: Add Suspended Remove to your subreddit through the Reddit App Directory.
-- Configure Pipeline: Open Mod Tools > Installed Apps > Suspended Remove.
-- Choose Waiting Mode: Select your preferred waiting-stage action (*Filter & Hide* recommended).
-- Historical Cleanup (Optional)**: Enable "Remove historical posts from suspended accounts" if you wish to purge older submissions from suspended users.
-- Save: Background queue scanning activates immediately with zero manual maintenance.
-- No more orphaned mod queue items. Clean, safe queue automation directly inside Reddit.*
+- Add Suspended Remove to your subreddit from the Reddit App Directory.
+- Open your subreddit menu (`...`) and select Suspended Remove: Waiting Queue & Scan.
+- Customize your options in Mod Tools > Installed Apps > Suspended Remove.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.

@@ -1,48 +1,49 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/ring-escape">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
 <h1>Ring Escape</h1>
-<blockquote><p><strong>Infiltrate a Goa'uld Serpent Flagship, sabotage critical subsystems, and escape through the Ring Transporter before the clock runs out.</strong></p></blockquote>
-<p>Ring Escape is a real-time stealth-action arcade game built directly for Reddit communities and Stargate SG-1 fans. Players navigate multi-deck grid maps, evade patrolling Serpent Guards, deploy tactical Zat'nik'tel stuns, and sabotage four ship subsystems to power the Ring Transporter and beam out.</p>
+<blockquote><p><strong>Infiltrate a Goa'uld Serpent Flagship, sabotage four ship subsystems, and escape through the Ring Transporter before time runs out.</strong></p></blockquote>
+<p>Ring Escape is a real-time stealth-action arcade game built for Reddit custom posts and Stargate SG-1 fans. Players navigate multi-deck grid maps, evade patrolling Serpent Guards, deploy tactical Zat'nik'tel stuns, and sabotage four subsystems to power the Ring Transporter and beam out.</p>
+<hr>
 <h2>At a Glance</h2>
 <ul>
-<li><strong>7 Tactical Ship Decks</strong>: Infiltrate increasingly secure decks from Forward Barracks to Throne Deck Omega with seamless in-memory transitions.</li>
-<li><strong>Real-Time Stealth & Zat Stuns</strong>: Evade Sentinel and Sweeper Serpent Guard patrols with dynamic line-of-sight and disable approaching guards with tactical Zat'nik'tel stuns.</li>
-<li><strong>Mobile & Desktop Controls</strong>: Smooth keyboard movement (<code>WASD</code> / Arrow keys) and responsive mobile touch D-pad with continuous hold-to-repeat support.</li>
-<li><strong>Verified Speedrun Leaderboard</strong>: Cryptographic run seeds, server-side duration verification, and a persistent Redis top-10 leaderboard per post.</li>
+<li><strong>7 Ship Decks</strong>: Infiltrate progressively tighter decks from Forward Barracks to Throne Deck Omega.</li>
+<li><strong>Real-Time Stealth & Zat Stuns</strong>: Evade Sentinel and Sweeper patrol cones or stun approaching guards with tactical Zat'nik'tel shots.</li>
+<li><strong>Desktop & Mobile Controls</strong>: Play with <code>WASD</code> / Arrow keys on desktop or the responsive touch D-pad on mobile.</li>
+<li><strong>Verified Speedrun Leaderboard</strong>: Server-side seed and duration validation powers a persistent top-10 leaderboard per post.</li>
 </ul>
-<h2>How It Works: The 4-Step Operational Pipeline</h2>
-<h3>01 · Launch Mission</h3>
-<blockquote><p><strong>One-click Full View deployment from the Feed Card</strong></p></blockquote>
-<blockquote><p>- A moderator creates a Ring Escape post via <strong>Create Ring Escape Post</strong> in the subreddit menu.</p></blockquote>
-<blockquote><p>- Players tap <strong>Play Mission</strong> to enter Full View and deploy onto the active Goa'uld ship deck.</p></blockquote>
 <hr>
-<h3>02 · Sabotage Four Subsystems</h3>
-<blockquote><p><strong>Navigate patrol corridors and arm charges under pressure</strong></p></blockquote>
-<blockquote><p>- Locate and hold-arm charges on the Command Relay, Shield Conduit, Engine Core, and Hangar Control.</p></blockquote>
-<blockquote><p>- Avoid alarm corridors and patrol cones while planning the fastest extraction route.</p></blockquote>
+<h2>How It Works</h2>
+<h3>1. Launch Mission</h3>
+<ul>
+<li>A moderator creates a game post via <strong>Create Ring Escape Post</strong> in the subreddit menu (<code>...</code>).</li>
+<li>Players tap <strong>Play Mission</strong> on the Feed Card to enter Full View.</li>
+</ul>
+<h3>2. Sabotage Four Subsystems</h3>
+<ul>
+<li>Locate and arm charges on the Command Relay, Shield Conduit, Engine Core, and Hangar Control while avoiding alarm corridors and patrols.</li>
+</ul>
+<h3>3. Evade or Stun Patrols</h3>
+<ul>
+<li>Track Sentinel and Sweeper patrol routes in real time and use Zat'nik'tel stuns when a path is blocked.</li>
+</ul>
+<h3>4. Extract & Record Score</h3>
+<ul>
+<li>Reach the Ring Chamber once all four subsystems are sabotaged to beam out and record your server-verified time on the post's top-10 leaderboard.</li>
+</ul>
 <hr>
-<h3>03 · Evade or Stun Patrols</h3>
-<blockquote><p><strong>Tactical stealth and Zat'nik'tel defense</strong></p></blockquote>
-<blockquote><p>- Track Sentinel and Sweeper patrol routes and alert states in real time.</p></blockquote>
-<blockquote><p>- Deploy Zat'nik'tel stuns when stealth paths are blocked to clear a safe corridor.</p></blockquote>
-<hr>
-<h3>04 · Extract & Record Speedrun Score</h3>
-<blockquote><p><strong>Ring Transporter extraction and server-verified ranking</strong></p></blockquote>
-<blockquote><p>- Reach the Ring Chamber once all four subsystems are sabotaged to beam out.</p></blockquote>
-<blockquote><p>- Server-side seed and duration checks validate the run and update the persistent top-10 leaderboard automatically.</p></blockquote>
 <h2>Quick Setup</h2>
 <ol>
-<li><strong>Install</strong>: Add <strong>Ring Escape</strong> to your subreddit from the Reddit App Directory.</li>
-<li><strong>Create a Post</strong>: Open the subreddit menu and select <strong>Create Ring Escape Post</strong>.</li>
-<li><strong>Play & Compete</strong>: Members tap <strong>Play Mission</strong> on the post to start their run and climb the live leaderboard.</li>
+<li>Add <strong>Ring Escape</strong> to your subreddit from the Reddit App Directory.</li>
+<li>Open your subreddit menu (<code>...</code>) and select <strong>Create Ring Escape Post</strong>.</li>
+<li>Tap <strong>Play Mission</strong> on the new post to start playing and climb the leaderboard.</li>
 </ol>
 <hr>
 <h2>Support</h2>
-<blockquote><p><strong>Community Support & Feature Requests</strong></p></blockquote>
-<blockquote><p>For questions, troubleshooting, or bug reports, join the official community:</p></blockquote>
-<blockquote><p><strong><a href="https://www.reddit.com/r/grantdb">https://www.reddit.com/r/grantdb</a></strong></p></blockquote>
+<p>Need help, found a bug, or have a feature request? Post in <strong><a href="https://www.reddit.com/r/grantdb">r/grantdb</a></strong> with the app name (<code>ring-escape</code>), what you expected, what happened, and any error details or screenshots.</p>
+<hr>
+<h2>Documentation</h2>
 <ul>
-<li><strong>User Guide</strong>: <a href="https://www.reddit.com/r/grantdb/wiki/ring-escape/">https://www.reddit.com/r/grantdb/wiki/ring-escape/</a></li>
-<li><strong>Technical Reference</strong>: <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/ring-escape/">https://www.reddit.com/r/grantdb/wiki/index/all-apps/ring-escape/</a></li>
+<li><a href="https://www.reddit.com/r/grantdb/wiki/ring-escape/">Full User Guide</a></li>
+<li><a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/ring-escape/">Technical Reference & Settings Spec</a></li>
 </ul>
 <hr>
 <h2>Legal</h2>
@@ -50,5 +51,4 @@
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/ring-escape/TERMS.md">Terms of Service</a></li>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/ring-escape/PRIVACY.md">Privacy Policy</a></li>
 </ul>
-<hr>
 <p>*Built for fun on Reddit*</p>

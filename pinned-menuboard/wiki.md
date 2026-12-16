@@ -44,9 +44,10 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key patterns: node:http
 
 ## Setup and Usage
-- Install: Add Pinned Menuboard to your subreddit through the Reddit App Directory.
-- Generate Board: Select Generate Pinned Menuboard from Subreddit Mod Tools.
-- Feature Threads: Open any post menu (`...`) and click Toggle on Menuboard, or use the in-webview Customize panel.
+- Add Pinned Menuboard to your subreddit from the Reddit App Directory.
+- Open your subreddit menu (`...`) and select Generate Pinned Menuboard.
+- Customize your preferences in the dashboard Settings tab.
+- Open any post or comment menu (`...`) and select Toggle on Menuboard.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.

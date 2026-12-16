@@ -50,10 +50,8 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key-Value Strings (deduplication & cooldown markers)
 
 ## Setup and Usage
-- Install: Add QueueClue to your subreddit from the Reddit App Directory.
-- Open Queue: Navigate to your subreddit's Needs Review queue in desktop Reddit Mod Tools.
-- Inspect Item: Open the item's moderator action menu and click QueueClue: Why filtered?** to view the review summary.
-- Optional Settings: Configure Mod Tools > Installed Apps > QueueClue to toggle author subreddit history (`showAuthorHistory`), adjust Moderation Log Scan Depth (`50` or `100`), or set your community time zone.
+- Add QueueClue to your subreddit from the Reddit App Directory.
+- Open any post or comment menu (`...`) and select QueueClue: Why filtered?**.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.

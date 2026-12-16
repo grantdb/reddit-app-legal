@@ -3,7 +3,7 @@
 # Reference Reply Bot
 
 Category: Support  
-Version: v0.0.35  
+Version: v0.0.36  
 Visibility: Unlisted  
 Summary: Post-only support intake and reference bot for r/grantdb.
 
@@ -56,22 +56,22 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key patterns: rrb:apps, rrb:aliases, rrb:meta:schemaVersion, rrb:meta:seededAt, rrb:meta:seedSource, rrb:meta:subreddit
 
 ## Setup and Usage
-- Install: Add Reference Reply Bot to your subreddit and ensure a `Fixed` post flair template exists.
-- Configure: Open Mod Tools > App Settings > Reference Reply Bot to adjust `supportFlairs`, `completenessThreshold`, `fixedFlairName`, and `fixedFollowUpText`.
-- Seed Knowledge: Open the subreddit `...` menu and run GrantDB Support: Moderator Hub > Seed / Sync Knowledge Database (auto-seeds on first post if empty).
+- Add Reference Reply Bot to your subreddit and make sure a `Fixed` post flair template exists.
+- Open Mod Tools > Installed Apps > Reference Reply Bot to review your monitored support flairs, cooldown window, link cap, and custom reply templates.
+- Open the subreddit menu (`...`) and select GrantDB Support: Moderator Hub to seed or sync the knowledge base (it also auto-seeds on the first support post if empty).
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.36 — 2026-12-16
+- No pending release queued
+
 0.0.35 — 2026-11-13
 - Remove Flowchart from User Guide link, remove unicode emojis from modHubForm, add server-side moderator & duplicate-reply guards
 
 0.0.34 — 2026-11-13
-- No pending release queued
-
-0.0.33 — 2026-11-13
 - No pending release queued
 
 ## Links

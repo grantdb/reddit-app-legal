@@ -1,55 +1,29 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/sub-signals">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
 <h1>Sub Signals</h1>
-<blockquote><p><strong>A strictly read-only moderator analytics dashboard for tracking live moderation activity, queue health, content trends, and contributor signals inside Reddit.</strong></p></blockquote>
-<p>Sub Signals gives subreddit moderation teams a fast, responsive analytics workspace directly inside a custom post. Built on Devvit Web with a Hono backend and React webview, it combines live moderation logs with automated hourly UTC snapshots stored in Redis so moderators can inspect 24-hour, 7-day, and 30-day trends without ever altering posts, comments, or user states.</p>
-<hr>
-<h2>At a Glance</h2>
+<blockquote><p><strong>Sub Signals is a moderator dashboard custom post for monitoring subreddit moderation activity.</strong></p></blockquote>
+<h2>What It Includes</h2>
 <ul>
-<li><strong>Strictly Read-Only Monitoring</strong>: Sub Signals never removes, approves, locks, bans, or modifies any post, comment, or user. Every <code>/api/*</code> endpoint verifies subreddit moderator permissions server-side and returns HTTP 403 for non-moderators.</li>
-<li><strong>24h / 7d / 30d Overview, Community Pulse & Queue/Modmail Health</strong>: Track Mod actions, Removals, Approvals, Bans, Reports handled (approximation), Active mods vs. total team size, Human vs. AutoMod/Bot split, daily Removals vs. Approvals trends, Subscribers & net growth, Online Now & peak online users, Banned/Muted counts, full 4-queue health (Needs Review, Reported, Unmoderated, Spam), Queue SLA age buckets (<code><1h</code>, <code>1-6h</code>, <code>6-24h</code>, <code>>24h</code>), and read-only Modmail inbox counts.</li>
-<li><strong>Automated Snapshots & Manual Sync</strong>: Hourly UTC collectors (<code>hourly-mod-snapshot</code>, <code>hourly-content-snapshot</code>), daily rollup/cleanup jobs (<code>daily-rollup</code>, <code>daily-cleanup</code>), passive comment counters, and a 5-minute cooldown <strong>Sync Now</strong> control keep Redis aggregates fresh without external databases or HTTP calls.</li>
-<li><strong>Full Content & Contributor Insights</strong>: Explore post type breakdowns, engagement by post type and flair (avg score & comments), post removal rate, day-of-week posting volume (Mon–Sun), Mod Coverage vs. Posting Hours (24h UTC), top linked domains, top removal reasons, daily post volume sparklines, Top Posts (by score and comments), Top Posters, Top Commenters, Most Moderated Users, and the Moderator Leaderboard — with a <strong>Hide Bots</strong> toggle and <strong>Light/Dark</strong> theme switcher.</li>
+<li><strong>Interactive Post</strong>: Runs directly inside a custom post in your subreddit.</li>
+<li><strong>Open Sub Signals</strong> (Subreddit menu, moderators only) — Create or open the Sub Signals moderator dashboard post.</li>
+<li><strong>Automatic</strong>: Cleans up tracking when a post is deleted.</li>
+<li><strong>Automatic</strong>: Checks new comments automatically when they are submitted.</li>
+<li><strong>Background Maintenance</strong>: Hourly Mod Snapshot (on a recurring schedule), Hourly Content Snapshot (on a recurring schedule), Daily Rollup (daily at 00:20 UTC), Daily Cleanup (daily at 00:40 UTC).</li>
 </ul>
-<hr>
-<h2>How It Works: The 4-Step Operational Pipeline</h2>
-<h3>01 · Open the Dashboard</h3>
-<blockquote><p><strong>Subreddit Menu Launch</strong></p></blockquote>
-<blockquote><p>- Moderators open the subreddit overflow menu and select <strong>Open Sub Signals</strong>.</p></blockquote>
-<blockquote><p>- The server checks Redis for an existing active dashboard post or creates a new custom post using the <code>dashboard</code> entrypoint.</p></blockquote>
-<hr>
-<h3>02 · Collect Signals</h3>
-<blockquote><p><strong>Scheduled UTC Snapshots & Passive Comment Counting</strong></p></blockquote>
-<blockquote><p>- Hourly scheduled tasks ingest up to 1,000 recent moderation log entries (<code>hourly-mod-snapshot</code>), queue backlog counts, and recent posts (<code>hourly-content-snapshot</code>) into subreddit-scoped Redis hashes with atomic deduplication.</p></blockquote>
-<blockquote><p>- Deduplicated <code>onCommentSubmit</code> and <code>onCommentCreate</code> triggers passively increment daily comment and top-commenter counters.</p></blockquote>
-<blockquote><p>- Daily UTC jobs (<code>daily-rollup</code> and <code>daily-cleanup</code>) build compact 90-day rollups and prune raw daily hashes after 45 days.</p></blockquote>
-<hr>
-<h3>03 · Verify Access</h3>
-<blockquote><p><strong>Fail-Closed Moderator Guard</strong></p></blockquote>
-<blockquote><p>- Every <code>/api/*</code> endpoint verifies moderator status via Devvit server context before reading or returning any analytics data.</p></blockquote>
-<blockquote><p>- Non-moderators receive HTTP 403 (<code>moderator_required</code>) and never see moderator-only metrics in the initial HTML payload.</p></blockquote>
-<hr>
-<h3>04 · Explore Trends</h3>
-<blockquote><p><strong>Zero-Scroll Feed Card & Full View Workspace</strong></p></blockquote>
-<blockquote><p>- View a compact, zero-overflow KPI summary on the inline Feed Card (Mod actions, Needs Review backlog, Subscribers/Online, Active mods, Human vs. Bot split, and quick-jump buttons) with zero clipped content.</p></blockquote>
-<blockquote><p>- Tap <strong>Open Full Dashboard</strong> (or a quick-jump tab) to enter Full View and explore <strong>Overview</strong>, searchable/paginated <strong>Mod Actions</strong>, <strong>Content</strong> insights, and <strong>Users</strong> leaderboards on desktop or mobile.</p></blockquote>
-<hr>
 <h2>Quick Setup</h2>
 <ol>
-<li><strong>Install</strong>: Add <strong>Sub Signals</strong> to your subreddit from the Reddit Developer Portal.</li>
-<li><strong>Open Dashboard</strong>: Select <strong>Open Sub Signals</strong> from the subreddit moderator menu to create or open the dashboard post.</li>
-<li><strong>Capture Initial Snapshot</strong>: Open <strong>Status</strong> and click <strong>Sync Now</strong> to populate your initial metrics immediately, then let the hourly UTC collectors build 7-day and 30-day history automatically.</li>
+<li>Add <strong>Sub Signals</strong> to your subreddit from the Reddit App Directory.</li>
+<li>Open your subreddit menu (<code>...</code>) and select <strong>Open Sub Signals</strong>.</li>
 </ol>
-<hr>
 <h2>Support</h2>
-<blockquote><p><strong>Need Help?</strong> Post in <a href="https://www.reddit.com/r/grantdb">https://www.reddit.com/r/grantdb</a> with the app name, what you expected, what happened, and any error text or screenshots.</p></blockquote>
-<blockquote><p>- <strong>User Guide</strong>: <a href="https://www.reddit.com/r/grantdb/wiki/sub-signals/">https://www.reddit.com/r/grantdb/wiki/sub-signals/</a></p></blockquote>
-<blockquote><p>- <strong>Technical Reference</strong>: <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/sub-signals/">https://www.reddit.com/r/grantdb/wiki/index/all-apps/sub-signals/</a></p></blockquote>
-<hr>
+<p>Need help, found a bug, or have a feature request? Post in <strong><a href="https://www.reddit.com/r/grantdb">r/grantdb</a></strong> with the app name (<code>sub-signals</code>), what you expected, what happened, and any error details or screenshots.</p>
+<h2>Documentation</h2>
+<ul>
+<li><a href="https://www.reddit.com/r/grantdb/wiki/sub-signals/">Full User Guide</a></li>
+<li><a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/sub-signals/">Technical Reference & Settings Spec</a></li>
+</ul>
 <h2>Legal</h2>
-<p>This application is subject to the following legal agreements:</p>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/sub-signals/TERMS.md">Terms of Service</a></li>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/sub-signals/PRIVACY.md">Privacy Policy</a></li>
 </ul>
-<hr>
 <p>*Built for Reddit's moderator community.*</p>

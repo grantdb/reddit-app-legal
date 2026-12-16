@@ -1,92 +1,30 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/suspended-remove">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
 <h1>Suspended Remove</h1>
-<blockquote><p><strong>Clean mod queue backlogs from suspended and shadowbanned accounts automatically.</strong></p></blockquote>
-<p>Suspended Remove safely clears content left behind by suspended, deleted, or shadowbanned accounts. Featuring a configurable multi-stage verification pipeline with customizable waiting actions (Filter & Hide, Filter & Keep Public, or Temp Remove) and auto-recovery, it keeps your mod queue clean while protecting false flags.</p>
-<hr>
-<h2>At a Glance</h2>
+<blockquote><p><strong>Removes suspended accounts from modqueue</strong></p></blockquote>
+<h2>What It Includes</h2>
 <ul>
-<li><strong>Two-stage verification</strong>: Hold suspected items during a configurable confirmation window (<code>confirmChecks >= 2</code>) before applying permanent removal.</li>
-<li><strong>Three waiting-stage modes</strong>: Choose between Filter & Hide, Filter & Keep Public, or Temporary Remove.</li>
-<li><strong>Automated account recovery</strong>: Automatically restore and approve content if an account becomes accessible again.</li>
-<li><strong>Historical Post Cleanup</strong>: Optionally search the subreddit and go back in time to remove (and optionally lock) past posts from confirmed suspended users.</li>
-<li><strong>User Removal Reason & Post/Comment Locking</strong>: Optionally post a moderator-distinguished (and stickied/locked) removal comment on final action with configurable scope and prior-removal guards, and independently toggle locking removed posts and removed comments.</li>
-<li><strong>Source-Aware Queue Removal Reasons & Mod Notes</strong>: Automatically attaches a source-aware subreddit Removal Reason (replacing <code>Add removal reason</code> in the Removed Queue with concise labels like <code>Suspended Remove (Spam)</code>) plus detailed internal mod notes and user profile notes.</li>
-<li><strong>Background queue scanning</strong>: Continuously scans posts and comments across modqueue and spam folders.</li>
-<li><strong>Opt-in live submit scanning</strong>: Optionally enable immediate author verification on <code>PostSubmit</code> and/or <code>CommentSubmit</code> (both start OFF by default in settings).</li>
+<li><strong>Suspended Remove: Waiting Queue & Scan</strong> (Subreddit menu, moderators only) — View items waiting for recheck and optionally run an immediate modqueue scan</li>
+<li><strong>Automatic</strong>: Checks new posts as they are submitted.</li>
+<li><strong>Automatic</strong>: Checks new comments as they are submitted.</li>
+<li><strong>Background Maintenance</strong>: Scan Modqueue Job.</li>
+<li><strong>Settings</strong> (Mod Tools > Installed Apps > Suspended Remove): Enable automated enforcement, Scan new posts on submit, Scan new comments on submit, [Legacy] Days between rechecks, Required verification checks, Add mod note to item during waiting window, and 1 more.</li>
 </ul>
-<hr>
-<h2>How It Works: The 4-Step Operational Pipeline</h2>
-<h3>01 · Scan</h3>
-<blockquote><p><strong>Modqueue, spam, and optional live submit discovery</strong></p></blockquote>
-<blockquote><p>- Suspended Remove scans posts and comments across your subreddit's modqueue and spam queue, and (when toggled on in settings) checks newly submitted posts and comments immediately on submit.</p></blockquote>
-<hr>
-<h3>02 · Verify</h3>
-<blockquote><p><strong>Author accessibility check</strong></p></blockquote>
-<blockquote><p>- The engine tests author profile accessibility against the Reddit User API.</p></blockquote>
-<hr>
-<h3>03 · Hold</h3>
-<blockquote><p><strong>Configurable waiting-period action</strong></p></blockquote>
-<blockquote><p>- When <code>confirmChecks >= 2</code>, your chosen waiting-period action (*Filter & Hide*, *Filter & Keep Public*, or *Temp Remove*) is applied during the recheck window.</p></blockquote>
-<hr>
-<h3>04 · Action, Purge or Recover</h3>
-<blockquote><p><strong>Final enforcement or automatic recovery</strong></p></blockquote>
-<blockquote><p>- If the account remains inaccessible after all scheduled checks, the configured final action executes (along with optional user-facing removal comment, post lock, and Historical Cleanup), including for items originally filtered or removed by Reddit, AutoModerator, or another moderator/app (preserving the original reason in the final mod note); if the account recovers, items held only by Suspended Remove are automatically approved (or marked ready for review) while prior-filtered items keep their original reason untouched. Reddit admin/legal takedowns are always left completely untouched.</p></blockquote>
-<hr>
-<h2>Built for Queue Hygiene & Safe Verification</h2>
-<ul>
-<li><strong>Two-Stage Enforcement</strong>: Protects innocent users with a configurable waiting period before executing permanent removals.</li>
-<li><strong>Customizable Waiting Actions</strong>:</li>
-<li>*Filter & Hide*: Pulls items from public view into Needs Review while checks run.</li>
-<li>*Filter & Keep Public*: Keeps items visible on the subreddit while tracking them in Needs Review.</li>
-<li>*Temporary Remove*: Moves items to the removed queue during multi-day checks.</li>
-<li><strong>Automatic Account Recovery</strong>: If an account is unsuspended or verified accessible on a subsequent check, Suspended Remove can automatically approve the item.</li>
-<li><strong>Optional User Removal Reason Comment</strong>: Optionally post a distinguished, stickied, and locked removal reason comment on final action (Posts only or Posts & comments) with customizable <code>{author}</code>, <code>{subreddit}</code>, and <code>{itemType}</code> placeholders and a prior-removal guard to prevent double-commenting.</li>
-<li><strong>Optional Post & Comment Locking</strong>: Independently toggle locking removed posts on final action, locking removed comments on final action (after any removal reply is posted), and locking removed historical posts.</li>
-<li><strong>Source-Aware Queue Removal Reasons (Saved Responses in Mod Tools)</strong>: Because Reddit's Removed Queue card pill can only display saved subreddit Removal Reason titles, Suspended Remove lazily creates concise source-aware Removal Reasons in <strong>Mod Tools > Saved Responses > Removal Reasons</strong> (such as <code>Suspended Remove</code>, <code>Suspended Remove (Spam)</code>, <code>Suspended Remove (AutoMod)</code>, <code>Suspended Remove (Wait)</code>, or <code>Suspended Remove (Done)</code>) only for sources actually encountered in your subreddit. Expect roughly <strong>4-6 <code>Suspended Remove</code> entries</strong> to appear in your Mod Tools Saved Responses list (and in your moderators' manual "Add removal reason" dropdown) over time so the Removed Queue clearly shows both Suspended Remove and the original filter/removal source without getting clipped.</li>
-<li><strong>Optional Historical Content Cleanup</strong>: When enabled in Mod Settings, the app searches subreddit archives to remove (and optionally lock) past posts submitted by confirmed suspended authors.</li>
-<li><strong>Granular Mod Notes</strong>: Independently toggle and customize internal mod notes attached during the waiting stage and final removal.</li>
-<li><strong>Automated Retention Capping</strong>: Items in the verification pipeline are automatically expired and pruned after 14 days.</li>
-<li><strong>Native Settings Control</strong>: Configure confirmation check counts, waiting modes, removal actions, and historical cleanup directly in Subreddit Mod Tools.</li>
-</ul>
-<hr>
 <h2>Quick Setup</h2>
 <ol>
-<li><strong>Install</strong>: Add <strong>Suspended Remove</strong> to your subreddit through the Reddit App Directory.</li>
-<li><strong>Configure Pipeline</strong>: Open <strong>Mod Tools > Installed Apps > Suspended Remove</strong>.</li>
-<li><strong>Choose Waiting Mode</strong>: Select your preferred waiting-stage action (*Filter & Hide* recommended).</li>
-<li><strong>Historical Cleanup (Optional)</strong>: Enable "Remove historical posts from suspended accounts" if you wish to purge older submissions from suspended users.</li>
-<li><strong>Save</strong>: Background queue scanning activates immediately with zero manual maintenance.</li>
+<li>Add <strong>Suspended Remove</strong> to your subreddit from the Reddit App Directory.</li>
+<li>Open your subreddit menu (<code>...</code>) and select <strong>Suspended Remove: Waiting Queue & Scan</strong>.</li>
+<li>Customize your options in <strong>Mod Tools > Installed Apps > Suspended Remove</strong>.</li>
 </ol>
-<p>*No more orphaned mod queue items. Clean, safe queue automation directly inside Reddit.*</p>
-<hr>
-<h2>Advanced Capabilities</h2>
-<p>Suspended Remove is engineered for resilient API status resolution and stateful multi-day queue tracking.</p>
-<ul>
-<li><strong>Account Accessibility Verifier</strong>: Distinguishes between deleted accounts, shadowbanned users, and network timeouts.</li>
-<li><strong>Historical Post Purge Engine</strong>: Searches subreddit archives via author indexing to identify and safely remove older submissions from confirmed suspended accounts.</li>
-<li><strong>Stateful Redis Queue</strong>: Tracks pending items across configurable multi-day recheck schedules with atomic updates.</li>
-<li><strong>Auto-Recovery Restorer</strong>: Re-evaluates queued items on subsequent crons and executes automated approvals upon profile restoration.</li>
-<li><strong>Mod Note Synchronizer</strong>: Directly appends internal Reddit Mod Notes with customizable format templates.</li>
-</ul>
-<hr>
-<h2>Designed to Assist Moderators</h2>
-<p>Suspended Remove verifies account accessibility to assist in queue hygiene and orphaned content management. Multi-stage checks and mod notes ensure transparency—human moderators retain full authority to review, approve, or adjust account verification settings at any time.</p>
-<hr>
 <h2>Support</h2>
-<p>For help, bug reports, or feature requests, post in r/grantdb.</p>
-<p>Please include:</p>
+<p>Need help, found a bug, or have a feature request? Post in <strong><a href="https://www.reddit.com/r/grantdb">r/grantdb</a></strong> with the app name (<code>suspended-remove</code>), what you expected, what happened, and any error details or screenshots.</p>
+<h2>Documentation</h2>
 <ul>
-<li>The app name.</li>
-<li>What you expected to happen.</li>
-<li>What happened instead.</li>
-<li>Any error message.</li>
-<li>Screenshots or relevant details.</li>
+<li><a href="https://www.reddit.com/r/grantdb/wiki/suspended-remove/">Full User Guide</a></li>
+<li><a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/suspended-remove/">Technical Reference & Settings Spec</a></li>
 </ul>
 <h2>Legal</h2>
-<p>This application is subject to the following legal agreements:</p>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/suspended-remove/TERMS.md">Terms of Service</a></li>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/suspended-remove/PRIVACY.md">Privacy Policy</a></li>
 </ul>
-<hr>
 <p>*Built for Reddit's moderator community.*</p>

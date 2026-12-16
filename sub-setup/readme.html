@@ -1,65 +1,55 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/sub-setup">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
 <h1>Sub Setup</h1>
-<blockquote><p><strong>Step-by-step interactive setup wizard, live configuration audits, and Mod Tools guidance for Reddit communities.</strong></p></blockquote>
-<p>Sub Setup guides new and experienced moderators through a comprehensive 21-section setup across 9 progressive wizard steps. It combines automated API inspections with persistent manual checklists, direct 1-click Mod Tools launchers, official Reddit documentation references, prioritized quick wins, and on-demand Modmail export.</p>
-<p>---</p>
+<blockquote><p><strong>Interactive 9-step subreddit setup wizard with automated configuration audits, persistent checklists, and 1-click Mod Tools links.</strong></p></blockquote>
+<p>Sub Setup guides new and experienced moderators through 21 community configuration sections across 9 structured wizard steps. It combines live Reddit API checks with persistent manual checklists, direct 1-click Mod Tools launchers, official Reddit documentation links, prioritized quick wins, and on-demand Modmail report export.</p>
+<hr>
 <h2>At a Glance</h2>
 <ul>
-<li><strong>In-webview Setup Wizard</strong>: Interactive React webview embedded directly within Reddit, opened via your subreddit menu.</li>
-<li><strong>Mod-only stealth post</strong>: Automatically removed from the public feed so it remains 100% private to your moderator team.</li>
-<li><strong>Persistent Redis checklists</strong>: Check off manual tasks with instant optimistic UI updates, safely decoupled from API audit re-runs.</li>
-<li><strong>1-Click Mod Tools launchers</strong>: Direct deep links to modern Mod Tools (`/mod/...`), including General Settings, Content Controls, Rules Hub, Automations, Safety Filters, and Modmail.</li>
-<li><strong>Batch step completion</strong>: Mark all manual checklist items in a step complete with one click.</li>
-<li><strong>Remaining items filter</strong>: Dedicated modal listing all incomplete items across all 9 steps with instant jump navigation.</li>
-<li><strong>Rate-limited audit engine</strong>: 60-second cooldown protects platform resources and displays live retry countdowns.</li>
-<li><strong>On-demand Modmail dispatch</strong>: Export structured, zero-emoji Markdown reports directly to your archivable Modmail Inbox.</li>
+<li><strong>Private Mod-Only Wizard</strong>: Launches a stealth custom post removed from the public feed so your audit stays private to moderators.</li>
+<li><strong>Automated Audits + Persistent Checklists</strong>: Inspects 8 API-accessible areas automatically while tracking manual checklist items separately so re-running an audit never resets your progress.</li>
+<li><strong>1-Click Mod Tools Launchers</strong>: Deep-links directly to General Settings, Content Controls, Rules Hub, Automations, Safety Filters, and Modmail.</li>
+<li><strong>9 Guided Steps (21 Sections)</strong>: Covers Community Identity, AutoModerator Protection, Rules Hub, Flairs & Taxonomy, Safety Filters, Onboarding & Community Guide, Moderator Team Coverage, Operations & Insights, and Final Review.</li>
+<li><strong>On-Demand Modmail Export</strong>: Send a clean Markdown setup summary directly to your archivable Modmail Inbox or copy it to your clipboard.</li>
+<li><strong>Privacy-First</strong>: Inspects only subreddit configuration flags and rules — never private user profiles, post bodies, or Modmail conversations.</li>
 </ul>
+<hr>
 <h2>How It Works</h2>
-<p><a href="https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/sub-setup-flowchart.png">Logic Flowchart</a></p>
-<h3>Your Four-Step Workflow</h3>
-<p>1. <strong>Moderator Launch</strong>: A moderator clicks <strong>Run Subreddit Setup Audit</strong> in the subreddit menu. The server retrieves or generates a private, stealth custom post accessible only to moderators.</p>
-<p>2. <strong>Dual Audit & Interactive Wizard</strong>: The app loads an interactive 9-step React webview. Automated checks inspect 8 API-accessible areas, while guided checklists track manual settings with Redis persistence.</p>
-<p>3. <strong>Step-by-Step Configuration</strong>: Moderators work through settings, check off manual tasks with optimistic UI updates, launch 1-click Mod Tools deep links, or batch-complete steps.</p>
-<p>4. <strong>Export & Sharing</strong>: On demand, moderators can dispatch a structured Markdown summary directly to Modmail (Modmail Inbox) or copy progress snippets to clipboard for team coordination.</p>
-<p>---</p>
-<h2>Built for Seamless Subreddit Onboarding</h2>
+<h3>1. Launch Setup Audit</h3>
 <ul>
-<li><strong>Dual-Score Integrity</strong>: Separates automated API inspections (which contribute to your numeric configuration score) from guided manual checklists and optional programs.</li>
-<li><strong>Official Documentation</strong>: 30+ official Reddit Help Center and AutoModerator documentation links categorized by relevance.</li>
-<li><strong>Zero-PII & Privacy-First</strong>: Inspects only public community configuration flags and rules; never inspects private user profiles, post bodies, or modmail conversations.</li>
-<li><strong>Clean Plain-Text Formatting</strong>: Formatted with high-contrast, professional labels without emojis for clear readability across all Reddit clients.</li>
-<li><strong>Continue Where You Left Off</strong>: Restores your active step and checklist state upon returning to the guide.</li>
-<li><strong>Demo Mode</strong>: Allows previewing sample community data and guided steps even without moderator privileges.</li>
+<li>Open your subreddit menu (<code>...</code>) and select <strong>Run Subreddit Setup Audit</strong> to open or create your private moderator-only setup post.</li>
 </ul>
-<p>---</p>
-<p>---</p>
-<h2>9 Wizard Steps (21 Configuration Sections)</h2>
-<p>1. <strong>Step 1 — Community Identity & Settings</strong>: Title, description, sidebar length, community avatar, banner image, discoverability, and NSFW status.</p>
-<p>2. <strong>Step 2 — AutoModerator Protection</strong>: Wiki configuration existence, rule blocks, YAML syntax validation (tab detection), new account filtering, and action reasons.</p>
-<p>3. <strong>Step 3 — Rules Hub & Enforcement</strong>: Rule definitions, depth, rule fatigue checks, removal reasons, pre-submission Post Check triggers, and Rules Hub AI auto-enforcement.</p>
-<p>4. <strong>Step 4 — Flairs & Taxonomy</strong>: Post flair enablement, template counts, user flair enablement, media uploads, and wiki pages.</p>
-<p>5. <strong>Step 5 — Safety Filters & Auto-Triage</strong>: Native Crowd Control, Reputation Filter, Ban Evasion Filter, Poster Eligibility, and native Automations (Post & Comment Guidance).</p>
-<p>6. <strong>Step 6 — Onboarding & Community Guide</strong>: New member welcome messages, resource links, flair prompts, saved responses, and temporary event overrides.</p>
-<p>7. <strong>Step 7 — Moderator Team & Notifications</strong>: Team coverage, single-point-of-failure redundancy analysis, scoped permissions, and activity alert thresholds.</p>
-<p>8. <strong>Step 8 — Operations & Insights</strong>: Queue daily triage routines, Mod Log audit trails, Modmail workflow, and Mod Insights traffic growth.</p>
-<p>9. <strong>Step 9 — Final Review & Export</strong>: Overall score summary, remaining quick wins, progress reset, clipboard copy, and Modmail export.</p>
-<p>---</p>
-<h2>Install / Use</h2>
-<p>1. Install <strong>Sub Setup</strong> on your subreddit.</p>
-<p>2. Open your subreddit's menu and select <strong>Run Subreddit Setup Audit</strong>.</p>
-<p>3. You will be routed directly to the interactive setup guide.</p>
-<p>4. Complete the 9 steps at your own pace — your progress is saved automatically.</p>
-<p>5. When ready, click <strong>Send to Modmail</strong> in Step 9 to archive your setup report in Modmail.</p>
-<p>---</p>
+<h3>2. Review Automated Checks</h3>
+<ul>
+<li>Sub Setup inspects live subreddit settings, rules, flairs, AutoModerator configuration, and mod team coverage, calculating your configuration score and highlighting quick wins.</li>
+</ul>
+<h3>3. Complete Guided Checklists</h3>
+<ul>
+<li>Work through the 9 wizard steps at your own pace, use 1-click Mod Tools links to update settings, and check off manual tasks (saved automatically).</li>
+</ul>
+<h3>4. Export Your Report</h3>
+<ul>
+<li>In Step 9, click <strong>Send to Modmail</strong> to archive your completed setup summary in your subreddit's Modmail Inbox or copy a Markdown snippet for your mod team.</li>
+</ul>
+<hr>
+<h2>Quick Setup</h2>
+<ol>
+<li>Add <strong>Sub Setup</strong> to your subreddit from the Reddit App Directory.</li>
+<li>Open your subreddit menu (<code>...</code>) and select <strong>Run Subreddit Setup Audit</strong>.</li>
+<li>Work through the 9 steps at your own pace and export your summary to Modmail when ready.</li>
+</ol>
+<hr>
 <h2>Support</h2>
-<p>For help, bug reports, or feature requests, post in r/grantdb.</p>
-<p>Please include the app name, what you expected, what happened, and any error text or screenshots.</p>
-<p>---</p>
+<p>Need help, found a bug, or have a feature request? Post in <strong><a href="https://www.reddit.com/r/grantdb">r/grantdb</a></strong> with the app name (<code>sub-setup</code>), what you expected, what happened, and any error details or screenshots.</p>
+<hr>
+<h2>Documentation</h2>
+<ul>
+<li><a href="https://www.reddit.com/r/grantdb/wiki/sub-setup/">Full User Guide</a></li>
+<li><a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/sub-setup/">Technical Reference & Settings Spec</a></li>
+</ul>
+<hr>
 <h2>Legal</h2>
-<p>This application is subject to the following legal agreements:</p>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/sub-setup/TERMS.md">Terms of Service</a></li>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/sub-setup/PRIVACY.md">Privacy Policy</a></li>
 </ul>
-<p>---</p>
 <p>*Built for Reddit's moderator community.*</p>
