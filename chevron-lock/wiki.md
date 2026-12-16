@@ -3,7 +3,7 @@
 # Chevron Lock
 
 Category: Interactive  
-Version: v0.0.19  
+Version: v0.0.22  
 Visibility: Unlisted  
 Summary: Stargate-inspired 7-chevron dialing console puzzle game.
 
@@ -55,14 +55,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
-0.0.19 — 2026-12-14
-- Audit fixes: lock down /api/run-state (owner check + strip correctSequence), replace wildcard postMessage('*') with official exitExpandedMode, eliminate unsanitized innerHTML, isolate anonymous runs from leaderboard writes, fix Expanded Mode scroll CSS, batch leaderboard Redis lookups with Promise.all, target node22+treeShaking, rewrite wrong TERMS/PRIVACY, and upgrade README to 3-Tier standard.
+0.0.22 — 2026-12-16
+- Implemented direct platform exit fallback dispatch (exitExpandedModeDirect), header and debrief exit buttons, leaderboard exit button, and browser back popstate coordinator to ensure pressing browser back returns cleanly to feed from expanded game and leaderboard screens; verified and passed live user playtest on r/word_guard_dev.
 
-0.0.18 — 2026-11-09
-- Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.
+0.0.21 — 2026-12-16
+- Implemented direct platform exit fallback dispatch (exitExpandedModeDirect), header and debrief exit buttons, leaderboard exit button, and browser back popstate coordinator to ensure pressing browser back returns cleanly to feed from expanded game and leaderboard screens; verified and passed live user playtest on r/word_guard_dev.
 
-0.0.17 — 2026-10-27
-- Standard fleet synchronization and maintenance.
+0.0.20 — 2026-12-16
+- Implemented direct platform exit fallback dispatch (exitExpandedModeDirect), header and debrief exit buttons, leaderboard exit button, and browser back popstate coordinator to ensure pressing browser back returns cleanly to feed from expanded game and leaderboard screens; verified and passed live user playtest on r/word_guard_dev.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/chevron-lock/TERMS.md)

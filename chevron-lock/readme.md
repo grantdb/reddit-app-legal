@@ -57,23 +57,15 @@
 2. **Create Post**: Open the subreddit Moderator Menu (`...`) and select **Create Chevron Lock Post**.
 3. **Play & Compete**: Community members launch the dialing console directly from the post Feed Card.
 
----
-
 ## Support
+Need help, found a bug, or have a feature request? Post in **[r/grantdb](https://www.reddit.com/r/grantdb)** with the app name (`chevron-lock`), what you expected, what happened, and any error details or screenshots.
 
-> **Official Support Community**
-> - Post questions, bug reports, or feature requests in [https://www.reddit.com/r/grantdb](https://www.reddit.com/r/grantdb).
-> - Include the app name, what you expected, what happened, and any error text or screenshots.
-> - [Full User Guide](https://www.reddit.com/r/grantdb/wiki/chevron-lock/)
-> - [Technical Reference & Settings Spec](https://www.reddit.com/r/grantdb/wiki/index/all-apps/chevron-lock/)
-
----
+## Documentation
+- [Full User Guide](https://www.reddit.com/r/grantdb/wiki/chevron-lock/)
+- [Technical Reference & Settings Spec](https://www.reddit.com/r/grantdb/wiki/index/all-apps/chevron-lock/)
 
 ## Legal
-
-This application is subject to the following legal agreements:
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/chevron-lock/TERMS.md)
 - [Privacy Policy](https://github.com/grantdb/reddit-app-legal/blob/main/chevron-lock/PRIVACY.md)
 
----
 *Built for fun on Reddit*
