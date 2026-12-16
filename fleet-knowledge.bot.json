@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T04:53:37.780Z",
+  "generatedAt": "2026-12-16T07:56:44.041Z",
   "subreddit": "grantdb",
   "apps": [
     {
@@ -20,11 +20,9 @@
         "suspendedremove"
       ],
       "setupSteps": [
-        "Install: Add Suspended Remove to your subreddit through the Reddit App Directory.",
-        "Configure Pipeline: Open Mod Tools > Installed Apps > Suspended Remove.",
-        "Choose Waiting Mode: Select your preferred waiting-stage action (*Filter & Hide* recommended).",
-        "Historical Cleanup (Optional)**: Enable \"Remove historical posts from suspended accounts\" if you wish to purge older submissions from suspended users.",
-        "Save: Background queue scanning activates immediately with zero manual maintenance."
+        "Add Suspended Remove to your subreddit from the Reddit App Directory.",
+        "Open Mod Tools > Installed Apps > Suspended Remove.",
+        "Choose your preferred waiting mode (**Filter & Hide recommended), recheck interval, and optional historical cleanup or locking settings, then save — background scanning starts automatically."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -111,7 +109,7 @@
         "redis": true,
         "http": false,
         "scheduler": true,
-        "customPost": false
+        "customPost": true
       },
       "triggers": [
         "PostSubmit",
@@ -119,10 +117,7 @@
         "CommentSubmit",
         "CommentCreate"
       ],
-      "menuItems": [
-        "Sticky Pro: Post Sticky",
-        "Sticky Pro: Remove Sticky"
-      ],
+      "menuItems": [],
       "settingsCount": 16,
       "links": {
         "readme": "https://www.reddit.com/r/grantdb/wiki/sticky-pro",
@@ -136,7 +131,7 @@
         "troubleshooting": "Check the Sticky-Pro troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-04"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "canucknews-bot",
@@ -349,10 +344,9 @@
         "posttitlecheck"
       ],
       "setupSteps": [
-        "Install: Add Post Title Check to your subreddit through the Reddit App Directory.",
-        "Configure Rules: Open Mod Tools > Installed Apps > Post Title Check to configure title rules, optional body checks, exemptions, and locking options.",
-        "Add Banned Words: Enter prohibited clickbait phrases separated by commas.",
-        "Save: Automated title validation begins immediately on all incoming community submissions."
+        "Add Post Title Check to your subreddit from the Reddit App Directory.",
+        "Open Mod Tools > Installed Apps > Post Title Check to set your minimum word count, required bracket tags, banned phrases, optional body checks, exemptions, and locking preferences.",
+        "Save your settings — automated title checking starts immediately on new submissions."
       ],
       "commonIssues": [],
       "troubleshooting": {

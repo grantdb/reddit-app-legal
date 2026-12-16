@@ -3,7 +3,7 @@
 # Suspended Remove
 
 Category: Security  
-Version: v1.0.111  
+Version: v1.0.112  
 Visibility: Public  
 Summary: High-precision account purification engine. Fleet-wide security infrastructure.
 
@@ -76,22 +76,22 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 
 ## Setup and Usage
 - Add Suspended Remove to your subreddit from the Reddit App Directory.
-- Open your subreddit menu (`...`) and select Suspended Remove: Waiting Queue & Scan.
-- Customize your options in Mod Tools > Installed Apps > Suspended Remove.
+- Open Mod Tools > Installed Apps > Suspended Remove.
+- Choose your preferred waiting mode (**Filter & Hide recommended), recheck interval, and optional historical cleanup or locking settings, then save — background scanning starts automatically.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+1.0.112 — 2026-12-16
+- Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.
+
 1.0.111 — 2026-12-15
 - Option A concise queue attribution: shorten Removal Reason titles to <= 26 chars (Suspended Remove (Spam)/(Filter)/(AutoMod)/(Mod/App)/(Wait)/(Done)) with v2 cache keys, shorten default final/waiting notes with legacy-default normalization, compact [Orig: ...] source labels, and word-boundary clampModNote.
 
 1.0.110 — 2026-12-14
 - Preserve prior Spam/Removed queue attribution during temp_remove_waiting, update temp-removed prior items with [CHECK COMPLETE] on recovery, add 350ms settle delay before addRemovalNote on prior-removed transitions, and tighten removal-reason cache TTL to 24h.
-
-1.0.109 — 2026-12-11
-- Declare onAppInstall and onAppUpgrade in blocks.triggers (devvit.json) so lifecycle triggers fire on install/upgrade, and run ensureScanJobScheduled early in handleLiveSubmitScan (1h Redis throttle) so normal posts/comments also self-heal dropped scanModqueueJob crons.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/suspended-remove/TERMS.md)

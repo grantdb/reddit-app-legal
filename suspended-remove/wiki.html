@@ -2,7 +2,7 @@
 <h1>Suspended Remove</h1>
 
 <p>Category: Security<br>
-Version: v1.0.111<br>
+Version: v1.0.112<br>
 Visibility: Public<br>
 Summary: High-precision account purification engine. Fleet-wide security infrastructure.</p>
 
@@ -87,8 +87,8 @@ If you believe this was a mistake, please check your account status at https://w
 <h2>Setup and Usage</h2>
 <ul>
 <li>Add Suspended Remove to your subreddit from the Reddit App Directory.</li>
-<li>Open your subreddit menu (`...`) and select Suspended Remove: Waiting Queue & Scan.</li>
-<li>Customize your options in Mod Tools > Installed Apps > Suspended Remove.</li>
+<li>Open Mod Tools > Installed Apps > Suspended Remove.</li>
+<li>Choose your preferred waiting mode (**Filter & Hide recommended), recheck interval, and optional historical cleanup or locking settings, then save — background scanning starts automatically.</li>
 </ul>
 
 <h2>Troubleshooting</h2>
@@ -98,12 +98,12 @@ If you believe this was a mistake, please check your account status at https://w
 </ul>
 
 <h2>Version History</h2>
+<p>1.0.112 — 2026-12-16<br>
+Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.</p>
 <p>1.0.111 — 2026-12-15<br>
 Option A concise queue attribution: shorten Removal Reason titles to <= 26 chars (Suspended Remove (Spam)/(Filter)/(AutoMod)/(Mod/App)/(Wait)/(Done)) with v2 cache keys, shorten default final/waiting notes with legacy-default normalization, compact [Orig: ...] source labels, and word-boundary clampModNote.</p>
 <p>1.0.110 — 2026-12-14<br>
 Preserve prior Spam/Removed queue attribution during temp_remove_waiting, update temp-removed prior items with [CHECK COMPLETE] on recovery, add 350ms settle delay before addRemovalNote on prior-removed transitions, and tighten removal-reason cache TTL to 24h.</p>
-<p>1.0.109 — 2026-12-11<br>
-Declare onAppInstall and onAppUpgrade in blocks.triggers (devvit.json) so lifecycle triggers fire on install/upgrade, and run ensureScanJobScheduled early in handleLiveSubmitScan (1h Redis throttle) so normal posts/comments also self-heal dropped scanModqueueJob crons.</p>
 
 <h2>Links</h2>
 <ul>
