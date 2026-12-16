@@ -1,23 +1,52 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/post-title-check">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
 <h1>Post Title Check</h1>
-<blockquote><p><strong>Checks new post titles against configurable moderation rules and removes non-compliant posts.</strong></p></blockquote>
-<h2>What It Includes</h2>
+<blockquote><p>Enforce title standards, require bracket tags, and guide authors to fix and resubmit automatically.</p></blockquote>
+<p>Post Title Check keeps your subreddit feed readable and consistent by checking new post titles against word counts, bracket tags, banned phrases, and character rules — with optional body checks, flexible exemptions, and clear feedback so authors can fix their post and resubmit.</p>
+<hr>
+<h2>At a Glance</h2>
 <ul>
-<li><strong>Automatic</strong>: Checks new posts automatically when they are submitted.</li>
-<li><strong>Settings</strong> (Mod Tools > Installed Apps > Post Title Check): Terms & Privacy, Minimum Word Count, Banned Phrases (comma-separated), Require Brackets [...], Custom Removal Reason, English / ASCII Only, and 14 more.</li>
+<li><strong>Title Rules</strong>: Enforce minimum word counts (default 3 words), required bracket tags (such as <code>[News]</code>, <code>[OC]</code>, or <code>[Guide]</code>), banned phrases (whole-word matching for single words, substring matching for multi-word phrases), and English/ASCII character checks.</li>
+<li><strong>Optional Body Checks</strong>: Optionally check minimum body character count, minimum body word count, and banned phrases on text posts or all posts.</li>
+<li><strong>Flexible Exemptions</strong>: Exempt subreddit moderators, approved users, specific user flair template IDs, or specific post flair template IDs.</li>
+<li><strong>Custom Removal Comments & Locking</strong>: Customize the global preamble, comment template, and per-rule removal reasons, with independent toggles to lock removed posts and/or lock the distinguished sticky removal comment.</li>
+<li><strong>Configurable Copy & Resubmit</strong>: Choose how authors receive their original text to resubmit (<code>Public comment + PM</code>, <code>Author PM only</code>, <code>Public comment only</code>, or <code>Off</code>), with options to include or omit original body/link URLs or hide original text on Banned Phrase removals.</li>
 </ul>
+<hr>
+<h2>How It Works</h2>
+<h3>1. Detect New Submissions</h3>
+<ul>
+<li>Listens for new posts submitted to your subreddit with deduplicated locking so each post is checked once.</li>
+</ul>
+<h3>2. Check Exemptions & Rules</h3>
+<ul>
+<li>Checks exemptions first (moderators, approved users, exempt user flairs, and exempt post flairs).</li>
+<li>Evaluates the title and any enabled body rules in order.</li>
+</ul>
+<h3>3. Remove & Notify Clearly</h3>
+<ul>
+<li>When a rule is violated, removes the post with an attributed queue removal note, posts your distinguished sticky removal comment explaining the exact rule, and applies any configured post or comment locks.</li>
+</ul>
+<h3>4. Help the Author Resubmit</h3>
+<ul>
+<li>Delivers the author's original text according to your <strong>Copy & Resubmit</strong> setting so they can adjust the title and repost without starting from scratch.</li>
+</ul>
+<hr>
 <h2>Quick Setup</h2>
 <ol>
 <li>Add <strong>Post Title Check</strong> to your subreddit from the Reddit App Directory.</li>
-<li>Customize your options in <strong>Mod Tools > Installed Apps > Post Title Check</strong>.</li>
+<li>Open <strong>Mod Tools > Installed Apps > Post Title Check</strong> to set your minimum word count, required bracket tags, banned phrases, optional body checks, exemptions, and locking preferences.</li>
+<li>Save your settings — automated title checking starts immediately on new submissions.</li>
 </ol>
+<hr>
 <h2>Support</h2>
-<p>Need help, found a bug, or have a feature request? Post in <strong><a href="https://www.reddit.com/r/grantdb">r/grantdb</a></strong> with the app name (<code>post-title-check</code>), what you expected, what happened, and any error details or screenshots.</p>
+<p>Need help, found a bug, or have a feature request? Post in <a href="https://www.reddit.com/r/grantdb">r/grantdb</a> with the app name (<code>post-title-check</code>), what you expected, what happened, and any error details or screenshots.</p>
+<hr>
 <h2>Documentation</h2>
 <ul>
 <li><a href="https://www.reddit.com/r/grantdb/wiki/post-title-check/">Full User Guide</a></li>
 <li><a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/post-title-check/">Technical Reference & Settings Spec</a></li>
 </ul>
+<hr>
 <h2>Legal</h2>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/post-title-check/TERMS.md">Terms of Service</a></li>

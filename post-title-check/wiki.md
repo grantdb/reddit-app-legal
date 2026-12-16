@@ -3,7 +3,7 @@
 # Post Title Check
 
 Category: Validation  
-Version: v0.0.95  
+Version: v0.0.96  
 Visibility: Public  
 Summary: Real-time title validation against community guidelines. Now with support for customizable removal reasons per rule.
 
@@ -75,21 +75,22 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 
 ## Setup and Usage
 - Add Post Title Check to your subreddit from the Reddit App Directory.
-- Customize your options in Mod Tools > Installed Apps > Post Title Check.
+- Open Mod Tools > Installed Apps > Post Title Check to set your minimum word count, required bracket tags, banned phrases, optional body checks, exemptions, and locking preferences.
+- Save your settings — automated title checking starts immediately on new submissions.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.96 — 2026-12-16
+- Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.
+
 0.0.95 — 2026-12-09
 - Add Copy & Resubmit Options settings group (delivery mode: both/pm_only/comment_only/off, include body/URL, hide on banned phrase removals), direct resubmit link, safe Markdown/mention defanging, unbalanced fence & truncation handling, accurate self-post/body fallback, and 9800-char clamp
 
 0.0.94 — 2026-12-07
 - Add simple Body Check rule (text-posts-only/all-posts scope, min chars, min words, banned phrases, body in Copy & Resubmit), Exceptions (approved users, user flair template IDs, post flair template IDs), Locking Options (lock removed post + lock app removal comment), placeholder-title guard, zero-PII routine logs, and README updates
-
-0.0.93 — 2026-12-05
-- Queue Attribution Standard: attach visible Post Title Check removal note (addRemovalNote) immediately after post removal
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/post-title-check/TERMS.md)
