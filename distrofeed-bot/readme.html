@@ -2,6 +2,7 @@
 <h1>DistroFeed Bot</h1>
 <blockquote><p><strong>Manual-only Linux release scouting and moderator pre-publish curation powered by Google Gemini.</strong></p></blockquote>
 <p>DistroFeed Bot is a manual-only candidate scouting and pre-editing tool for Linux and open-source subreddits. Moderators trigger scans on demand to gather recent Linux distribution and kernel updates via Google Gemini with search grounding, then inspect, edit, and publish approved posts with optional AI-disclosed TL;DR sticky comments.</p>
+<hr>
 <h2>At a Glance</h2>
 <ul>
 <li><strong>100% Manual Moderator Control</strong>: Zero auto-posting or background crons. Everything runs on demand from the subreddit menu (<code>...</code>).</li>
@@ -9,6 +10,7 @@
 <li><strong>Interactive Pre-Publish Editor</strong>: Review and edit the post title, target URL, TL;DR summary, post flair, and optional sticky comment before anything is posted.</li>
 <li><strong>Deduplication</strong>: Tracks previously posted URLs and topic slugs so the same release is not surfaced twice.</li>
 </ul>
+<hr>
 <h2>How It Works</h2>
 <h3>1. Scout Updates</h3>
 <ul>
@@ -23,24 +25,29 @@
 <li>Customize the title, link URL, TL;DR summary, post flair, and optional sticky comment, then click <strong>Publish Post Now</strong>.</li>
 <li>Optional sticky comments include a clear disclosure that the summary is AI-assisted via Gemini and reviewed by moderators.</li>
 </ul>
+<hr>
 <h2>Quick Setup</h2>
 <ol>
 <li>Add <strong>DistroFeed Bot</strong> to your subreddit from the Reddit App Directory.</li>
 <li>Open <strong>Mod Tools > Installed Apps > DistroFeed Bot</strong> and add your Google Gemini API key (from Google AI Studio).</li>
 <li>Open your subreddit menu (<code>...</code>) and select <strong>DistroFeed Bot</strong> whenever you want to scout or review updates.</li>
 </ol>
+<hr>
 <h2>Fetch Domains</h2>
 <p>DistroFeed Bot makes outbound HTTPS requests exclusively to the following allowlisted domain:</p>
 <ul>
 <li><code>generativelanguage.googleapis.com</code> — Calls Google Gemini (using the moderator-configured API key) with Google Search grounding to retrieve recent Linux release announcements and draft TL;DR summaries.</li>
 </ul>
+<hr>
 <h2>Support</h2>
 <p>Need help, found a bug, or have a feature request? Post in <strong><a href="https://www.reddit.com/r/grantdb">r/grantdb</a></strong> with the app name (<code>distrofeed-bot</code>), what you expected, what happened, and any error details or screenshots.</p>
+<hr>
 <h2>Documentation</h2>
 <ul>
 <li><a href="https://www.reddit.com/r/grantdb/wiki/distrofeed-bot/">Full User Guide</a></li>
 <li><a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/distrofeed-bot/">Technical Reference & Settings Spec</a></li>
 </ul>
+<hr>
 <h2>Legal</h2>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/distrofeed-bot/TERMS.md">Terms of Service</a></li>

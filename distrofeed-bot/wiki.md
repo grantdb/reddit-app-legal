@@ -3,7 +3,7 @@
 # DistroFeed Bot
 
 Category: Automation  
-Version: v0.1.117  
+Version: v0.1.118  
 Visibility: Unlisted  
 Summary: Linux aggregator. Upgraded to Gemini 2.5 metadata extraction. Fixed network permissions.
 
@@ -58,13 +58,13 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.1.118 — 2026-12-16
+- Transition to unlisted release track for future sunsetting.
+
 0.1.117 — 2026-12-16
 - Transition to unlisted release track for future sunsetting.
 
 0.1.116 — 2026-12-16
-- Transition to unlisted release track for future sunsetting.
-
-0.1.115 — 2026-12-16
 - Transition to unlisted release track for future sunsetting.
 
 ## Links
