@@ -3,7 +3,7 @@
 # Sticky-Pro
 
 Category: Moderation  
-Version: v1.0.127  
+Version: v1.0.128  
 Visibility: Public  
 Summary: Automated moderator sticky suite with dynamic form population.
 
@@ -26,8 +26,13 @@ Automated moderator sticky suite with dynamic form population.
 
 ## Triggers and Activation
 ### Menu Actions
-- Sticky Pro: Post Sticky: Choose a template or write a custom sticky comment for this post (Location: post)
-- Sticky Pro: Remove Sticky: Unpin and remove the active Sticky Pro comment on this post (Location: post)
+- PostSubmit: Delivered by Reddit event router to endpoint /internal/trigger/post-submit.
+- PostCreate: Delivered by Reddit event router to endpoint /internal/trigger/post-create.
+- CommentSubmit: Delivered by Reddit event router to endpoint /internal/trigger/comment-submit.
+- CommentCreate: Delivered by Reddit event router to endpoint /internal/trigger/comment-create.
+
+### Custom Post Types and Entrypoints
+- Features interactive custom post UI or Block views rendered natively on Reddit. (Entrypoint: src/main.ts)
 
 ## Settings Reference
 Subreddit moderators configure the app in Mod Tools -> App Settings.
@@ -80,14 +85,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+1.0.128 — 2026-12-16
+- Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.
+
 1.0.127 — 2026-12-04
 - Queue Attribution Standard: attach visible Sticky-Pro removal note (addRemovalNote) when removing superseded sticky comments
 
 1.0.126 — 2026-11-16
 - Fix PostSubmit/PostCreate race with atomic nx lock, commit commentId before distinguish/lock, fix isFiltered, fail closed in isModerator, and fix toast/auth
-
-1.0.125 — 2026-11-12
-- Adoption of 3-tier documentation architecture, native markdown pill badges, and sanitization-proof markdown pipeline cards with zero raw HTML.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/sticky-pro/TERMS.md)

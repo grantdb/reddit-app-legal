@@ -2,7 +2,7 @@
 <h1>Sticky-Pro</h1>
 
 <p>Category: Moderation<br>
-Version: v1.0.127<br>
+Version: v1.0.128<br>
 Visibility: Public<br>
 Summary: Automated moderator sticky suite with dynamic form population.</p>
 
@@ -35,11 +35,8 @@ Summary: Automated moderator sticky suite with dynamic form population.</p>
 <li>CommentSubmit: Delivered by Reddit event router to endpoint /internal/trigger/comment-submit.</li>
 <li>CommentCreate: Delivered by Reddit event router to endpoint /internal/trigger/comment-create.</li>
 </ul>
-<h3>Menu Actions</h3>
-<ul>
-<li>Sticky Pro: Post Sticky: Choose a template or write a custom sticky comment for this post (Location: post)</li>
-<li>Sticky Pro: Remove Sticky: Unpin and remove the active Sticky Pro comment on this post (Location: post)</li>
-</ul>
+<h3>Custom Post Types and Entrypoints</h3>
+<p>Features interactive custom post UI or Block views rendered natively on Reddit. Entrypoint: src/main.ts</p>
 
 <h2>Settings Reference</h2>
 <p>Subreddit moderators configure the app in Mod Tools -&gt; App Settings.</p>
@@ -100,12 +97,12 @@ Summary: Automated moderator sticky suite with dynamic form population.</p>
 </ul>
 
 <h2>Version History</h2>
+<p>1.0.128 — 2026-12-16<br>
+Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.</p>
 <p>1.0.127 — 2026-12-04<br>
 Queue Attribution Standard: attach visible Sticky-Pro removal note (addRemovalNote) when removing superseded sticky comments</p>
 <p>1.0.126 — 2026-11-16<br>
 Fix PostSubmit/PostCreate race with atomic nx lock, commit commentId before distinguish/lock, fix isFiltered, fail closed in isModerator, and fix toast/auth</p>
-<p>1.0.125 — 2026-11-12<br>
-Adoption of 3-tier documentation architecture, native markdown pill badges, and sanitization-proof markdown pipeline cards with zero raw HTML.</p>
 
 <h2>Links</h2>
 <ul>
