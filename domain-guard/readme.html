@@ -1,58 +1,53 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/domain-guard">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
 <h1>DomainGuard</h1>
-<blockquote><p><strong>High-precision URL and domain moderation engine with rule-based filtering, post-edit auto-recheck, and moderator queue protection.</strong></p></blockquote>
-<p>DomainGuard inspects links and domain mentions across submissions and comments, enforces allowlist or blocklist policies with Test Mode (Log Only) simulation support, supports an optional delayed post check so AutoModerator and other bots run first, and tracks held posts for automatic re-approval when authors remove restricted URLs.</p>
-<hr>
+<blockquote><p><strong>URL and domain moderation with allowlist/blocklist rules, Test Mode, delayed post checks, and automatic post-edit rechecking.</strong></p></blockquote>
+<p>DomainGuard inspects links and domain mentions across posts and comments, enforces allowlist or blocklist policies with <strong>Test Mode (Log Only)</strong> simulation, supports an optional delayed post check so AutoModerator and companion bots run first, and tracks held posts so they can be routed for review or auto-approved when authors remove restricted links.</p>
 <h2>At a Glance</h2>
 <ul>
-<li><strong>Allowlist, Required Link & Blocklist Rule Engine</strong>: Match domains across post URLs, body links, or both with subdomain controls, risk-score thresholds, moderator exemptions, and optional <strong>Required Link</strong> enforcement on allowlist rules (requiring at least one approved/store link on submissions while blocking non-whitelisted links on both posts and comments, with optional post-flair exemptions).</li>
-<li><strong>Auto-Recheck & Clean Auto-Approval</strong>: Track filtered submissions and automatically re-evaluate on post edits or scheduled rechecks, approving and unlocking clean posts while permanently protecting approved items from being marked as spam.</li>
-<li><strong>Dashboard & Test Mode (Log Only)</strong>: Manage rules, inspect activity logs, view live check timing and recheck health on the Status Overview, test payloads in the Test Console, and simulate actions safely via throttled Modmail alerts before switching to Live Mode.</li>
+<li><strong>Allowlist, Required Link & Blocklist Rules</strong>: Match domains across post URLs, body links, or both with subdomain controls, risk-score thresholds, moderator exemptions, and optional <strong>Required Link</strong> enforcement on allowlist rules (requiring at least one approved link on submissions while blocking non-whitelisted links on posts and comments, with optional post-flair exemptions).</li>
+<li><strong>Auto-Recheck & Clean Recovery</strong>: Tracks filtered or temp-removed posts and re-evaluates them automatically on post edits or scheduled rechecks, routing clean posts to Needs Review or auto-approving them while protecting approved posts from being marked as spam.</li>
+<li><strong>DomainGuard Dashboard & Test Mode (Log Only)</strong>: Manage rules, inspect activity logs, view check timing and recheck health, test sample links in the Test Console, and preview matches safely in Test Mode before switching to Live Mode.</li>
 <li><strong>Delayed Post Check & Bot Compatibility</strong>: Optionally wait 15–300 seconds before checking new posts so AutoModerator and companion bots run first; posts already removed or approved during the delay are skipped cleanly.</li>
-<li><strong>Idempotent & Moderator-Safe</strong>: Deduplicates concurrent create/submit triggers and tracks moderator approvals in Redis so approved posts are never re-filtered or marked as spam.</li>
+<li><strong>Moderator-Safe</strong>: Tracks moderator approvals so approved posts are never re-filtered or marked as spam, and only checks newly added domains on later edits.</li>
 </ul>
-<hr>
-<h2>How It Works: The 4-Step Operational Pipeline</h2>
-<h3>01 · Configure Rules & Mode</h3>
-<blockquote><p><strong>Launch the DomainGuard Dashboard</strong></p></blockquote>
-<blockquote><p>- Moderators open <strong>DomainGuard Dashboard</strong> from the subreddit menu (<code>...</code>) to create prioritized allowlist or blocklist rules.</p></blockquote>
-<blockquote><p>- Start in <strong>Test Mode (Log Only)</strong> to log matches and send throttled Modmail previews, or switch to <strong>Live Mode</strong> for active moderation.</p></blockquote>
-<blockquote><p>- Optionally configure a <strong>Delayed Post Check</strong> (0–300 seconds) in Settings so AutoModerator and other bots run first on new submissions.</p></blockquote>
-<hr>
-<h3>02 · Inspect Submissions & Comments</h3>
-<blockquote><p><strong>Tiered Domain Extraction, Optional Pre-Check Delay & Delta Baseline</strong></p></blockquote>
-<blockquote><p>- On <code>onPostCreate</code>, <code>onPostSubmit</code>, <code>onCommentCreate</code>, and <code>onCommentSubmit</code>, DomainGuard extracts explicit URLs and naked domains while skipping exempt domains.</p></blockquote>
-<blockquote><p>- When a post check delay is enabled, new submissions are queued via a one-shot scheduler job and re-fetched after the delay; if AutoModerator or another bot already removed or approved the post, DomainGuard skips it cleanly.</p></blockquote>
-<blockquote><p>- Previously approved items use a stored domain baseline so edits are only checked against newly introduced domains, and approved posts are never marked as spam.</p></blockquote>
-<hr>
-<h3>03 · Enforce & Track Filtered Posts</h3>
-<blockquote><p><strong>Filter, Silent Temp Remove & Queue for Auto-Recheck</strong></p></blockquote>
-<blockquote><p>- Matching items execute the configured rule action (<code>filter</code>, <code>temp_remove</code>, <code>remove</code>, <code>spam</code>, <code>report</code>, or <code>log</code>), optionally post a removal notice, and record a ModNote.</p></blockquote>
-<blockquote><p>- <code>filter</code> and <code>temp_remove</code> (Silent Temp Remove) submissions are queued in the Control Center with a configurable grace period for author edits.</p></blockquote>
-<hr>
-<h3>04 · Auto-Recheck & Moderator Review</h3>
-<blockquote><p><strong>Clean Recovery, Needs Review Routing & Permanent Spam Protection</strong></p></blockquote>
-<blockquote><p>- When an author edits a filtered or temp-removed post to remove the restricted URL (<code>onPostUpdate</code> or scheduled recheck), DomainGuard applies your configured clean-recheck policy: route to Reddit's Needs Review queue as <code>"Restricted link removed - needs review"</code> with a ModNote, flag in the Dashboard Needs Review tab only, or auto-approve.</p></blockquote>
-<blockquote><p>- Unedited submissions that still contain restricted links after the grace period expires are automatically removed with an attributed removal note and untracked.</p></blockquote>
-<blockquote><p>- Manual approvals via Reddit or the Dashboard immediately clear the queue entry and protect the post against future spam marking.</p></blockquote>
-<hr>
+<h2>How It Works</h2>
+<h3>1. Configure Rules & Mode</h3>
+<ul>
+<li>Open <strong>DomainGuard Dashboard</strong> from your subreddit menu (<code>...</code>) to create prioritized allowlist or blocklist rules.</li>
+<li>Start in <strong>Test Mode (Log Only)</strong> to log matches and send throttled Modmail previews, or switch to <strong>Live Mode</strong> for active moderation.</li>
+<li>Optionally set a <strong>Delayed Post Check</strong> (0–300 seconds) in the dashboard Settings tab so AutoModerator and other bots run first on new posts.</li>
+</ul>
+<h3>2. Inspect Posts & Comments</h3>
+<ul>
+<li>When posts or comments are submitted, DomainGuard extracts explicit URLs and bare web domains while skipping exempt domains.</li>
+<li>Previously approved items use a stored domain baseline so later edits are only checked against newly added domains.</li>
+</ul>
+<h3>3. Enforce & Track Held Posts</h3>
+<ul>
+<li>Matching items run the rule's configured action (<code>filter</code>, <code>temp_remove</code>, <code>remove</code>, <code>spam</code>, <code>report</code>, or <code>log</code>), optionally post a removal notice or subreddit Modmail notice, and attach a ModNote.</li>
+<li><code>filter</code> and <code>temp_remove</code> posts are tracked in the dashboard with a configurable grace period for author edits.</li>
+</ul>
+<h3>4. Auto-Recheck & Moderator Review</h3>
+<ul>
+<li>When an author edits a held post to fix the links, DomainGuard applies your configured clean-recheck policy: route to Reddit's Needs Review queue as <code>"Restricted link removed - needs review"</code>, flag in the dashboard Needs Review tab only, or auto-approve.</li>
+<li>Unedited posts that still violate rules after the grace period expires are automatically removed with an attributed removal note.</li>
+</ul>
 <h2>Quick Setup</h2>
 <ol>
-<li><strong>Install</strong>: Add <strong>DomainGuard</strong> to your subreddit via the Reddit Developer portal.</li>
-<li><strong>Open Dashboard</strong>: From your subreddit menu (<code>...</code>), select <strong>DomainGuard Dashboard</strong> and add your allowlist/blocklist rules.</li>
-<li><strong>Verify & Go Live</strong>: Test rules in the built-in Test Console or Test Mode (Log Only), optionally set a post check delay if you run AutoModerator or companion bots, then switch to <strong>Live Mode</strong>.</li>
+<li>Add <strong>DomainGuard</strong> to your subreddit from the Reddit App Directory.</li>
+<li>Open your subreddit menu (<code>...</code>) and select <strong>DomainGuard Dashboard</strong> to create your allowlist or blocklist rules and adjust settings.</li>
+<li>Test your rules in the built-in <strong>Test Console</strong> or <strong>Test Mode (Log Only)</strong>, then switch to <strong>Live Mode</strong>.</li>
 </ol>
-<hr>
 <h2>Support</h2>
-<blockquote><p><strong>Need help, found a bug, or have a feature request?</strong></p></blockquote>
-<blockquote><p>Post in <strong><a href="https://www.reddit.com/r/grantdb">https://www.reddit.com/r/grantdb</a></strong> with the app name (<code>domain-guard</code>), what you expected, what happened, and any error text or screenshots.</p></blockquote>
-<blockquote><p>- <strong>Full User Guide</strong>: <a href="https://www.reddit.com/r/grantdb/wiki/domain-guard/">https://www.reddit.com/r/grantdb/wiki/domain-guard/</a></p></blockquote>
-<blockquote><p>- <strong>Technical Reference & Settings Spec</strong>: <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/domain-guard/">https://www.reddit.com/r/grantdb/wiki/index/all-apps/domain-guard/</a></p></blockquote>
-<hr>
+<p>Need help, found a bug, or have a feature request? Post in <strong><a href="https://www.reddit.com/r/grantdb">r/grantdb</a></strong> with the app name (<code>domain-guard</code>), what you expected, what happened, and any error details or screenshots.</p>
+<h2>Documentation</h2>
+<ul>
+<li><a href="https://www.reddit.com/r/grantdb/wiki/domain-guard/">Full User Guide</a></li>
+<li><a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/domain-guard/">Technical Reference & Settings Spec</a></li>
+</ul>
 <h2>Legal</h2>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/domain-guard/TERMS.md">Terms of Service</a></li>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/domain-guard/PRIVACY.md">Privacy Policy</a></li>
 </ul>
-<hr>
 <p>*Built for Reddit's moderator community.*</p>

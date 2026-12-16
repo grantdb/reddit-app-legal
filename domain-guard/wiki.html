@@ -2,7 +2,7 @@
 <h1>DomainGuard</h1>
 
 <p>Category: Security<br>
-Version: v0.0.181<br>
+Version: v0.0.183<br>
 Visibility: Unlisted<br>
 Summary: Professional URL and domain moderation engine with singleton architecture and hardened API gates.</p>
 
@@ -57,9 +57,9 @@ Summary: Professional URL and domain moderation engine with singleton architectu
 
 <h2>Setup and Usage</h2>
 <ul>
-<li>Install: Add DomainGuard to your subreddit via the Reddit Developer portal.</li>
-<li>Open Dashboard: From your subreddit menu (`...`), select DomainGuard Dashboard and add your allowlist/blocklist rules.</li>
-<li>Verify & Go Live: Test rules in the built-in Test Console or Test Mode (Log Only), optionally set a post check delay if you run AutoModerator or companion bots, then switch to Live Mode.</li>
+<li>Add DomainGuard to your subreddit from the Reddit App Directory.</li>
+<li>Open your subreddit menu (`...`) and select DomainGuard Dashboard to create your allowlist or blocklist rules and adjust settings.</li>
+<li>Test your rules in the built-in Test Console or Test Mode (Log Only)**, then switch to Live Mode.</li>
 </ul>
 
 <h2>Troubleshooting</h2>
@@ -69,12 +69,12 @@ Summary: Professional URL and domain moderation engine with singleton architectu
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.183 — 2026-12-16<br>
+Add configurable minutes/hours Time Between Checks with Devvit Web scheduler task registration, ignore self-triggered filter spamlink modactions, add subreddit modmail fallback for DM-restricted users, omit SPAM_WARNING label on non-spam removals, and fix deleteRule resurrection bug.</p>
+<p>0.0.182 — 2026-12-16<br>
+Add configurable minutes/hours Time Between Checks with Devvit Web scheduler task registration, ignore self-triggered filter spamlink modactions, add subreddit modmail fallback for DM-restricted users, omit SPAM_WARNING label on non-spam removals, and fix deleteRule resurrection bug.</p>
 <p>0.0.181 — 2026-12-15<br>
 Skip ModNote and user Modmail calls for [deleted]/[removed]/unavailable authors and silently ignore missing-user gRPC errors for suspended accounts across all engine paths.</p>
-<p>0.0.180 — 2026-12-15<br>
-Support bare web domains without http/https/www (e.g. discord.com, play.google.com) in Allowlist & Required Link extraction via isSafeBareDomain while still rejecting filenames, emails, and Android reverse-DNS package IDs.</p>
-<p>0.0.179 — 2026-12-15<br>
-Fix controlled input stripping newlines/commas in RuleEditor (Domains, Required Domains, and Exempt Post Flairs) using raw local text state + clean README footer.</p>
 
 <h2>Links</h2>
 <ul>

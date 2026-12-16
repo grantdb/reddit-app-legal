@@ -3,7 +3,7 @@
 # DomainGuard
 
 Category: Security  
-Version: v0.0.181  
+Version: v0.0.183  
 Visibility: Unlisted  
 Summary: Professional URL and domain moderation engine with singleton architecture and hardened API gates.
 
@@ -53,23 +53,23 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key patterns: t3_post1:edit:1, t1_comment1:create:1, t3_dm_blocked:create:1, t3_quiet_remove:create:1, t3_temp_post:create:1, t3_dryrun_rule:create:1
 
 ## Setup and Usage
-- Install: Add DomainGuard to your subreddit via the Reddit Developer portal.
-- Open Dashboard: From your subreddit menu (`...`), select DomainGuard Dashboard and add your allowlist/blocklist rules.
-- Verify & Go Live: Test rules in the built-in Test Console or Test Mode (Log Only), optionally set a post check delay if you run AutoModerator or companion bots, then switch to Live Mode.
+- Add DomainGuard to your subreddit from the Reddit App Directory.
+- Open your subreddit menu (`...`) and select DomainGuard Dashboard to create your allowlist or blocklist rules and adjust settings.
+- Test your rules in the built-in Test Console or Test Mode (Log Only)**, then switch to Live Mode.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.183 — 2026-12-16
+- Add configurable minutes/hours Time Between Checks with Devvit Web scheduler task registration, ignore self-triggered filter spamlink modactions, add subreddit modmail fallback for DM-restricted users, omit SPAM_WARNING label on non-spam removals, and fix deleteRule resurrection bug.
+
+0.0.182 — 2026-12-16
+- Add configurable minutes/hours Time Between Checks with Devvit Web scheduler task registration, ignore self-triggered filter spamlink modactions, add subreddit modmail fallback for DM-restricted users, omit SPAM_WARNING label on non-spam removals, and fix deleteRule resurrection bug.
+
 0.0.181 — 2026-12-15
 - Skip ModNote and user Modmail calls for [deleted]/[removed]/unavailable authors and silently ignore missing-user gRPC errors for suspended accounts across all engine paths.
-
-0.0.180 — 2026-12-15
-- Support bare web domains without http/https/www (e.g. discord.com, play.google.com) in Allowlist & Required Link extraction via isSafeBareDomain while still rejecting filenames, emails, and Android reverse-DNS package IDs.
-
-0.0.179 — 2026-12-15
-- Fix controlled input stripping newlines/commas in RuleEditor (Domains, Required Domains, and Exempt Post Flairs) using raw local text state + clean README footer.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/domain-guard/TERMS.md)

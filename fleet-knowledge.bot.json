@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T23:27:44.066Z",
+  "generatedAt": "2026-12-16T02:08:24.540Z",
   "subreddit": "grantdb",
   "apps": [
     {
@@ -68,7 +68,7 @@
         "troubleshooting": "Check the Suspended Remove troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-10"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "sticky-pro",
@@ -262,7 +262,7 @@
         "troubleshooting": "Check the Playscraper Bot troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-04"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "screen-shot-bot",
@@ -330,7 +330,7 @@
         "troubleshooting": "Check the Screen-Shot Bot troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-11-18"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "post-title-check",
@@ -394,7 +394,7 @@
         "troubleshooting": "Check the Post Title Check troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-09"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "stargate-trivia",
@@ -454,7 +454,7 @@
         "troubleshooting": "Check the Stargate Trivia troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-11-24"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "canadian-news",
@@ -578,7 +578,7 @@
         "troubleshooting": "Check the DistroFeed Bot troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-14"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "linux-quest",
@@ -638,7 +638,7 @@
         "troubleshooting": "Check the Linux Quest troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-11-19"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "archive-all-mm",
@@ -700,7 +700,7 @@
         "troubleshooting": "Check the Archive All MM troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-08-31"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "ring-escape",
@@ -762,7 +762,7 @@
         "troubleshooting": "Check the Ring Escape: Serpent Flagship troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-13"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "app-update-checker",
@@ -825,7 +825,7 @@
         "troubleshooting": "Check the App Update Checker troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-11-16"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "gate-defender",
@@ -883,7 +883,7 @@
         "troubleshooting": "Check the Gate Defender troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-13"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "ai-checker",
@@ -946,7 +946,7 @@
         "troubleshooting": "Check the AI Checker troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-09"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "mod-snapshot",
@@ -1157,9 +1157,9 @@
         "domain guard"
       ],
       "setupSteps": [
-        "Install: Add DomainGuard to your subreddit via the Reddit Developer portal.",
-        "Open Dashboard: From your subreddit menu (`...`), select DomainGuard Dashboard and add your allowlist/blocklist rules.",
-        "Verify & Go Live: Test rules in the built-in Test Console or Test Mode (Log Only), optionally set a post check delay if you run AutoModerator or companion bots, then switch to Live Mode."
+        "Add DomainGuard to your subreddit from the Reddit App Directory.",
+        "Open your subreddit menu (`...`) and select DomainGuard Dashboard to create your allowlist or blocklist rules and adjust settings.",
+        "Test your rules in the built-in Test Console or Test Mode (Log Only)**, then switch to Live Mode."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -1205,7 +1205,7 @@
         "troubleshooting": "Check the DomainGuard troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-14"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "user-guard",
@@ -1521,7 +1521,7 @@
         "troubleshooting": "Check the AutoMod Easy troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-13"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "pinned-menuboard",
@@ -1579,7 +1579,7 @@
         "troubleshooting": "Check the Pinned Menuboard troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-12"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "user-board",
@@ -1641,7 +1641,7 @@
         "troubleshooting": "Check the User Board troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-04"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "queue-guard",
@@ -1785,9 +1785,8 @@
         "gimmecodeguard"
       ],
       "setupSteps": [
-        "Install: Add GimmeCode Guard to your subreddit via the Reddit App Directory.",
-        "Configure Thresholds: Open Mod Tools > App Settings > GimmeCode Guard (or the Control Center) to tune scoring thresholds, exemptions, and cooldowns.",
-        "Verify: Monitor initial evaluations in the dashboard and adjust thresholds to fit your community's norms."
+        "Add GimmeCode Guard to your subreddit from the Reddit App Directory.",
+        "Open your subreddit menu (`...`) and select GimmeCode Guard Dashboard."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -1827,7 +1826,7 @@
         "troubleshooting": "Check the GimmeCode Guard troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-11-18"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "action-guard",
@@ -2332,7 +2331,7 @@
         "troubleshooting": "Check the SG Team Dispatch troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-14"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "chevron-lock",
@@ -2390,7 +2389,7 @@
         "troubleshooting": "Check the Chevron Lock troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-14"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "testrank",
@@ -2451,7 +2450,7 @@
         "troubleshooting": "Check the TestRank troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-11-16"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "reference-reply-bot",
@@ -2516,7 +2515,7 @@
         "troubleshooting": "Check the Reference Reply Bot troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-11-13"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "malp-scout",
@@ -2577,7 +2576,7 @@
         "troubleshooting": "Check the MALP-Scout troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-14"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "archive-guard",
@@ -2701,7 +2700,7 @@
         "troubleshooting": "Check the WikiSync Bot troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-11-13"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "rescue-guard",
@@ -2759,7 +2758,7 @@
         "troubleshooting": "Check the RescueGuard troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-11-16"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "sub-setup",
@@ -2821,7 +2820,7 @@
         "troubleshooting": "Check the Sub Setup troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-10-07"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "ultimate-wwe",
@@ -2887,7 +2886,7 @@
         "troubleshooting": "Check the Ultimate WWE Hub troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-11-15"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "wiki-guard",
@@ -3013,7 +3012,7 @@
         "troubleshooting": "Check the Mod360 Pro troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-14"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "queueclue",
@@ -3075,7 +3074,7 @@
         "troubleshooting": "Check the QueueClue troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-10"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "piracy-guard",
@@ -3145,7 +3144,7 @@
         "troubleshooting": "Check the Piracy Guard troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-04"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "moddispatch",
@@ -3162,10 +3161,10 @@
         "moderation"
       ],
       "setupSteps": [
-        "Install App: Install Mod Dispatch on your subreddit via the Reddit Developer Portal.",
-        "Open Dashboard: From your subreddit menu, select Mod Dispatch: Dashboard to initialize the pinned control center.",
-        "Configure Team Rules: In the dashboard Settings tab, set your team claim timeout (default: 15 minutes) and designate senior moderators.",
-        "Coordinate from the Queue: Open the unified Mod Dispatch menu item on any post or comment in your native Reddit queue to claim, release, add shared notes, suggest, hand off, escalate, resolve, or inspect case status."
+        "Add Mod Dispatch to your subreddit from the Reddit App Directory.",
+        "Open your subreddit menu (`...`) and select Mod Dispatch: Dashboard.",
+        "Customize your preferences in the dashboard Settings tab.",
+        "Open any post or comment menu (`...`) and select Mod Dispatch."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -3206,7 +3205,7 @@
         "troubleshooting": "Check the Mod Dispatch troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-11-13"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "logscan",
@@ -3266,7 +3265,7 @@
         "troubleshooting": "Check the Logscan troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-11-22"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "postlimiter",
@@ -3405,7 +3404,7 @@
         "troubleshooting": "Check the ModConnect troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-11-26"
+      "lastUpdated": "2026-12-16"
     },
     {
       "appId": "sub-signals",
@@ -3469,7 +3468,7 @@
         "troubleshooting": "Check the Sub Signals troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-12"
+      "lastUpdated": "2026-12-16"
     }
   ]
 }
