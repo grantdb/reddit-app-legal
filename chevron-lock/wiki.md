@@ -3,7 +3,7 @@
 # Chevron Lock
 
 Category: Interactive  
-Version: v0.0.22  
+Version: v0.0.23  
 Visibility: Unlisted  
 Summary: Stargate-inspired 7-chevron dialing console puzzle game.
 
@@ -55,13 +55,13 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.23 — 2026-12-16
+- Implemented direct platform exit fallback dispatch (exitExpandedModeDirect), header and debrief exit buttons, leaderboard exit button, and browser back popstate coordinator to ensure pressing browser back returns cleanly to feed from expanded game and leaderboard screens; verified and passed live user playtest on r/word_guard_dev.
+
 0.0.22 — 2026-12-16
 - Implemented direct platform exit fallback dispatch (exitExpandedModeDirect), header and debrief exit buttons, leaderboard exit button, and browser back popstate coordinator to ensure pressing browser back returns cleanly to feed from expanded game and leaderboard screens; verified and passed live user playtest on r/word_guard_dev.
 
 0.0.21 — 2026-12-16
-- Implemented direct platform exit fallback dispatch (exitExpandedModeDirect), header and debrief exit buttons, leaderboard exit button, and browser back popstate coordinator to ensure pressing browser back returns cleanly to feed from expanded game and leaderboard screens; verified and passed live user playtest on r/word_guard_dev.
-
-0.0.20 — 2026-12-16
 - Implemented direct platform exit fallback dispatch (exitExpandedModeDirect), header and debrief exit buttons, leaderboard exit button, and browser back popstate coordinator to ensure pressing browser back returns cleanly to feed from expanded game and leaderboard screens; verified and passed live user playtest on r/word_guard_dev.
 
 ## Links
