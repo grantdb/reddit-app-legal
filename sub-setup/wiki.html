@@ -2,7 +2,7 @@
 <h1>Sub Setup</h1>
 
 <p>Category: Moderation<br>
-Version: v0.0.21<br>
+Version: v0.0.22<br>
 Visibility: Unlisted<br>
 Summary: Comprehensive subreddit setup guide and configuration auditor.</p>
 
@@ -16,20 +16,8 @@ Summary: Comprehensive subreddit setup guide and configuration auditor.</p>
 </ul>
 
 <h2>Triggers and Activation</h2>
-<h3>Menu Actions</h3>
-<ul>
-<li>Run Subreddit Setup Audit: Moderator menu action (Location: subreddit)</li>
-</ul>
 <h3>Custom Post Types and Entrypoints</h3>
 <p>Features interactive custom post UI or Block views rendered natively on Reddit. Entrypoint: src/main.ts</p>
-
-<h2>Settings Reference</h2>
-<p>Subreddit moderators configure the app in Mod Tools -&gt; App Settings.</p>
-<ul>
-<li>includeSuggestions: Include fix suggestions (boolean, default: true). Show actionable recommendations for each issue found in the report</li>
-<li>showDocLinks: Show documentation links (boolean, default: true). Include official Reddit documentation links in the report</li>
-<li>showDeepLinks: Show Mod Tools links (boolean, default: true). Include direct links to each Mod Tools section for quick access</li>
-</ul>
 
 <h2>Automation Capabilities</h2>
 <ul>
@@ -60,12 +48,12 @@ Summary: Comprehensive subreddit setup guide and configuration auditor.</p>
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.22 — 2026-12-16<br>
+Adopted full-width sleek slider navigation tab bar with active tab auto-scroll-into-view; eliminated circular flanking arrows (nav-scroll-btn) and floating vertical page scroll controls (ScrollSidebar); implemented fleet standard browser history coordinator (pushState and popstate) with direct platform modal exit dispatch (exitExpandedModeDirect) to prevent accidental webview closure and placeholder flashing inside expanded modal; eliminated 250ms polling loop that caused premature inline lock; verified and passed live user playtest on r/word_guard_dev.</p>
 <p>0.0.21 — 2026-12-16<br>
 Adopted full-width sleek slider navigation tab bar with active tab auto-scroll-into-view; eliminated circular flanking arrows (nav-scroll-btn) and floating vertical page scroll controls (ScrollSidebar); implemented fleet standard browser history coordinator (pushState and popstate) with direct platform modal exit dispatch (exitExpandedModeDirect) to prevent accidental webview closure and placeholder flashing inside expanded modal; eliminated 250ms polling loop that caused premature inline lock; verified and passed live user playtest on r/word_guard_dev.</p>
 <p>0.0.20 — 2026-12-16<br>
 Adopted full-width sleek slider navigation tab bar with active tab auto-scroll-into-view; eliminated circular flanking arrows (nav-scroll-btn) and floating vertical page scroll controls (ScrollSidebar); implemented fleet standard browser history coordinator (pushState and popstate) with direct platform modal exit dispatch (exitExpandedModeDirect) to prevent accidental webview closure and placeholder flashing inside expanded modal; eliminated 250ms polling loop that caused premature inline lock; verified and passed live user playtest on r/word_guard_dev.</p>
-<p>0.0.19 — 2026-11-09<br>
-Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.</p>
 
 <h2>Links</h2>
 <ul>

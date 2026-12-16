@@ -3,7 +3,7 @@
 # Sub Setup
 
 Category: Moderation  
-Version: v0.0.21  
+Version: v0.0.22  
 Visibility: Unlisted  
 Summary: Comprehensive subreddit setup guide and configuration auditor.
 
@@ -19,7 +19,7 @@ Comprehensive subreddit setup guide and configuration auditor.
 
 ## Triggers and Activation
 ### Menu Actions
-- Run Subreddit Setup Audit: Moderator menu action (Location: subreddit)
+- Not documented yet.
 
 ### Custom Post Types and Entrypoints
 - Features interactive custom post UI or Block views rendered natively on Reddit. (Entrypoint: src/main.ts)
@@ -27,9 +27,7 @@ Comprehensive subreddit setup guide and configuration auditor.
 ## Settings Reference
 Subreddit moderators configure the app in Mod Tools -> App Settings.
 
-- includeSuggestions: Include fix suggestions (boolean, default: true). Show actionable recommendations for each issue found in the report
-- showDocLinks: Show documentation links (boolean, default: true). Include official Reddit documentation links in the report
-- showDeepLinks: Show Mod Tools links (boolean, default: true). Include direct links to each Mod Tools section for quick access
+- No custom app settings.
 
 ## Automation Capabilities
 - Submits Automated Comments: No — Does not submit automated comments.
@@ -53,14 +51,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.22 — 2026-12-16
+- Adopted full-width sleek slider navigation tab bar with active tab auto-scroll-into-view; eliminated circular flanking arrows (nav-scroll-btn) and floating vertical page scroll controls (ScrollSidebar); implemented fleet standard browser history coordinator (pushState and popstate) with direct platform modal exit dispatch (exitExpandedModeDirect) to prevent accidental webview closure and placeholder flashing inside expanded modal; eliminated 250ms polling loop that caused premature inline lock; verified and passed live user playtest on r/word_guard_dev.
+
 0.0.21 — 2026-12-16
 - Adopted full-width sleek slider navigation tab bar with active tab auto-scroll-into-view; eliminated circular flanking arrows (nav-scroll-btn) and floating vertical page scroll controls (ScrollSidebar); implemented fleet standard browser history coordinator (pushState and popstate) with direct platform modal exit dispatch (exitExpandedModeDirect) to prevent accidental webview closure and placeholder flashing inside expanded modal; eliminated 250ms polling loop that caused premature inline lock; verified and passed live user playtest on r/word_guard_dev.
 
 0.0.20 — 2026-12-16
 - Adopted full-width sleek slider navigation tab bar with active tab auto-scroll-into-view; eliminated circular flanking arrows (nav-scroll-btn) and floating vertical page scroll controls (ScrollSidebar); implemented fleet standard browser history coordinator (pushState and popstate) with direct platform modal exit dispatch (exitExpandedModeDirect) to prevent accidental webview closure and placeholder flashing inside expanded modal; eliminated 250ms polling loop that caused premature inline lock; verified and passed live user playtest on r/word_guard_dev.
-
-0.0.19 — 2026-11-09
-- Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/sub-setup/TERMS.md)
