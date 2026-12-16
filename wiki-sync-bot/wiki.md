@@ -3,7 +3,7 @@
 # WikiSync Bot
 
 Category: Utility  
-Version: v0.0.35  
+Version: v0.0.36  
 Visibility: Unlisted  
 Summary: Subreddit wiki synchronization engine for Reddit communities.
 
@@ -46,22 +46,22 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 
 ## Setup and Usage
 - Add WikiSync Bot to your subreddit from the Reddit App Directory.
-- Open your subreddit menu (`...`) and select WikiSync Bot.
-- Customize your options in Mod Tools > Installed Apps > WikiSync Bot.
+- Open Mod Tools > Installed Apps > WikiSync Bot to toggle Enable App Release Announcements (enabled by default).
+- Open your subreddit menu (`...`) and select WikiSync Bot whenever you want to run an on-demand sync, update a single app page, lock `bot_knowledge` to moderators, or broadcast a release announcement.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.36 — 2026-12-16
+- No pending release queued
+
 0.0.35 — 2026-12-09
 - Option A reliability & noise overhaul: chunked 20s time-budgeted Force Sync All with cursor continuation, transient gRPC 13 retry + strict v2 hash gating, dedicated staggered Release Announcements scheduler job, 24h-throttled bot_knowledge privacy check, redis.mGet batching, quiet idle ticks, and zero-PII menu logs
 
 0.0.34 — 2026-11-16
 - Enforce mods-only (permLevel: 2, listed: false) on bot_knowledge wiki and stop fetching from public reddit-app-legal repo
-
-0.0.33 — 2026-11-13
-- Audit fixes and hardening: blocks.triggers manifest sync, writeWikiPage dual-failure propagation, slug validation, fetch timeouts, Redis run lock, batched sync, and unit tests.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/wiki-sync-bot/TERMS.md)

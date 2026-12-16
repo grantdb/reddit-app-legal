@@ -1,29 +1,56 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/wiki-sync-bot">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
 <h1>WikiSync Bot</h1>
-<blockquote><p><strong>Subreddit wiki synchronization engine for Reddit communities.</strong></p></blockquote>
-<h2>What It Includes</h2>
+<blockquote><p>Automated subreddit wiki synchronization, <code>bot_knowledge</code> schema management, and public release announcements for <code>r/grantdb</code>.</p></blockquote>
+<p>WikiSync Bot keeps subreddit wiki documentation, moderator-only support schemas, and public app release announcements up to date automatically. It writes to both modern and legacy Reddit wiki stores on a 15-minute schedule and provides a single consolidated moderator control menu for on-demand operations.</p>
+<hr>
+<h2>At a Glance</h2>
 <ul>
-<li><strong>WikiSync Bot</strong> (Subreddit menu, moderators only) — Manage wiki documentation synchronization and schemas</li>
-<li><strong>Background Maintenance</strong>: Action.</li>
-<li><strong>Settings</strong> (Mod Tools > Installed Apps > WikiSync Bot): Enable App Release Announcements.</li>
+<li><strong>Automated 15-Minute Wiki Sync</strong>: Checks the documentation manifest every 15 minutes, compares content hashes in Redis, and updates only modified wiki pages in bounded batches.</li>
+<li><strong>Dual-Store Wiki Writes</strong>: Synchronizes app documentation pages to both modern and legacy Reddit wiki stores with an active run lock to prevent overlapping syncs.</li>
+<li><strong>Automated Release Announcements</strong>: Checks for newly published public app releases every 15 minutes (staggered 2 minutes after wiki sync) and posts formatted release announcements when enabled in settings, with Redis deduplication so versions are never double-posted.</li>
+<li><strong>Consolidated Moderator Controls</strong>: Open <strong>WikiSync Bot</strong> from the subreddit menu (<code>...</code>) to run an incremental sync, sync a single app page, force-sync all pages, enforce mods-only privacy on <code>bot_knowledge</code>, or manually broadcast an app release announcement.</li>
 </ul>
+<hr>
+<h2>How It Works</h2>
+<h3>1. Schedule on Install & Upgrade</h3>
+<ul>
+<li>When installed or upgraded, cancels any previous background jobs and schedules a recurring 15-minute wiki sync job plus a staggered 15-minute release announcement job (along with an initial startup run).</li>
+</ul>
+<h3>2. Fetch Public Documentation & Release Manifests</h3>
+<ul>
+<li>Makes read-only HTTPS requests to <code>raw.githubusercontent.com</code> with bounded timeouts and strict app-slug validation to check <code>wiki-manifest.json</code> and <code>releases/manifest.json</code>.</li>
+</ul>
+<h3>3. Publish Wiki Pages & Release Posts</h3>
+<ul>
+<li>Writes updated app documentation pages to both modern and legacy Reddit wiki stores in time-bounded batches.</li>
+<li>When <strong>Enable App Release Announcements</strong> is enabled, posts formatted changelog threads for newly shipped public apps.</li>
+</ul>
+<h3>4. Verify & Deduplicate</h3>
+<ul>
+<li>Records updated manifest hashes in Redis only after writes succeed, verifies single-app syncs via live read-back, and tracks announced release versions in Redis to prevent duplicates.</li>
+</ul>
+<hr>
 <h2>Quick Setup</h2>
 <ol>
 <li>Add <strong>WikiSync Bot</strong> to your subreddit from the Reddit App Directory.</li>
-<li>Open your subreddit menu (<code>...</code>) and select <strong>WikiSync Bot</strong>.</li>
-<li>Customize your options in <strong>Mod Tools > Installed Apps > WikiSync Bot</strong>.</li>
+<li>Open <strong>Mod Tools > Installed Apps > WikiSync Bot</strong> to toggle <strong>Enable App Release Announcements</strong> (enabled by default).</li>
+<li>Open your subreddit menu (<code>...</code>) and select <strong>WikiSync Bot</strong> whenever you want to run an on-demand sync, update a single app page, lock <code>bot_knowledge</code> to moderators, or broadcast a release announcement.</li>
 </ol>
+<hr>
 <h2>Fetch Domains</h2>
 <ul>
-<li><code>raw.githubusercontent.com</code> — Allowed external connection for this app.</li>
+<li><code>raw.githubusercontent.com</code> — Read-only HTTPS requests to fetch public app documentation manifests, wiki snapshots, <code>fleet-knowledge.bot.json</code>, and public release announcement payloads.</li>
 </ul>
+<hr>
 <h2>Support</h2>
-<p>Need help, found a bug, or have a feature request? Post in <strong><a href="https://www.reddit.com/r/grantdb">r/grantdb</a></strong> with the app name (<code>wiki-sync-bot</code>), what you expected, what happened, and any error details or screenshots.</p>
+<p>Need help, found a bug, or have a feature request? Post in <a href="https://www.reddit.com/r/grantdb">r/grantdb</a> with the app name (<code>wiki-sync-bot</code>), what you expected, what happened, and any error details or screenshots.</p>
+<hr>
 <h2>Documentation</h2>
 <ul>
 <li><a href="https://www.reddit.com/r/grantdb/wiki/wiki-sync-bot/">Full User Guide</a></li>
 <li><a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/wiki-sync-bot/">Technical Reference & Settings Spec</a></li>
 </ul>
+<hr>
 <h2>Legal</h2>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/wiki-sync-bot/TERMS.md">Terms of Service</a></li>

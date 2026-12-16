@@ -2,7 +2,7 @@
 <h1>WikiSync Bot</h1>
 
 <p>Category: Utility<br>
-Version: v0.0.35<br>
+Version: v0.0.36<br>
 Visibility: Unlisted<br>
 Summary: Subreddit wiki synchronization engine for Reddit communities.</p>
 
@@ -55,8 +55,8 @@ Summary: Subreddit wiki synchronization engine for Reddit communities.</p>
 <h2>Setup and Usage</h2>
 <ul>
 <li>Add WikiSync Bot to your subreddit from the Reddit App Directory.</li>
-<li>Open your subreddit menu (`...`) and select WikiSync Bot.</li>
-<li>Customize your options in Mod Tools > Installed Apps > WikiSync Bot.</li>
+<li>Open Mod Tools > Installed Apps > WikiSync Bot to toggle Enable App Release Announcements (enabled by default).</li>
+<li>Open your subreddit menu (`...`) and select WikiSync Bot whenever you want to run an on-demand sync, update a single app page, lock `bot_knowledge` to moderators, or broadcast a release announcement.</li>
 </ul>
 
 <h2>Troubleshooting</h2>
@@ -66,12 +66,12 @@ Summary: Subreddit wiki synchronization engine for Reddit communities.</p>
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.36 — 2026-12-16<br>
+No pending release queued</p>
 <p>0.0.35 — 2026-12-09<br>
 Option A reliability & noise overhaul: chunked 20s time-budgeted Force Sync All with cursor continuation, transient gRPC 13 retry + strict v2 hash gating, dedicated staggered Release Announcements scheduler job, 24h-throttled bot_knowledge privacy check, redis.mGet batching, quiet idle ticks, and zero-PII menu logs</p>
 <p>0.0.34 — 2026-11-16<br>
 Enforce mods-only (permLevel: 2, listed: false) on bot_knowledge wiki and stop fetching from public reddit-app-legal repo</p>
-<p>0.0.33 — 2026-11-13<br>
-Audit fixes and hardening: blocks.triggers manifest sync, writeWikiPage dual-failure propagation, slug validation, fetch timeouts, Redis run lock, batched sync, and unit tests.</p>
 
 <h2>Links</h2>
 <ul>
