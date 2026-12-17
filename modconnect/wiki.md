@@ -3,7 +3,7 @@
 # ModConnect
 
 Category: Moderation  
-Version: v0.0.9  
+Version: v0.0.10  
 Visibility: Public  
 Summary: ModConnect helps community moderators recruit, review, and onboard moderators directly inside Reddit.
 
@@ -49,21 +49,21 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 ## Setup and Usage
 - Add ModConnect to your subreddit from the Reddit App Directory.
 - Open your subreddit menu (`...`) and select ModConnect: Moderator Dashboard.
-- Customize your preferences in the dashboard Settings tab.
+- Click Create Role, pick a template, customize your questions and eligibility rules, and open the role to publish your first recruitment post.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.10 — 2026-12-17
+- Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.
+
 0.0.9 — 2026-12-10
 - Promote ModConnect to Public Review with updated storefront README documenting customizable recruitment post themes (Professional/Fun/Spotlight, Dark/Light mode, accent colors)
 
 0.0.8 — 2026-12-09
 - Make open positions and role titles the large bold centerpiece (26-38px hero + clickable 17px role cards) while shrinking the ModConnect brand header to a subtle 13px bar
-
-0.0.7 — 2026-12-09
-- Pilot GrantDB Clean UI foundation (packages/guard-ui/src/styles/fleet-tokens.css): WCAG AA dark/light surfaces, >=12px readable type scale with tabular-nums, refined tabs/cards/bordered badges/buttons, calm callout bar, and modal backdrop polish while preserving all 3 post theme templates and Canonical Scroller v2.1
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/modconnect/TERMS.md)

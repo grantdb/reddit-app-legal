@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T17:07:25.577Z",
+  "generatedAt": "2026-12-17T17:21:28.294Z",
   "subreddit": "grantdb",
   "apps": [
     {
@@ -407,9 +407,9 @@
         "stargatetrivia"
       ],
       "setupSteps": [
-        "Install: Add Stargate Trivia to your subreddit via the Reddit App Directory.",
-        "Launch: Open the subreddit menu (`...`) and select Create Stargate Trivia Post.",
-        "Play: Community members tap the post to play and compete on the persistent leaderboard with zero ongoing moderation required."
+        "Add Stargate Trivia to your subreddit from the Reddit App Directory.",
+        "Open the subreddit menu (`...`) and select Create Stargate Trivia Post.",
+        "Players can tap the post right away to play and compete on the leaderboard."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -448,7 +448,7 @@
         "troubleshooting": "Check the Stargate Trivia troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-16"
+      "lastUpdated": "2026-12-17"
     },
     {
       "appId": "canadian-news",
@@ -3353,9 +3353,9 @@
         "moderation"
       ],
       "setupSteps": [
-        "Install: Add ModConnect to your subreddit from the Reddit App Directory.",
-        "Open Dashboard: Launch ModConnect: Moderator Dashboard from your subreddit moderation menu.",
-        "Publish First Role: Click Create Role, choose a template, configure any eligibility rules and questions, and click Create & Open Role."
+        "Add ModConnect to your subreddit from the Reddit App Directory.",
+        "Open your subreddit menu (`...`) and select ModConnect: Moderator Dashboard.",
+        "Click Create Role, pick a template, customize your questions and eligibility rules, and open the role to publish your first recruitment post."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -3395,7 +3395,7 @@
         "troubleshooting": "Check the ModConnect troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-16"
+      "lastUpdated": "2026-12-17"
     },
     {
       "appId": "sub-signals",
