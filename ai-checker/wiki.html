@@ -2,7 +2,7 @@
 <h1>AI Checker</h1>
 
 <p>Category: Security<br>
-Version: v0.0.93<br>
+Version: v0.0.94<br>
 Visibility: Public<br>
 Summary: Moderator-triggered AI detection engine. Upgraded to native Gemini 1.5 Flash for high-speed analysis.</p>
 
@@ -76,7 +76,9 @@ Summary: Moderator-triggered AI detection engine. Upgraded to native Gemini 1.5 
 <h2>Setup and Usage</h2>
 <ul>
 <li>Add AI Checker to your subreddit from the Reddit App Directory.</li>
-<li>Open any post or comment menu (`...`) and select AI Checker: Scan Post.</li>
+<li>Open Mod Tools > Installed Apps > AI Checker and select Smart Hybrid (recommended) or Local Forensics Only (no API keys needed).</li>
+<li>Configure Minimum AI Score to Post Public Comment (default `6/10`), Manual Scan Output Mode, and optional Enable Auto-Scan on New Posts.</li>
+<li>Optional: Add one or more API keys (Gemini, Sightengine, Hive, or GPTZero) for external consensus on inconclusive posts.</li>
 </ul>
 
 <h2>Troubleshooting</h2>
@@ -86,12 +88,12 @@ Summary: Moderator-triggered AI detection engine. Upgraded to native Gemini 1.5 
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.94 — 2026-12-17<br>
+Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.</p>
 <p>0.0.93 — 2026-12-10<br>
 Upgrade LocalForensicAdapter with PNG chunk-aware C2PA/XMP scanning (caBX/iTXt/tEXt/eXIf at any offset), IPTC compositeWithTrainedAlgorithmicMedia (edited with AI) + Google AI/OpenAI/Meta signatures, deterministic-hit toast fix, Reddit AI Info link in Modmail reports, and unit tests</p>
 <p>0.0.92 — 2026-12-09<br>
 Add zero-API LocalForensicAdapter (C2PA, Stable Diffusion/ComfyUI/Midjourney/Firefly metadata, authentic camera EXIF, native diffusion dims, invisible Unicode watermarks, LLM stylometry), Smart Hybrid mode (Local First -> API only when uncertain) + Local Only mode, minScoreToComment + manualScanOutputMode, 3-image gallery scanning, 8s timeout + 4MB guard & removal of URL-text hallucination fallback in gemini.ts, and quiet idle PostCreate logs</p>
-<p>0.0.91 — 2026-11-11<br>
-Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.</p>
 
 <h2>Links</h2>
 <ul>

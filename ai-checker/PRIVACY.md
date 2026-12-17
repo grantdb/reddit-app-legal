@@ -1,27 +1,37 @@
-# Privacy Policy for AI Checker
+# Privacy Policy - AI Checker
 
-Effective Date: April 28, 2026
+Last Updated: December 17, 2026
 
-## 1. Information Collection
-The `ai-checker` Devvit application is a moderator tool designed to analyze Reddit posts for AI-generated content.
+## 1. Information Collected
+AI Checker processes public subreddit posts only when manually scanned by an authorized moderator or when a subreddit enables optional automated post scanning:
+- Post text (title and body) and attached image URLs (up to 3 images per post, capped at 4 MB each).
+- Post IDs, subreddit IDs/names, and moderator list membership (used to skip moderator posts during auto-scans and enforce rate limits).
+- Moderator-configured installation settings and optional third-party API keys.
 
-- **Data we access:** When a moderator manually triggers a scan, the app accesses the content of the selected Reddit post (text and/or image URLs).
-- **Data we collect:** The app does NOT collect, store, or transmit any personally identifiable information (PII) beyond what is necessary to perform the scan and post the result comment.
-- **Data Storage:** We use Reddit's `kvStore` or installation settings only to store configuration (API keys, templates). We do not store a persistent database of scanned content.
+AI Checker does not collect, store, or sell private messages, email addresses, browsing history, or persistent user profiles.
 
-## 2. Third-Party Data Processing
-To provide AI detection results, the app transmits post content (text or image URLs) to the following third-party AI detection providers, depending on the moderator's active configuration:
-- **GPTZero** (gptzero.me)
-- **Sightengine** (sightengine.com)
-- **Hive AI** (thehive.ai)
+## 2. External Requests (HTTP Fetch)
+Depending on your subreddit's active detection mode and configured API keys, AI Checker makes outbound HTTPS requests only to the following allowlisted domains:
+- **`i.redd.it`**, **`preview.redd.it`**, **`external-preview.redd.it`**, and **`i.imgur.com`**: Read-only GET requests to fetch submitted post images for local C2PA/EXIF metadata forensics and vision analysis.
+- **`generativelanguage.googleapis.com`** (Google Gemini): Optional text/image AI detection when a Gemini API key is configured (sent via the `x-goog-api-key` header).
+- **`api.gptzero.me`** (GPTZero): Optional text AI detection when a GPTZero API key is configured.
+- **`api.sightengine.com`** (Sightengine): Optional image AI detection when Sightengine credentials are configured.
+- **`api.thehive.ai`** (Hive Moderation): Optional text/image AI detection when a Hive API key is configured.
 
-These providers receive only the content required for analysis. Please refer to their respective privacy policies for how they handle submitted data.
+In **Local Forensics Only** mode (or when local forensics yields a deterministic hit in **Smart Hybrid** mode), zero content is transmitted to external AI providers.
 
-## 3. Storage and Security
-All processing is performed within the secure Reddit Devvit sandbox environment. Sensitive API keys are stored using Reddit's secure secret management system.
+## 3. Storage & Security
+AI Checker does not store scanned post text, images, or user profiles in any database. Content is processed transiently in memory during each scan. Only minimal operational locks are stored in Reddit-provided Redis storage:
+- Per-subreddit hourly auto-scan rate-limit counter (expires at end of the hour plus 10 minutes).
+- Processed post deduplication lock (expires after 7 days).
 
-## 4. Consent
-By installing and using `ai-checker` in your subreddit, you consent to the app performing manual content analysis and posting automated results as described.
+API keys are stored exclusively in Reddit's installation settings for your subreddit.
 
-## 5. Contact
-If you have any questions or concerns regarding this privacy policy, please contact the app developer via Reddit.
+## 4. Data Retention & Deletion
+All Redis operational keys expire automatically (within 1 hour to 7 days). Moderators can disable auto-scanning, clear API keys, or uninstall the app at any time.
+
+## 5. Updates to Policy
+This policy may be updated periodically to reflect application enhancements.
+
+## 6. Contact
+For privacy questions or support, post in r/grantdb.

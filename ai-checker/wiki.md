@@ -3,7 +3,7 @@
 # AI Checker
 
 Category: Security  
-Version: v0.0.93  
+Version: v0.0.94  
 Visibility: Public  
 Summary: Moderator-triggered AI detection engine. Upgraded to native Gemini 1.5 Flash for high-speed analysis.
 
@@ -68,21 +68,23 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 
 ## Setup and Usage
 - Add AI Checker to your subreddit from the Reddit App Directory.
-- Open any post or comment menu (`...`) and select AI Checker: Scan Post.
+- Open Mod Tools > Installed Apps > AI Checker and select Smart Hybrid (recommended) or Local Forensics Only (no API keys needed).
+- Configure Minimum AI Score to Post Public Comment (default `6/10`), Manual Scan Output Mode, and optional Enable Auto-Scan on New Posts.
+- Optional: Add one or more API keys (Gemini, Sightengine, Hive, or GPTZero) for external consensus on inconclusive posts.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.94 — 2026-12-17
+- Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.
+
 0.0.93 — 2026-12-10
 - Upgrade LocalForensicAdapter with PNG chunk-aware C2PA/XMP scanning (caBX/iTXt/tEXt/eXIf at any offset), IPTC compositeWithTrainedAlgorithmicMedia (edited with AI) + Google AI/OpenAI/Meta signatures, deterministic-hit toast fix, Reddit AI Info link in Modmail reports, and unit tests
 
 0.0.92 — 2026-12-09
 - Add zero-API LocalForensicAdapter (C2PA, Stable Diffusion/ComfyUI/Midjourney/Firefly metadata, authentic camera EXIF, native diffusion dims, invisible Unicode watermarks, LLM stylometry), Smart Hybrid mode (Local First -> API only when uncertain) + Local Only mode, minScoreToComment + manualScanOutputMode, 3-image gallery scanning, 8s timeout + 4MB guard & removal of URL-text hallucination fallback in gemini.ts, and quiet idle PostCreate logs
-
-0.0.91 — 2026-11-11
-- Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/ai-checker/TERMS.md)

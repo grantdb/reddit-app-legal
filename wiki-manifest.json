@@ -1,6 +1,6 @@
 {
   "action-guard": "2317bc32aecbe729",
-  "ai-checker": "bbdbc1e97bf10fd9",
+  "ai-checker": "865e168c2ca5900b",
   "app-update-checker": "42337cd2bfb713dd",
   "archive-all-mm": "b568a99b4618bb1a",
   "archive-guard": "44a858e67564f8b8",
@@ -54,5 +54,5 @@
   "postlimiter": "5bded5de251c3172",
   "modconnect": "acdfdb8c84e43514",
   "sub-signals": "ffdffe0c5cb297af",
-  "bot_knowledge": "37b83fab8a82f2ef"
+  "bot_knowledge": "3286ba5f761a0267"
 }
