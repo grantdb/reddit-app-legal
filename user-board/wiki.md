@@ -3,7 +3,7 @@
 # User Board
 
 Category: Utility  
-Version: v0.0.54  
+Version: v0.0.55  
 Visibility: Public  
 Summary: Interactive subreddit contributor leaderboard and gamification dashboard.
 
@@ -47,23 +47,21 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 ## Setup and Usage
 - Add User Board to your subreddit from the Reddit App Directory.
 - Open your subreddit menu (`...`) and select Create Subreddit User Board.
+- Optional: Click Settings in the board header to pick a scoring preset, timeframe, refresh interval, accent color, or excluded users list, then pin the post to highlight top contributors.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.55 — 2026-12-17
+- Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.
+
 0.0.54 — 2026-12-14
 - Address Devvit review finding: remove wildcard postMessage('*') exitExpandedModeDirect() fallback and popstate listener from webviews/leaderboard.html (rely solely on official exitExpandedMode from @devvit/web/client) and rebuild webroot.
 
 0.0.53 — 2026-12-13
 - Remove external Google Fonts links from webviews/settings.html for Zero External Webview Assets compliance.
-
-0.0.52 — 2026-12-04
-- Option A UI overhaul (Top-3 Podium + modern list with score bars, Full Board button for everyone, Expanded Dashboard with live username search, fixed Trends sort, contributor drawer with View Profile, 1-click scoring presets, 5 Accent Color presets, custom excluded users/bots list); fix Devvit Web scheduler endpoint & onAppUpgrade, fix post.numberOfComments bug, quiet PII mod auth logs, and upgrade README to 3-Tier standard
-- Option A UI overhaul: Top-3 Podium + modern contributor rows with relative score bars, trend pills, skeleton shimmer loader, Full Board button for everyone, Expanded Dashboard with live username search, fixed Trends rank-gain sort, contributor detail drawer with View Profile button, 1-click scoring presets, 5 Accent Color presets, and custom excluded users/bots list
-- Fix Devvit Web scheduler wiring (`scheduler.tasks.recomputeLeaderboardJob` + `/internal/scheduler/recompute` + `onAppUpgrade` trigger) and remove legacy `@devvit/public-api` scheduler registration
-- Fix `post.numberOfComments` aggregation bug (was reading undefined `post.numComments`), clamp inline `usersToShow` to 3–6 to prevent clipping, quiet PII-heavy mod auth logs, and upgrade README to 3-Tier Native Markdown standard
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/user-board/TERMS.md)

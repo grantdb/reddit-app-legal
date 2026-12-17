@@ -221,8 +221,8 @@
   },
   "automod-easy": {
     "name": "AutoMod Easy",
-    "version": "0.0.158",
-    "visibility": "public"
+    "version": "0.0.159",
+    "visibility": "unlisted"
   },
   "pinned-menuboard": {
     "name": "Pinned Menuboard",

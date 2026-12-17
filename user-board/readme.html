@@ -1,24 +1,48 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/user-board">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
 <h1>User Board</h1>
-<blockquote><p><strong>Interactive subreddit contributor leaderboard and gamification dashboard.</strong></p></blockquote>
-<h2>What It Includes</h2>
+<blockquote><p><strong>Highlight your subreddit's top contributors with a live podium, full standings, and customizable engagement scoring.</strong></p></blockquote>
+<p>User Board showcases your most valued community members right inside your subreddit feed. Instead of rewarding spam volume, it scores contributors on community reception — post upvotes, comment upvotes, discussion sparked, replies received, and active days — with a clean Top-3 podium Feed Card and a Full View dashboard for searching, sorting, and moderator tuning.</p>
+<hr>
+<h2>At a Glance</h2>
 <ul>
-<li><strong>Interactive Post</strong>: Shows a compact Feed Card in your subreddit with an Expanded Full View.</li>
-<li><strong>Create Subreddit User Board</strong> (Subreddit menu, moderators only) — Submit a new User Board leaderboard post</li>
-<li><strong>Background Maintenance</strong>: Recompute Leaderboard Job.</li>
+<li><strong>Top-3 Podium & Feed Card</strong>: Displays <code>#1 Gold</code>, <code>#2 Silver</code>, and <code>#3 Bronze</code> contributors above compact ranked rows with relative score bars, rank trends, and pagination.</li>
+<li><strong>Quality-Driven Scoring</strong>: Rewards positive community reception while clamping downvoted posts to zero, and assigns contributor types (<strong>Top Poster</strong>, <strong>Commenter</strong>, <strong>Engager</strong>, <strong>Consistent</strong>, <strong>Rising Star</strong>) and level tiers (<strong>Bronze</strong> to <strong>Diamond</strong>).</li>
+<li><strong>Full View & Live Search</strong>: Open <strong>Full Board</strong> to browse 7-day, 30-day, or 90-day standings, search by username, sort by Type, Level, or Trends, and tap any member to open their metrics drawer and Reddit profile.</li>
+<li><strong>Presets, Weights & Exclusions</strong>: Moderators can apply 1-click presets (*Balanced*, *Quality-First*, *Discussion-Focused*, *Consistent Regulars*) or adjust all 7 weights, pick Dark/Light mode and 5 accent colors, exclude moderators, and exclude specific bots or users.</li>
+<li><strong>Automatic Scheduled Refresh</strong>: Periodically recalculates standings in the background on your chosen interval (every 1, 3, 6, 12, or 24 hours).</li>
 </ul>
+<hr>
+<h2>How It Works</h2>
+<h3>1. Create the Leaderboard Post</h3>
+<ul>
+<li>Open your subreddit menu (<code>...</code>) and select <strong>Create Subreddit User Board</strong> to publish your interactive leaderboard post.</li>
+</ul>
+<h3>2. Scan & Score Activity</h3>
+<ul>
+<li>On install, scheduled refresh, or manual recount, User Board scans recent posts and comment threads in the active timeframe, skipping removed items, spam, and excluded accounts.</li>
+</ul>
+<h3>3. Browse Standings & Tune Settings</h3>
+<ul>
+<li>Members browse the podium in the feed or tap <strong>Full Board</strong> to search and inspect contributor details.</li>
+<li>Moderators open <strong>Settings</strong> inside the board to adjust weights, choose a preset or accent color, manage exclusions, or trigger an immediate recount.</li>
+</ul>
+<hr>
 <h2>Quick Setup</h2>
 <ol>
 <li>Add <strong>User Board</strong> to your subreddit from the Reddit App Directory.</li>
 <li>Open your subreddit menu (<code>...</code>) and select <strong>Create Subreddit User Board</strong>.</li>
+<li>Optional: Click <strong>Settings</strong> in the board header to pick a scoring preset, timeframe, refresh interval, accent color, or excluded users list, then pin the post to highlight top contributors.</li>
 </ol>
+<hr>
 <h2>Support</h2>
-<p>Need help, found a bug, or have a feature request? Post in <strong><a href="https://www.reddit.com/r/grantdb">r/grantdb</a></strong> with the app name (<code>user-board</code>), what you expected, what happened, and any error details or screenshots.</p>
+<p>Need help, found a bug, or have a feature request? Post in <a href="https://www.reddit.com/r/grantdb">r/grantdb</a> with the app name (<code>user-board</code>), what you expected, what happened, and any error details or screenshots.</p>
+<hr>
 <h2>Documentation</h2>
 <ul>
 <li><a href="https://www.reddit.com/r/grantdb/wiki/user-board/">Full User Guide</a></li>
 <li><a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/user-board/">Technical Reference & Settings Spec</a></li>
 </ul>
+<hr>
 <h2>Legal</h2>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/user-board/TERMS.md">Terms of Service</a></li>

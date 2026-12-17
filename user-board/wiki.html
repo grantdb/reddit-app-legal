@@ -2,7 +2,7 @@
 <h1>User Board</h1>
 
 <p>Category: Utility<br>
-Version: v0.0.54<br>
+Version: v0.0.55<br>
 Visibility: Public<br>
 Summary: Interactive subreddit contributor leaderboard and gamification dashboard.</p>
 
@@ -45,6 +45,7 @@ Summary: Interactive subreddit contributor leaderboard and gamification dashboar
 <ul>
 <li>Add User Board to your subreddit from the Reddit App Directory.</li>
 <li>Open your subreddit menu (`...`) and select Create Subreddit User Board.</li>
+<li>Optional: Click Settings in the board header to pick a scoring preset, timeframe, refresh interval, accent color, or excluded users list, then pin the post to highlight top contributors.</li>
 </ul>
 
 <h2>Troubleshooting</h2>
@@ -54,12 +55,12 @@ Summary: Interactive subreddit contributor leaderboard and gamification dashboar
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.55 — 2026-12-17<br>
+Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.</p>
 <p>0.0.54 — 2026-12-14<br>
 Address Devvit review finding: remove wildcard postMessage('*') exitExpandedModeDirect() fallback and popstate listener from webviews/leaderboard.html (rely solely on official exitExpandedMode from @devvit/web/client) and rebuild webroot.</p>
 <p>0.0.53 — 2026-12-13<br>
 Remove external Google Fonts links from webviews/settings.html for Zero External Webview Assets compliance.</p>
-<p>0.0.52 — 2026-12-04<br>
-Option A UI overhaul (Top-3 Podium + modern list with score bars, Full Board button for everyone, Expanded Dashboard with live username search, fixed Trends sort, contributor drawer with View Profile, 1-click scoring presets, 5 Accent Color presets, custom excluded users/bots list); fix Devvit Web scheduler endpoint & onAppUpgrade, fix post.numberOfComments bug, quiet PII mod auth logs, and upgrade README to 3-Tier standard; Option A UI overhaul: Top-3 Podium + modern contributor rows with relative score bars, trend pills, skeleton shimmer loader, Full Board button for everyone, Expanded Dashboard with live username search, fixed Trends rank-gain sort, contributor detail drawer with View Profile button, 1-click scoring presets, 5 Accent Color presets, and custom excluded users/bots list; Fix Devvit Web scheduler wiring (`scheduler.tasks.recomputeLeaderboardJob` + `/internal/scheduler/recompute` + `onAppUpgrade` trigger) and remove legacy `@devvit/public-api` scheduler registration; Fix `post.numberOfComments` aggregation bug (was reading undefined `post.numComments`), clamp inline `usersToShow` to 3–6 to prevent clipping, quiet PII-heavy mod auth logs, and upgrade README to 3-Tier Native Markdown standard</p>
 
 <h2>Links</h2>
 <ul>
