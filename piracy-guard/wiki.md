@@ -3,7 +3,7 @@
 # Piracy Guard
 
 Category: Moderation  
-Version: v0.0.10  
+Version: v0.0.11  
 Visibility: Public  
 Summary: Configurable piracy-content moderation filters for Reddit communities.
 
@@ -19,10 +19,12 @@ Configurable piracy-content moderation filters for Reddit communities.
 
 ## Triggers and Activation
 ### Menu Actions
-- Piracy Guard: Mark false positive: Moderator menu action (Location: subreddit)
-- Piracy Guard: Rule details: Moderator menu action (Location: subreddit)
-- Piracy Guard: Test Console: Moderator menu action (Location: subreddit)
-- Piracy Guard: Dashboard: Moderator menu action (Location: subreddit)
+- PostSubmit: Delivered by Reddit event router to endpoint /internal/on-post-submit.
+- PostCreate: Delivered by Reddit event router to endpoint /internal/on-post-create.
+- CommentSubmit: Delivered by Reddit event router to endpoint /internal/on-comment-submit.
+- CommentCreate: Delivered by Reddit event router to endpoint /internal/on-comment-create.
+- AppInstall: Delivered by Reddit event router to endpoint /internal/on-app-install.
+- AppUpgrade: Delivered by Reddit event router to endpoint /internal/on-app-upgrade.
 
 ### Custom Post Types and Entrypoints
 - Features interactive custom post UI or Block views rendered natively on Reddit. (Entrypoint: src/main.ts)
@@ -62,22 +64,22 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 
 ## Setup and Usage
 - Add Piracy Guard to your subreddit from the Reddit App Directory.
-- Open your subreddit menu (`...`) and select Piracy Guard: Dashboard.
-- Open any post or comment menu (`...`) and select Piracy Guard: Mark false positive.
+- Open your subreddit menu (`...`) and select Piracy Guard: Dashboard to open the Control Center.
+- Choose your Enforcement Mode, Minimum Confidence, and categories in Configuration and Preset Rules, then test sample text in the Test Console.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.11 — 2026-12-17
+- Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.
+
 0.0.10 — 2026-12-12
 - Audit fixes: migrate all inline onclick handlers to CSP-safe delegated addEventListener bindings (fixes Category Disable/Enable and all dynamic rule/history buttons), redesign First-Run Onboarding Checklist with non-overlapping pills, click-to-tab navigation, Hide/Show toggle, real telemetry stats, and Test Console completion tracking, fix Refresh button feedback/no-store/window preservation, adopt canonical icon-only Sun/Moon theme switcher, fix category card gap/table overflow/mobile 44px touch targets, bypass 15s config cache on mutations, batch 30-day Redis telemetry reads, tighten payload cap to 256KB, route onAppUpgrade to handleAppUpgrade, and clean up README terminology.
 
 0.0.9 — 2026-12-11
 - Replace legacy wildcard-origin window.parent.postMessage('*', ...) in webroot/app.js with official @devvit/web/client requestExpandedMode/exitExpandedMode bridge to clear Reddit App Review Security warning.
-
-0.0.8 — 2026-12-11
-- Initial public release: 18 deterministic piracy presets across 6 categories, review-first filter/report pipeline with Piracy Guard queue attribution, post/comment Rule details & Mark false positive mod menus, Circuit Breaker, Safe Mode, Panic Disable, 20-revision rollback, node22 build target, and GrantDB Apps README branding.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/piracy-guard/TERMS.md)

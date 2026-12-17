@@ -1,29 +1,54 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/piracy-guard">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
 <h1>Piracy Guard</h1>
-<blockquote><p><strong>Configurable piracy-content moderation filters for Reddit communities.</strong></p></blockquote>
-<h2>What It Includes</h2>
+<blockquote><p><strong>Configurable piracy-content moderation filters that flag likely violations for human review.</strong></p></blockquote>
+<p>Piracy Guard helps moderators catch potentially piracy-related posts and comments using deterministic keyword, phrase, regex, and domain rules. Built around human-review safety, it reports or filters matching submissions into your moderation queue without ever deleting content, banning users, or messaging authors automatically.</p>
+<hr>
+<h2>At a Glance</h2>
 <ul>
-<li><strong>Interactive Post</strong>: Shows a compact Feed Card in your subreddit with an Expanded Full View.</li>
-<li><strong>Piracy Guard: Dashboard</strong> (Subreddit menu, moderators only) — Open the interactive moderation control center.</li>
-<li><strong>Piracy Guard: Mark false positive</strong> (Post & Comment menus, moderators only) — Report false positive feedback with confirmation.</li>
-<li><strong>Piracy Guard: Rule details</strong> (Post & Comment menus, moderators only) — Inspect matched rules and evidence snippet.</li>
-<li><strong>Piracy Guard: Test Console</strong> (Subreddit menu, moderators only)</li>
-<li><strong>Automatic</strong>: Checks new posts automatically when they are submitted.</li>
-<li><strong>Automatic</strong>: Checks new comments automatically when they are submitted.</li>
+<li><strong>Moderator Control Center</strong>: Manage enforcement mode (<strong>Report Only</strong>, <strong>Filter to Mod Queue</strong>, <strong>Test Mode (Log Only)</strong>), minimum confidence, scan scope, allowlists, category and rule overrides, custom rules, and a dry-run <strong>Test Console</strong> directly inside Reddit.</li>
+<li><strong>18 Built-In Presets + Custom Rules</strong>: Covers Software, Games, Streaming & Media, Ebooks & Courses, Accounts & Credentials, and Requests & Sourcing, plus up to 50 subreddit-specific keyword, phrase, regex, or domain rules.</li>
+<li><strong>Operational Safeguards</strong>: Includes Safe Mode (dry run), Panic Disable, automatic circuit breaker on API failures, optimistic concurrency checks, and 20-revision rollback history.</li>
+<li><strong>Review-First & Zero PII</strong>: Never deletes posts, bans accounts, or sends DMs/Modmail. Telemetry stores zero usernames or post bodies and expires automatically after 30 days.</li>
 </ul>
+<hr>
+<h2>How It Works</h2>
+<h3>1. Evaluate New Submissions</h3>
+<ul>
+<li>Newly submitted posts and comments are checked asynchronously with idempotency locking to prevent duplicate actions.</li>
+<li>Allowlisted domains, allowlisted users, and disabled scan scopes (titles, bodies, URLs) are skipped before rules run.</li>
+</ul>
+<h3>2. Match Presets & Custom Rules</h3>
+<ul>
+<li>Normalized text and links are tested against 18 built-in presets across 6 piracy categories plus your custom rules.</li>
+<li>Each match receives a confidence rating (<strong>Low</strong>, <strong>Medium</strong>, <strong>High</strong>) compared against your configured minimum confidence threshold.</li>
+</ul>
+<h3>3. Route for Moderator Review</h3>
+<ul>
+<li>Matching items are reported to your queue, filtered into <strong>Needs Review</strong>, or logged only based on your Control Center settings.</li>
+<li>Safe Mode, low-confidence matches, and tripped circuit-breaker states clamp actions to log-only without altering Reddit content.</li>
+</ul>
+<h3>4. Inspect, Tune & Roll Back</h3>
+<ul>
+<li>Use <strong>Piracy Guard: Rule details</strong> on any post or comment to inspect matched rules, or <strong>Piracy Guard: Mark false positive</strong> to log false-positive feedback.</li>
+<li>Review 24-hour, 7-day, and 30-day rule health metrics, export or import JSON configs with diff previews, and restore any of the last 20 revisions.</li>
+</ul>
+<hr>
 <h2>Quick Setup</h2>
 <ol>
 <li>Add <strong>Piracy Guard</strong> to your subreddit from the Reddit App Directory.</li>
-<li>Open your subreddit menu (<code>...</code>) and select <strong>Piracy Guard: Dashboard</strong>.</li>
-<li>Open any post or comment menu (<code>...</code>) and select <strong>Piracy Guard: Mark false positive</strong>.</li>
+<li>Open your subreddit menu (<code>...</code>) and select <strong>Piracy Guard: Dashboard</strong> to open the Control Center.</li>
+<li>Choose your Enforcement Mode, Minimum Confidence, and categories in <strong>Configuration</strong> and <strong>Preset Rules</strong>, then test sample text in the <strong>Test Console</strong>.</li>
 </ol>
+<hr>
 <h2>Support</h2>
-<p>Need help, found a bug, or have a feature request? Post in <strong><a href="https://www.reddit.com/r/grantdb">r/grantdb</a></strong> with the app name (<code>piracy-guard</code>), what you expected, what happened, and any error details or screenshots.</p>
+<p>Need help, found a bug, or have a feature request? Post in <a href="https://www.reddit.com/r/grantdb">r/grantdb</a> with the app name (<code>piracy-guard</code>), what you expected, what happened, and any error details or screenshots.</p>
+<hr>
 <h2>Documentation</h2>
 <ul>
 <li><a href="https://www.reddit.com/r/grantdb/wiki/piracy-guard/">Full User Guide</a></li>
 <li><a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/piracy-guard/">Technical Reference & Settings Spec</a></li>
 </ul>
+<hr>
 <h2>Legal</h2>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/piracy-guard/TERMS.md">Terms of Service</a></li>
