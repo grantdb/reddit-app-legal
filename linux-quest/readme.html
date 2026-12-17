@@ -1,23 +1,51 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/linux-quest">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
 <h1>Linux Quest</h1>
-<blockquote><p><strong>Industrial OS simulator. Refactored architecture for direct webview rendering. Hardened state machine.</strong></p></blockquote>
-<h2>What It Includes</h2>
+<blockquote><p><strong>Practice installing Linux on everyday hardware and build better support requests — right inside Reddit.</strong></p></blockquote>
+<p>Linux Quest guides community members through an interactive 14-stage Linux installation simulator covering hardware selection, distro choice, USB flashing, firmware boot modes, partitioning, desktop environments, graphics drivers, and post-install diagnostics. Every run ends with a 6-question Support Readiness Quiz, a per-post leaderboard, and a copyable Markdown troubleshooting brief players can use in real support threads.</p>
+<hr>
+<h2>At a Glance</h2>
 <ul>
-<li><strong>Interactive Post</strong>: Shows a compact Feed Card in your subreddit with an Expanded Full View.</li>
-<li><strong>Create Linux Quest Post</strong> (Subreddit menu, moderators only) — Create a new Linux Quest post in the current subreddit.</li>
+<li><strong>Everyday Hardware Profiles</strong>: Practice on realistic systems — Older Business Laptop (Core i5 / 8GB / 256GB SSD), Everyday Desktop PC (Core i5 / 16GB / 512GB NVMe), Midrange Gaming PC (Ryzen 5 / GTX 1660), and Aging Pre-2012 Laptop (Core i3 / 4GB / Legacy BIOS).</li>
+<li><strong>Popular Distros & Real Installer Options</strong>: Try Linux Mint 22, Pop!_OS 24.04, Fedora 41, or EndeavourOS with contextual hints across USB formatters (<code>Rufus</code>, <code>Ventoy</code>, <code>BalenaEtcher</code>), filesystems (<code>FAT32</code>, <code>exFAT</code>, <code>NTFS</code>, <code>ext4</code>, <code>Btrfs</code>), GPT/MBR schemes, firmware boot modes, user accounts, desktops, and GPU drivers.</li>
+<li><strong>Boot Validation & Recovery Hints</strong>: Runs simulated deployment and boot logs showing either a clean desktop boot or the exact configuration conflict with plain-language explanations and recovery commands (<code>journalctl</code>, <code>dmesg</code>).</li>
+<li><strong>Support Readiness Quiz & Shareable Brief</strong>: Scores practical troubleshooting habits out of 100 on the post's live leaderboard and generates a copyable Markdown <strong>Support Readiness Brief</strong>.</li>
 </ul>
+<hr>
+<h2>How It Works</h2>
+<h3>1. Launch From the Subreddit Menu</h3>
+<ul>
+<li>A moderator opens the subreddit menu (<code>...</code>) and selects <strong>Create Linux Quest Post</strong>.</li>
+<li>Members see a clean Feed Card showing the current top score and tap <strong>Launch Simulator</strong> to open Full View.</li>
+</ul>
+<h3>2. Walk Through the 14-Stage Install</h3>
+<ul>
+<li>Pick a hardware profile and Linux distribution, then configure the USB drive, flashing tool, partition scheme, firmware mode, storage layout, user login, desktop environment, and graphics drivers with step-by-step hints.</li>
+</ul>
+<h3>3. Inspect Boot Results</h3>
+<ul>
+<li>Watch simulated package deployment and boot logs validate your choices — celebrating a clean boot or explaining what went wrong and how to diagnose it.</li>
+</ul>
+<h3>4. Take the Quiz & Copy Your Brief</h3>
+<ul>
+<li>Answer the 6-question scenario-aware <strong>Support Readiness Quiz</strong> to record your score on the post leaderboard and copy a structured Markdown brief for real-world help threads.</li>
+</ul>
+<hr>
 <h2>Quick Setup</h2>
 <ol>
 <li>Add <strong>Linux Quest</strong> to your subreddit from the Reddit App Directory.</li>
 <li>Open your subreddit menu (<code>...</code>) and select <strong>Create Linux Quest Post</strong>.</li>
+<li>Pin the post or link it from your sidebar or help wiki so new users can practice before asking for troubleshooting help.</li>
 </ol>
+<hr>
 <h2>Support</h2>
-<p>Need help, found a bug, or have a feature request? Post in <strong><a href="https://www.reddit.com/r/grantdb">r/grantdb</a></strong> with the app name (<code>linux-quest</code>), what you expected, what happened, and any error details or screenshots.</p>
+<p>Need help, found a bug, or have a feature request? Post in <a href="https://www.reddit.com/r/grantdb">r/grantdb</a> with the app name (<code>linux-quest</code>), what you expected, what happened, and any error details or screenshots.</p>
+<hr>
 <h2>Documentation</h2>
 <ul>
 <li><a href="https://www.reddit.com/r/grantdb/wiki/linux-quest/">Full User Guide</a></li>
 <li><a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/linux-quest/">Technical Reference & Settings Spec</a></li>
 </ul>
+<hr>
 <h2>Legal</h2>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/linux-quest/TERMS.md">Terms of Service</a></li>

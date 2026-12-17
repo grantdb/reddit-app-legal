@@ -3,7 +3,7 @@
 # Linux Quest
 
 Category: Community  
-Version: v0.0.137  
+Version: v0.0.138  
 Visibility: Public  
 Summary: Industrial OS simulator. Refactored architecture for direct webview rendering. Hardened state machine.
 
@@ -47,20 +47,21 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 ## Setup and Usage
 - Add Linux Quest to your subreddit from the Reddit App Directory.
 - Open your subreddit menu (`...`) and select Create Linux Quest Post.
+- Pin the post or link it from your sidebar or help wiki so new users can practice before asking for troubleshooting help.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.138 — 2026-12-17
+- Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.
+
 0.0.137 — 2026-12-14
 - Address Devvit review findings: remove wildcard postMessage('*') from ErrorBoundary.handleReset in webviews/src/App.tsx, replace nested overflowY:auto scroll container in webviews/src/components/PartitionCheck.tsx with minHeight:140px (12px font), and rebuild webroot.
 
 0.0.136 — 2026-12-13
 - Remove external Google Fonts links from webviews HTML templates and rebuild webroot for Zero External Webview Assets compliance.
-
-0.0.135 — 2026-11-21
-- Add top-bar Rankings button to view live post leaderboard at any time, move Leaderboard prominently above Support Brief on BootResult and always render it, and always refresh leaderboard on completion
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/linux-quest/TERMS.md)
