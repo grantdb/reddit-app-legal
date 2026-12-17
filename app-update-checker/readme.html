@@ -1,30 +1,57 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/app-update-checker">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
 <h1>App Update Checker</h1>
-<blockquote><p><strong>Automated version tracking and release notification engine for Reddit Devvit apps. Daily silent audits and modmail alerts.</strong></p></blockquote>
-<h2>What It Includes</h2>
+<blockquote><p><strong>Track installed Reddit apps and get archivable Modmail alerts when updates are released.</strong></p></blockquote>
+<p>App Update Checker monitors the Devvit apps installed in your subreddit against a public Reddit App Directory version manifest and sends a Modmail alert when an author publishes a new release. Run manual scans, sync your installed baselines, or reset the version cache directly from the subreddit or post moderator menu.</p>
+<hr>
+<h2>At a Glance</h2>
 <ul>
-<li><strong>App Update Checker</strong> (Subreddit & Post menus, moderators only) — Open moderator controls for update checks, baselines, and cache</li>
-<li><strong>Background Maintenance</strong>: Action.</li>
-<li><strong>Settings</strong> (Mod Tools > Installed Apps > App Update Checker): Enable Daily Auto Check, Include Unlisted / Custom Bots in Manual Reports, Extra App Slugs to Track.</li>
+<li><strong>Automatic App Discovery</strong>: Detects installed Devvit apps from your subreddit's moderator bot list and any optional custom slugs configured in settings.</li>
+<li><strong>Silent Daily Audits</strong>: Runs an automated check daily at 12:00 UTC and sends Modmail only when a new update is available.</li>
+<li><strong>Moderator Controls Menu</strong>: Open <strong>App Update Checker</strong> from the subreddit header (<code>...</code>) or post menu to run a manual update check, lock in your current baselines, or reset the cached manifest.</li>
+<li><strong>Configurable Modmail Delivery</strong>: Sends formatted update summaries to your <strong>Modmail Inbox</strong> (archivable, recommended), <strong>Mod Discussions</strong>, or <strong>Mod Notifications</strong>.</li>
+<li><strong>Unlisted Bot Visibility</strong>: Optionally lists detected moderator bots that are not in the public directory as informational entries in manual reports.</li>
 </ul>
+<hr>
+<h2>How It Works</h2>
+<h3>1. Discover Installed Apps</h3>
+<ul>
+<li>Scans your subreddit's moderator list for Devvit app accounts and merges any extra slugs listed in <strong>Extra App Slugs to Track</strong>.</li>
+</ul>
+<h3>2. Establish Your Baseline</h3>
+<ul>
+<li>Update your apps in <strong>Mod Tools > Installed Apps</strong>, then open <strong>App Update Checker</strong> and choose <strong>Sync All Apps as Updated</strong> to record your current installed versions.</li>
+</ul>
+<h3>3. Check for Updates</h3>
+<ul>
+<li>Runs automatically once per day at 12:00 UTC (or immediately on demand) by comparing your tracked apps against the public version manifest.</li>
+</ul>
+<h3>4. Deliver Modmail Alerts</h3>
+<ul>
+<li>Sends a Modmail summary only when a newer version is published (or immediately after a manual scan), and records notified versions so the same release is not re-alerted.</li>
+</ul>
+<hr>
 <h2>Quick Setup</h2>
 <ol>
 <li>Add <strong>App Update Checker</strong> to your subreddit from the Reddit App Directory.</li>
-<li>Open your subreddit menu (<code>...</code>) and select <strong>App Update Checker</strong>.</li>
-<li>Customize your options in <strong>Mod Tools > Installed Apps > App Update Checker</strong>.</li>
-<li>Open any post or comment menu (<code>...</code>) and select <strong>App Update Checker</strong>.</li>
+<li>Open <strong>Mod Tools > Installed Apps</strong> and update any outdated apps.</li>
+<li>Open the subreddit menu (<code>...</code>), select <strong>App Update Checker</strong>, and run <strong>Sync All Apps as Updated</strong> to lock in your starting baseline.</li>
+<li>Optional: Open <strong>Mod Tools > Installed Apps > App Update Checker</strong> to toggle daily checks, include unlisted bots in manual reports, add extra app slugs, or choose your Modmail delivery destination.</li>
 </ol>
+<hr>
 <h2>Fetch Domains</h2>
 <ul>
-<li><code>raw.githubusercontent.com</code> — Allowed external connection for this app.</li>
+<li><code>raw.githubusercontent.com</code> — Used exclusively for read-only HTTPS GET requests to fetch the public Reddit App Directory version manifest (<code>latest_versions.json</code>), cached locally for 1 hour. No subreddit data, user data, or credentials are sent externally.</li>
 </ul>
+<hr>
 <h2>Support</h2>
-<p>Need help, found a bug, or have a feature request? Post in <strong><a href="https://www.reddit.com/r/grantdb">r/grantdb</a></strong> with the app name (<code>app-update-checker</code>), what you expected, what happened, and any error details or screenshots.</p>
+<p>Need help, found a bug, or have a feature request? Post in <a href="https://www.reddit.com/r/grantdb">r/grantdb</a> with the app name (<code>app-update-checker</code>), what you expected, what happened, and any error details or screenshots.</p>
+<hr>
 <h2>Documentation</h2>
 <ul>
 <li><a href="https://www.reddit.com/r/grantdb/wiki/app-update-checker/">Full User Guide</a></li>
 <li><a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/app-update-checker/">Technical Reference & Settings Spec</a></li>
 </ul>
+<hr>
 <h2>Legal</h2>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/app-update-checker/TERMS.md">Terms of Service</a></li>

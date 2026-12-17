@@ -3,8 +3,8 @@
 # App Update Checker
 
 Category: Utility  
-Version: v0.0.90  
-Visibility: Public  
+Version: v0.0.91  
+Visibility: Unlisted  
 Summary: Automated version tracking and release notification engine for Reddit Devvit apps. Daily silent audits and modmail alerts.
 
 ## Overview
@@ -50,15 +50,18 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 
 ## Setup and Usage
 - Add App Update Checker to your subreddit from the Reddit App Directory.
-- Open your subreddit menu (`...`) and select App Update Checker.
-- Customize your options in Mod Tools > Installed Apps > App Update Checker.
-- Open any post or comment menu (`...`) and select App Update Checker.
+- Open Mod Tools > Installed Apps and update any outdated apps.
+- Open the subreddit menu (`...`), select App Update Checker, and run Sync All Apps as Updated to lock in your starting baseline.
+- Optional: Open Mod Tools > Installed Apps > App Update Checker to toggle daily checks, include unlisted bots in manual reports, add extra app slugs, or choose your Modmail delivery destination.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.91 — 2026-12-17
+- Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.
+
 0.0.87 — 2026-11-09
 - Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.
 
@@ -68,9 +71,6 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Feature: Universal direct portal links for all apps (both public and unlisted) to https://developers.reddit.com/apps/.
 - Feature: Separated up-to-date applications into distinct, tidy summaries for Public Directory Apps and Unlisted Apps.
 - Testing: Added comprehensive Vitest unit test suite covering delta rendering, universal links, and baseline synchronization guidance.
-
-0.0.85 — 2026-10-26
-- Standard fleet synchronization and maintenance.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/app-update-checker/TERMS.md)
