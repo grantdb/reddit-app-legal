@@ -3,7 +3,7 @@
 # Archive All MM
 
 Category: Modmail  
-Version: v0.0.77  
+Version: v0.0.78  
 Visibility: Public  
 Summary: Modmail archival utility. High-volume message indexing and backup.
 
@@ -43,23 +43,23 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key-Value Strings (deduplication & cooldown markers)
 
 ## Setup and Usage
-- Add Archive All MM to your subreddit from the Reddit App Directory.
-- Open your subreddit menu (`...`) and select Archive All Modmail.
-- Open any post or comment menu (`...`) and select Archive All Modmail.
+- Add Archive All Modmail to your subreddit from the Reddit App Directory.
+- Open Mod Tools > Installed Apps > Archive All Modmail to choose which Modmail queues to include.
+- Open the subreddit or post menu (`...`), select Archive All Modmail, and run Start Background Archive (use Check Archive Status anytime to view progress).
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.78 — 2026-12-17
+- Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.
+
 0.0.77 — 2026-11-16
 - Narrow circuit breaker to restricted threads, clean lock on runJob error, show live progress in check_status, and align README
 
 0.0.76 — 2026-11-09
 - Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.
-
-0.0.75 — 2026-11-06
-- Standard fleet synchronization and maintenance.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/archive-all-mm/TERMS.md)

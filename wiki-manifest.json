@@ -2,7 +2,7 @@
   "action-guard": "2317bc32aecbe729",
   "ai-checker": "bbdbc1e97bf10fd9",
   "app-update-checker": "470b7837fc9b8db9",
-  "archive-all-mm": "e7a01685c84903fa",
+  "archive-all-mm": "b568a99b4618bb1a",
   "archive-guard": "44a858e67564f8b8",
   "audit-guard": "2f88340bdd15359f",
   "automod-easy": "4f4c787e1378448f",
@@ -54,5 +54,5 @@
   "postlimiter": "77d9536c73904b73",
   "modconnect": "dd9c7888cf802114",
   "sub-signals": "ffdffe0c5cb297af",
-  "bot_knowledge": "2df08d0a69f65607"
+  "bot_knowledge": "54e1db4c8a889b27"
 }

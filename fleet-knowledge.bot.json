@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T07:56:44.041Z",
+  "generatedAt": "2026-12-17T16:26:03.130Z",
   "subreddit": "grantdb",
   "apps": [
     {
@@ -651,11 +651,9 @@
         "archiveallmm"
       ],
       "setupSteps": [
-        "Install: Add Archive All Modmail to your subreddit through the Reddit App Directory.",
-        "Configure Queues: Open Mod Tools > App Settings > Archive All Modmail and pick your target queues.",
-        "Start Cleanup: Open the subreddit menu (`...`), select Archive All Modmail, and choose Start Background Archive.",
-        "Monitor: Open Archive All Modmail and choose Check Status anytime to observe real-time progress.",
-        "No repetitive manual clicking. Safe, automated Inbox Zero in your native workflow.*"
+        "Add Archive All Modmail to your subreddit from the Reddit App Directory.",
+        "Open Mod Tools > Installed Apps > Archive All Modmail to choose which Modmail queues to include.",
+        "Open the subreddit or post menu (`...`), select Archive All Modmail, and run Start Background Archive (use Check Archive Status anytime to view progress)."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -694,7 +692,7 @@
         "troubleshooting": "Check the Archive All MM troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-16"
+      "lastUpdated": "2026-12-17"
     },
     {
       "appId": "ring-escape",

@@ -1,24 +1,51 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/archive-all-mm">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
-<h1>Archive All MM</h1>
-<blockquote><p><strong>Modmail archival utility. High-volume message indexing and backup.</strong></p></blockquote>
-<h2>What It Includes</h2>
+<h1>Archive All Modmail</h1>
+<blockquote><p>Clear large Modmail backlogs in the background with a single click.</p></blockquote>
+<p>Archive All Modmail clears overgrown subreddit Modmail folders without browser freezes or timeouts. Running paced background batches across your chosen queues, it archives thousands of old conversations while automatically skipping internal moderator discussions that Reddit restricts from archiving.</p>
+<hr>
+<h2>At a Glance</h2>
 <ul>
-<li><strong>Archive All Modmail</strong> (Subreddit & Post menus, moderators only) — Manage background Modmail archiving and review progress</li>
-<li><strong>Background Maintenance</strong>: Action.</li>
+<li><strong>One-Click Background Archiving</strong>: Open <strong>Archive All Modmail</strong> from the subreddit or post menu (<code>...</code>) and select <strong>Start Background Archive</strong> — runs in the background so you can close your tab and keep moderating.</li>
+<li><strong>Configurable Target Queues</strong>: Choose which of the 7 Modmail folders to archive (defaults to <strong>New</strong>, <strong>In Progress</strong>, <strong>Join Requests</strong>, <strong>Notifications</strong>, and <strong>Appeals</strong>; optionally include <strong>Highlighted</strong> or <strong>Mod Discussions</strong>) in <strong>Mod Tools > Installed Apps > Archive All Modmail</strong>.</li>
+<li><strong>Single-Session Protection & Rate-Limit Pacing</strong>: Uses a session lock to prevent duplicate overlapping runs, fetches 100 conversations per page, archives in 10-item chunks with adaptive rate-limit backoff, and automatically chains follow-up background batches until your selected queues are clear.</li>
+<li><strong>Built-In Safety & Progress Tracking</strong>: Automatically skips Reddit-restricted internal moderator discussions and lets you check live progress or final archived/skipped counts anytime via <strong>Check Archive Status</strong>.</li>
 </ul>
+<hr>
+<h2>How It Works</h2>
+<h3>1. Start from the Moderator Menu</h3>
+<ul>
+<li>Open your subreddit or post menu (<code>...</code>), select <strong>Archive All Modmail</strong>, and choose <strong>Start Background Archive</strong>.</li>
+</ul>
+<h3>2. Lock the Session</h3>
+<ul>
+<li>Acquires an active session lock so overlapping archive runs cannot collide on the same subreddit.</li>
+</ul>
+<h3>3. Archive in Paced Background Batches</h3>
+<ul>
+<li>Queries each selected Modmail folder in 100-item pages and archives threads in throttled 10-item chunks, pausing briefly if Reddit rate limits occur and skipping restricted internal moderator discussions cleanly.</li>
+<li>Automatically schedules continuation batches for queues with more than 100 conversations.</li>
+</ul>
+<h3>4. Track Progress & Finish</h3>
+<ul>
+<li>Records running and final archived/skipped counts for 7 days so moderators can open <strong>Archive All Modmail > Check Archive Status</strong> anytime.</li>
+</ul>
+<hr>
 <h2>Quick Setup</h2>
 <ol>
-<li>Add <strong>Archive All MM</strong> to your subreddit from the Reddit App Directory.</li>
-<li>Open your subreddit menu (<code>...</code>) and select <strong>Archive All Modmail</strong>.</li>
-<li>Open any post or comment menu (<code>...</code>) and select <strong>Archive All Modmail</strong>.</li>
+<li>Add <strong>Archive All Modmail</strong> to your subreddit from the Reddit App Directory.</li>
+<li>Open <strong>Mod Tools > Installed Apps > Archive All Modmail</strong> to choose which Modmail queues to include.</li>
+<li>Open the subreddit or post menu (<code>...</code>), select <strong>Archive All Modmail</strong>, and run <strong>Start Background Archive</strong> (use <strong>Check Archive Status</strong> anytime to view progress).</li>
 </ol>
+<hr>
 <h2>Support</h2>
-<p>Need help, found a bug, or have a feature request? Post in <strong><a href="https://www.reddit.com/r/grantdb">r/grantdb</a></strong> with the app name (<code>archive-all-mm</code>), what you expected, what happened, and any error details or screenshots.</p>
+<p>Need help, found a bug, or have a feature request? Post in <a href="https://www.reddit.com/r/grantdb">r/grantdb</a> with the app name (<code>archive-all-mm</code>), what you expected, what happened, and any error details or screenshots.</p>
+<hr>
 <h2>Documentation</h2>
 <ul>
 <li><a href="https://www.reddit.com/r/grantdb/wiki/archive-all-mm/">Full User Guide</a></li>
 <li><a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/archive-all-mm/">Technical Reference & Settings Spec</a></li>
 </ul>
+<hr>
 <h2>Legal</h2>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/archive-all-mm/TERMS.md">Terms of Service</a></li>
