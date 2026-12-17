@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T16:26:03.130Z",
+  "generatedAt": "2026-12-17T17:07:25.577Z",
   "subreddit": "grantdb",
   "apps": [
     {
@@ -773,8 +773,10 @@
         "appupdatechecker"
       ],
       "setupSteps": [
-        "Baseline version confirmation",
-        "Update your apps via Reddit's Mod Tools > Installed Apps, then run Sync All Apps as Updated in the menu popout to lock in baselines."
+        "Add App Update Checker to your subreddit from the Reddit App Directory.",
+        "Open Mod Tools > Installed Apps and update any outdated apps.",
+        "Open the subreddit menu (`...`), select App Update Checker, and run Sync All Apps as Updated to lock in your starting baseline.",
+        "Optional: Open Mod Tools > Installed Apps > App Update Checker to toggle daily checks, include unlisted bots in manual reports, add extra app slugs, or choose your Modmail delivery destination."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -817,7 +819,7 @@
         "troubleshooting": "Check the App Update Checker troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-16"
+      "lastUpdated": "2026-12-17"
     },
     {
       "appId": "gate-defender",
@@ -3017,10 +3019,9 @@
         "utility"
       ],
       "setupSteps": [
-        "Install: Add QueueClue to your subreddit from the Reddit App Directory.",
-        "Open Queue: Navigate to your subreddit's Needs Review queue in desktop Reddit Mod Tools.",
-        "Inspect Item: Open the item's moderator action menu and click QueueClue: Why filtered?** to view the review summary.",
-        "Optional Settings: Configure Mod Tools > Installed Apps > QueueClue to toggle author subreddit history (`showAuthorHistory`), adjust Moderation Log Scan Depth (`50` or `100`), or set your community time zone."
+        "Add QueueClue to your subreddit from the Reddit App Directory.",
+        "Open your subreddit's Needs Review queue, open the moderator menu on a post or comment, and select QueueClue: Why filtered?**.",
+        "Optional: Open Mod Tools > Installed Apps > QueueClue to enable or disable posts/comments, toggle author context and community history, set Moderation Log Scan Depth (`50` or `100`), or choose your Community Time Zone."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -3064,7 +3065,7 @@
         "troubleshooting": "Check the QueueClue troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-16"
+      "lastUpdated": "2026-12-17"
     },
     {
       "appId": "piracy-guard",

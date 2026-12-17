@@ -1,25 +1,50 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/queueclue">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
 <h1>QueueClue</h1>
-<blockquote><p><strong>Find the available source and reason behind a queue item.</strong></p></blockquote>
-<h2>What It Includes</h2>
+<blockquote><p><strong>See why a post or comment was filtered or removed — right from your queue.</strong></p></blockquote>
+<p>QueueClue gives moderators a plain-language, read-only summary explaining why a post or comment landed in your subreddit's <strong>Needs Review</strong> queue. Open it from any post or comment moderator menu to inspect AutoModerator rule reasons, recent moderation actions, removal notices, and author context without leaving the queue or changing any moderation state.</p>
+<hr>
+<h2>At a Glance</h2>
 <ul>
-<li><strong>QueueClue: Why filtered?</strong> (Post & Comment menus, moderators only) — Find the available source and reason behind a queue item</li>
-<li><strong>Automatic</strong>: Records AutoModerator filter details on posts.</li>
-<li><strong>Automatic</strong>: Records AutoModerator filter details on comments.</li>
-<li><strong>Automatic</strong>: Stays in sync when moderators approve, remove, or act on items.</li>
+<li><strong>Strictly Read-Only</strong>: Inspects moderation evidence without approving, removing, editing, or writing mod notes.</li>
+<li><strong>Multi-Source Diagnosis</strong>: Combines captured AutoModerator filter reasons, recent moderation action history, on-demand moderation log scans (<code>50</code> or <code>100</code> recent entries), native removal reasons, and correlated removal comments into one view.</li>
+<li><strong>Author Context & Community History</strong>: Shows account age, karma, recent community mod notes, and optional on-demand previous posts and comments in the current subreddit, while clearly reporting deleted, suspended, or unavailable accounts.</li>
+<li><strong>Moderator-Only & Subreddit-Scoped</strong>: Verifies moderator permissions and confirms the target post or comment belongs to the current subreddit before loading any details.</li>
+<li><strong>Preserves Queue Position</strong>: Opens a native read-only modal that closes right back to your place in the queue.</li>
 </ul>
+<hr>
+<h2>How It Works</h2>
+<h3>1. Capture Filter & Moderation Events</h3>
+<ul>
+<li>When AutoModerator filters a post or comment, QueueClue records the rule reason so it stays available when a moderator reviews the item later.</li>
+<li>Recent item-level removals, spam markings, and approvals are also tracked in short-term history to build an accurate timeline.</li>
+</ul>
+<h3>2. Inspect on Demand</h3>
+<ul>
+<li>Open the moderator action menu on any post or comment and select <strong>QueueClue: Why filtered?</strong>.</li>
+<li>QueueClue checks that you are a moderator of the subreddit, gathers stored evidence alongside a live moderation log scan, and looks up author context and correlated removal notices.</li>
+</ul>
+<h3>3. Review Summary</h3>
+<ul>
+<li>A read-only modal displays the detected filtering source, removal category, timeline in your community time zone, mod notes, and author context.</li>
+<li>Close the modal to continue moderating from the same spot.</li>
+</ul>
+<hr>
 <h2>Quick Setup</h2>
 <ol>
 <li>Add <strong>QueueClue</strong> to your subreddit from the Reddit App Directory.</li>
-<li>Open any post or comment menu (<code>...</code>) and select <strong>QueueClue: Why filtered?</strong>.</li>
+<li>Open your subreddit's <strong>Needs Review</strong> queue, open the moderator menu on a post or comment, and select <strong>QueueClue: Why filtered?</strong>.</li>
+<li>Optional: Open <strong>Mod Tools > Installed Apps > QueueClue</strong> to enable or disable posts/comments, toggle author context and community history, set <strong>Moderation Log Scan Depth</strong> (<code>50</code> or <code>100</code>), or choose your <strong>Community Time Zone</strong>.</li>
 </ol>
+<hr>
 <h2>Support</h2>
-<p>Need help, found a bug, or have a feature request? Post in <strong><a href="https://www.reddit.com/r/grantdb">r/grantdb</a></strong> with the app name (<code>queueclue</code>), what you expected, what happened, and any error details or screenshots.</p>
+<p>Need help, found a bug, or have a feature request? Post in <a href="https://www.reddit.com/r/grantdb">r/grantdb</a> with the app name (<code>queueclue</code>), what you expected, what happened, and any error details or screenshots.</p>
+<hr>
 <h2>Documentation</h2>
 <ul>
 <li><a href="https://www.reddit.com/r/grantdb/wiki/queueclue/">Full User Guide</a></li>
 <li><a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/queueclue/">Technical Reference & Settings Spec</a></li>
 </ul>
+<hr>
 <h2>Legal</h2>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/queueclue/TERMS.md">Terms of Service</a></li>

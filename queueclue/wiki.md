@@ -3,12 +3,15 @@
 # QueueClue
 
 Category: Utility  
-Version: v0.0.27  
+Version: v0.0.28  
 Visibility: Public  
 Summary: Find the available source and reason behind a queue item.
 
 ## Overview
-Find the available source and reason behind a queue item.
+- A read-only modal displays the detected filtering source, removal category, timeline in your community time zone, mod notes, and author context.
+- Close the modal to continue moderating from the same spot.
+
+---
 
 ## Key Features
 - Not documented yet.
@@ -51,21 +54,22 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 
 ## Setup and Usage
 - Add QueueClue to your subreddit from the Reddit App Directory.
-- Open any post or comment menu (`...`) and select QueueClue: Why filtered?**.
+- Open your subreddit's Needs Review queue, open the moderator menu on a post or comment, and select QueueClue: Why filtered?**.
+- Optional: Open Mod Tools > Installed Apps > QueueClue to enable or disable posts/comments, toggle author context and community history, set Moderation Log Scan Depth (`50` or `100`), or choose your Community Time Zone.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.28 — 2026-12-17
+- Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.
+
 0.0.27 — 2026-12-10
 - Restore strictly read-only modal (remove Quick Add User Mod Note / addModNote write action) and document v0.0.26 read-only features & settings in README for Devvit App Review
 
 0.0.26 — 2026-12-09
 - Phases 1-3: display 5 most recent user mod notes (text/label/mod/time), on-demand author previous posts & comments in subreddit (with removed/live status & toggle), parallelized fetchAuthorContext, configurable mod log scan depth (50/100), plain-English Review Summary label, and optional Quick Add User Mod Note in modal
-
-0.0.25 — 2026-11-24
-- Retry thrown 'redis: transaction failed' optimistic-lock conflicts in saveModActionEvidence
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/queueclue/TERMS.md)
