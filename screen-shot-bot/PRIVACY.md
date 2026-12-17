@@ -1,24 +1,33 @@
-# Privacy Policy for screen-shot-bot
+# Privacy Policy - Screen Shot Bot
 
-Last updated: April 13, 2026
+Last Updated: December 17, 2026
 
-## 1. Information Collection
-The `screen-shot-bot` Devvit application is designed to extract text from images (screenshots, terminal photos) posted on Reddit.
+## 1. Information Collected
+Screen Shot Bot processes public subreddit image submissions only to transcribe terminal screenshots and technical logs into comments:
+- Image URLs and image data attached to posts (single images, galleries, and inline body images).
+- Post IDs and subreddit names (used for rate limiting and deduplication).
+- Moderator-configured installation settings, including the subreddit's Google Gemini API key.
 
-- **Data we access:** The bot reads images attached to posts and comments.
-- **Data we collect:** The bot does NOT collect, store, or transmit any personally identifiable information (PII), user data, account details, or browsing history. 
-- **External Services:** 
-    - The bot sends image data to the **Google Gemini API** (`generativelanguage.googleapis.com`) to extract text.
-    - If the extracted text is too long for a Reddit comment, it may be uploaded to **dpaste.com** or **rentry.co** to provide a full-text link.
+Screen Shot Bot does not collect, store, or transmit private messages, user profiles, email addresses, or browsing history.
 
-## 2. Storage and Security
-The bot does not maintain a database or permanent storage of your images. Data is processed ephemerally in memory during execution.
+## 2. External Requests (HTTP Fetch)
+Screen Shot Bot makes outbound HTTPS requests only to the following allowlisted domains:
+- **`i.redd.it`**, **`preview.redd.it`**, and **`imgur.com`**: Read-only GET requests to fetch images attached to subreddit posts for OCR processing.
+- **`generativelanguage.googleapis.com`**: Sends fetched image bytes (base64-encoded) along with OCR extraction instructions to the Google Gemini Vision API using the moderator-configured API key in the `x-goog-api-key` header.
 
-## 3. Third-Party Access
-We do not share or sell any user information. Access to third-party APIs (Google Gemini, Pastebin services) is limited to the data required for text extraction and hosting.
+No data is sent to any pastebin service or other third party.
 
-## 4. Consent
-By using `screen-shot-bot` or images in a subreddit where it is active, you acknowledge that the bot will process the image for text extraction purposes.
+## 3. Storage & Security
+Screen Shot Bot does not store images, extracted text, or usernames in any database. Images are processed transiently in memory and discarded immediately after transcription. Only minimal operational locks are stored in Reddit-provided Redis storage:
+- Post scheduling deduplication lock (expires after 1 hour).
+- Per-subreddit hourly comment rate-limit counter (expires after 2 hours).
+- Processed post deduplication lock (expires after 7 days).
 
-## 5. Contact
-If you have any questions or concerns, please contact the developer via Reddit.
+## 4. Data Retention & Deletion
+All Redis operational keys expire automatically (1 hour to 7 days). Uninstalling the app stops all processing immediately.
+
+## 5. Updates to Policy
+This policy may be updated periodically to reflect application enhancements.
+
+## 6. Contact
+For privacy questions or support, post in r/grantdb.

@@ -3,7 +3,7 @@
 # Screen-Shot Bot
 
 Category: Rendering  
-Version: v1.0.86  
+Version: v1.0.87  
 Visibility: Public  
 Summary: Automated screen-capture and visual logging utility.
 
@@ -50,23 +50,24 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key-Value Strings (deduplication & cooldown markers)
 
 ## Setup and Usage
-- Add Screen-Shot Bot to your subreddit from the Reddit App Directory.
-- Customize your options in Mod Tools > Installed Apps > Screen-Shot Bot.
-- Open any post or comment menu (`...`) and select Screenshot Bot: Extract Text.
+- Add Screen Shot Bot to your subreddit from the Reddit App Directory.
+- Open Mod Tools > Installed Apps > Screen Shot Bot and enter your Gemini API Key.
+- Optionally adjust Extraction Target, Comment Format Style, Comment Character Limit, Hourly Comment Rate Limit, and Automation Mode (Automatic or Manual Only).
+- Submit a test terminal screenshot or select Screenshot Bot: Extract Text from any image post's moderator menu.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+1.0.87 — 2026-12-17
+- Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.
+
 1.0.86 — 2026-11-18
 - Migrate Gemini Vision candidate models to gemini-3.5-flash-lite / gemini-3.6-flash and avoid 429 bursting
 
 1.0.85 — 2026-11-11
 - Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.
-
-1.0.84 — 2026-10-26
-- Standard fleet synchronization and maintenance.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/screen-shot-bot/TERMS.md)
