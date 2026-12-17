@@ -3,7 +3,7 @@
 # PostLimiter
 
 Category: Moderation  
-Version: v0.0.9  
+Version: v0.0.10  
 Visibility: Public  
 Summary: Configurable independent per-user, per-subject rolling post quota engine for Reddit moderators.
 
@@ -125,14 +125,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Settings size limit: `additionalSubjectsJson` supports up to 16,384 bytes and 50 subject rules.
 
 ## Version History
+0.0.10 — 2026-12-17
+- Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.
+
 0.0.9 — 2026-12-13
 - Fix PostFlairUpdate orphaning __auto_topic__ posts in Auto-Detect Topic mode, add actorType and keptCounted fields to lifecycle_mod_action logs, and promote to public release.
 
 0.0.8 — 2026-12-10
 - Stage 1 delete-and-repost fix: filter PostDelete by event.source (ignore mod/admin removals), protect deleted_by_author slots from subsequent removelink overwrites, compliance-safe SHA-256 scrubbed TopicSignatureRecord matching + duplicateTitlesKey cleanup, enhanced PostDelete logging, and regression unit tests
-
-0.0.7 — 2026-12-04
-- Attach visible PostLimiter removal notes (post.addRemovalNote) on all filter/remove actions for the Removed Queue, and add 60s PostDelete tombstone guard against early PostDelete-before-PostSubmit races
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/postlimiter/TERMS.md)

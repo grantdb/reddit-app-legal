@@ -1,16 +1,16 @@
 {
   "slug": "postlimiter",
   "title": "PostLimiter",
-  "version": "0.0.9",
-  "date": "2026-12-13",
+  "version": "0.0.10",
+  "date": "2026-12-17",
   "category": "Moderation",
   "description": "Configurable independent per-user, per-subject rolling post quota engine for Reddit moderators.",
   "visibility": "Public",
-  "notes": "- Fix PostFlairUpdate orphaning __auto_topic__ posts in Auto-Detect Topic mode, add actorType and keptCounted fields to lifecycle_mod_action logs, and promote to public release.",
-  "postTitle": "[App Update] PostLimiter v0.0.9 Released",
-  "postBody": "# PostLimiter v0.0.9 is Now Available\n\n> **Configurable independent per-user, per-subject rolling post quota engine for Reddit moderators.**\n\n---\n\n### What's New in v0.0.9\n- Fix PostFlairUpdate orphaning __auto_topic__ posts in Auto-Detect Topic mode, add actorType and keptCounted fields to lifecycle_mod_action logs, and promote to public release.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/postlimiter)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/postlimiter)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **PostLimiter** and click **Update** (or verify it displays `v0.0.9`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
+  "notes": "- Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.",
+  "postTitle": "[App Update] PostLimiter v0.0.10 Released",
+  "postBody": "# PostLimiter v0.0.10 is Now Available\n\n> **Configurable independent per-user, per-subject rolling post quota engine for Reddit moderators.**\n\n---\n\n### What's New in v0.0.10\n- Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/postlimiter)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/postlimiter)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **PostLimiter** and click **Update** (or verify it displays `v0.0.10`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
   "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/postlimiter",
   "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/postlimiter-flowchart.png",
   "directoryUrl": "https://developers.reddit.com/apps/postlimiter",
-  "generatedAt": "2026-12-13T22:16:41.111Z"
+  "generatedAt": "2026-12-17T16:27:27.079Z"
 }
