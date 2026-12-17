@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T17:48:01.062Z",
+  "generatedAt": "2026-12-17T18:05:45.493Z",
   "subreddit": "grantdb",
   "apps": [
     {
@@ -1476,9 +1476,9 @@
         "automodeasy"
       ],
       "setupSteps": [
-        "Install: Add AutoMod Easy to your subreddit from the Reddit App Directory.",
-        "Open Studio: Launch AutoMod Easy from your subreddit moderation menu.",
-        "Audit & Test: Review your health scorecard, test new rules in the Sandbox, and deploy safely with automatic snapshot backups."
+        "Add AutoMod Easy to your subreddit from the Reddit App Directory.",
+        "Open your subreddit menu (`...`) and select AutoMod Easy.",
+        "Review your rule health audit, test edits in the Sandbox, and deploy changes safely with automatic snapshot backups."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -1515,7 +1515,7 @@
         "troubleshooting": "Check the AutoMod Easy troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-16"
+      "lastUpdated": "2026-12-17"
     },
     {
       "appId": "pinned-menuboard",
@@ -1592,10 +1592,9 @@
         "userboard"
       ],
       "setupSteps": [
-        "Install: Add User Board to your subreddit through the Reddit App Directory.",
-        "Create Board: Select Create Subreddit User Board from Subreddit Mod Tools.",
-        "Customize (Optional)**: Click Settings in the board header to pick a scoring preset, accent color, timeframe, or excluded bots list.",
-        "Pin: Sticky the generated post to showcase your top community contributors."
+        "Add User Board to your subreddit from the Reddit App Directory.",
+        "Open your subreddit menu (`...`) and select Create Subreddit User Board.",
+        "Optional: Click Settings in the board header to pick a scoring preset, timeframe, refresh interval, accent color, or excluded users list, then pin the post to highlight top contributors."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -1635,7 +1634,7 @@
         "troubleshooting": "Check the User Board troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-16"
+      "lastUpdated": "2026-12-17"
     },
     {
       "appId": "queue-guard",

@@ -1,23 +1,50 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/automod-easy">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
 <h1>AutoMod Easy</h1>
-<blockquote><p><strong>No-code visual rule builder and testing studio for AutoModerator.</strong></p></blockquote>
-<h2>What It Includes</h2>
+<blockquote><p><strong>Write, test, and safely deploy AutoModerator rules in a visual sandbox inside Reddit.</strong></p></blockquote>
+<p>AutoMod Easy turns error-prone YAML editing into a guided rule studio right inside your subreddit. Audit your live <code>config/automoderator</code> rules for syntax and regex risks, simulate draft rules against sample posts and comments without touching live traffic, browse starter templates and Rules Hub migration blueprints, and deploy updates with automatic rollback snapshots.</p>
+<hr>
+<h2>At a Glance</h2>
 <ul>
-<li><strong>Interactive Post</strong>: Shows a compact Feed Card in your subreddit with an Expanded Full View.</li>
-<li><strong>AutoMod Easy</strong> (Subreddit menu, moderators only) — Launch the beginner-friendly AutoModerator learning and testing app.</li>
+<li><strong>Visual Sandbox Simulator</strong>: Test multi-document AutoModerator YAML against sample titles, bodies, domains, and account details with word-boundary matching before publishing.</li>
+<li><strong>Rule Health & Regex Linter</strong>: Inspects your live <code>config/automoderator</code> wiki page for syntax errors, unescaped regex patterns, risky wildcards, and schema issues.</li>
+<li><strong>Starter Templates & Rules Hub Advisor</strong>: Customize ready-made templates for profanity, spam links, title tags, and account age gates, or view Rules Hub / Automations migration blueprints.</li>
+<li><strong>Safe Wiki Saves & Rollback</strong>: Deploys directly to <code>config/automoderator</code> (for moderators with <code>all</code> or <code>wiki</code> permissions) and automatically saves up to 20 unique pre-change snapshots for 1-click diff and restore.</li>
 </ul>
+<hr>
+<h2>How It Works</h2>
+<h3>1. Launch & Audit Live Rules</h3>
+<ul>
+<li>Open your subreddit menu (<code>...</code>) and select <strong>AutoMod Easy</strong> to load your current <code>config/automoderator</code> page and inspect syntax, regex safety, and Rules Hub compatibility.</li>
+</ul>
+<h3>2. Draft or Customize Rules</h3>
+<ul>
+<li>Start from built-in templates or edit YAML directly, and use the <strong>Migration</strong> tab to map common legacy AutoModerator rules to Rules Hub / Automations patterns.</li>
+</ul>
+<h3>3. Simulate in the Sandbox</h3>
+<ul>
+<li>Run your draft rules against sample posts and comments to see exactly which rules trigger and why — with zero effect on live subreddit content.</li>
+</ul>
+<h3>4. Deploy With Rollback Protection</h3>
+<ul>
+<li>Before every save, append, or restore, AutoMod Easy records a timestamped snapshot so you can compare diffs and roll back to any of the last 20 revisions.</li>
+</ul>
+<hr>
 <h2>Quick Setup</h2>
 <ol>
 <li>Add <strong>AutoMod Easy</strong> to your subreddit from the Reddit App Directory.</li>
 <li>Open your subreddit menu (<code>...</code>) and select <strong>AutoMod Easy</strong>.</li>
+<li>Review your rule health audit, test edits in the <strong>Sandbox</strong>, and deploy changes safely with automatic snapshot backups.</li>
 </ol>
+<hr>
 <h2>Support</h2>
-<p>Need help, found a bug, or have a feature request? Post in <strong><a href="https://www.reddit.com/r/grantdb">r/grantdb</a></strong> with the app name (<code>automod-easy</code>), what you expected, what happened, and any error details or screenshots.</p>
+<p>Need help, found a bug, or have a feature request? Post in <a href="https://www.reddit.com/r/grantdb">r/grantdb</a> with the app name (<code>automod-easy</code>), what you expected, what happened, and any error details or screenshots.</p>
+<hr>
 <h2>Documentation</h2>
 <ul>
 <li><a href="https://www.reddit.com/r/grantdb/wiki/automod-easy/">Full User Guide</a></li>
 <li><a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/automod-easy/">Technical Reference & Settings Spec</a></li>
 </ul>
+<hr>
 <h2>Legal</h2>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/automod-easy/TERMS.md">Terms of Service</a></li>
