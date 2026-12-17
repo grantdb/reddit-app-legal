@@ -3,7 +3,7 @@
 # Pinned Menuboard
 
 Category: Moderation  
-Version: v0.0.95  
+Version: v0.0.96  
 Visibility: Public  
 Summary: Centralized interactive showcase for featured community posts, threads, and resources with custom thumbnails and themes.
 
@@ -46,22 +46,21 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 ## Setup and Usage
 - Add Pinned Menuboard to your subreddit from the Reddit App Directory.
 - Open your subreddit menu (`...`) and select Generate Pinned Menuboard.
-- Customize your preferences in the dashboard Settings tab.
-- Open any post or comment menu (`...`) and select Toggle on Menuboard.
+- Open any post menu (`...`) and click Toggle on Menuboard, or open Customize on the board to organize your featured threads.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.96 — 2026-12-17
+- Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.
+
 0.0.95 — 2026-12-12
 - Fix two UI bugs: (1) ensure Menuboard Settings never appears in inline mode when exiting Expanded View (JS mode-listener hide + CSS inline guard), and (2) add global .hidden CSS rule + inline display:none so the native file input no longer shows beside Upload Image.
 
 0.0.94 — 2026-12-12
 - Expanded Mode Full View for Customize/Manage Posts, direct Upload Image hosting to i.redd.it (/api/upload-thumbnail), Reddit-only image URL validation with reddit.com/media unwrapping, live thumbnail preview, optional generic vector icons, and Generate Pinned Menuboard post title form.
-
-0.0.93 — 2026-12-11
-- Move Active Featured Posts to top of Manage Posts tab and collapse Browse Recent Posts picker by default with lazy-load on expand.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/pinned-menuboard/TERMS.md)

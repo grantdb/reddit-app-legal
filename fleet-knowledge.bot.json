@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T17:21:28.294Z",
+  "generatedAt": "2026-12-17T17:48:01.062Z",
   "subreddit": "grantdb",
   "apps": [
     {
@@ -591,9 +591,9 @@
         "linuxquest"
       ],
       "setupSteps": [
-        "Install: Add Linux Quest to your subreddit from the Reddit App Directory.",
-        "Create a Post: Open your subreddit's moderator menu and click Create Linux Quest Post.",
-        "Share with Members: Pin the post or link to it in your subreddit sidebar, rules, or help wiki so new users can practice before opening a support thread."
+        "Add Linux Quest to your subreddit from the Reddit App Directory.",
+        "Open your subreddit menu (`...`) and select Create Linux Quest Post.",
+        "Pin the post or link it from your sidebar or help wiki so new users can practice before asking for troubleshooting help."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -632,7 +632,7 @@
         "troubleshooting": "Check the Linux Quest troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-16"
+      "lastUpdated": "2026-12-17"
     },
     {
       "appId": "archive-all-mm",
@@ -1534,9 +1534,9 @@
         "pinnedmenuboard"
       ],
       "setupSteps": [
-        "Install: Add Pinned Menuboard to your subreddit through the Reddit App Directory.",
-        "Generate Board: Select Generate Pinned Menuboard from Subreddit Mod Tools.",
-        "Feature Threads: Open any post menu (`...`) and click Toggle on Menuboard, or use the in-webview Customize panel."
+        "Add Pinned Menuboard to your subreddit from the Reddit App Directory.",
+        "Open your subreddit menu (`...`) and select Generate Pinned Menuboard.",
+        "Open any post menu (`...`) and click Toggle on Menuboard, or open Customize on the board to organize your featured threads."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -1573,7 +1573,7 @@
         "troubleshooting": "Check the Pinned Menuboard troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-16"
+      "lastUpdated": "2026-12-17"
     },
     {
       "appId": "user-board",
