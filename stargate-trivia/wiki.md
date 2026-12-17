@@ -3,7 +3,7 @@
 # Stargate Trivia
 
 Category: Interactive  
-Version: v0.0.135  
+Version: v0.0.136  
 Visibility: Public  
 Summary: Interactive trivia engine with rich UI and global leaderboards.
 
@@ -46,21 +46,22 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 
 ## Setup and Usage
 - Add Stargate Trivia to your subreddit from the Reddit App Directory.
-- Open your subreddit menu (`...`) and select Create Stargate Trivia Post.
+- Open the subreddit menu (`...`) and select Create Stargate Trivia Post.
+- Players can tap the post right away to play and compete on the leaderboard.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.136 — 2026-12-17
+- Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.
+
 0.0.135 — 2026-12-14
 - Proactive Devvit review hardening: remove wildcard postMessage('*') exitExpandedModeDirect() and popstate listener from src/client/game.ts (rely solely on official exitExpandedMode), replace leaderboard innerHTML interpolation with textContent DOM nodes in game.ts and inline.ts, bump #btn-game-exit font-size to 12px, require authenticated context.username on score submit (fail closed 401), and stop leaking stack traces in 500 JSON responses.
 
 0.0.134 — 2026-12-13
 - Remove external Google Fonts links from public/game.html and public/inline.html for Zero External Webview Assets compliance.
-
-0.0.133 — 2026-11-24
-- Fix Back to Gate Room on expanded leaderboard returning to frozen last question instead of Game Over screen (Dial Again / Leaderboard / Exit), and wire Prev/Next leaderboard pagination
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/stargate-trivia/TERMS.md)
