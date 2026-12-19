@@ -3,7 +3,7 @@
 # Playscraper Bot
 
 Category: Metadata  
-Version: v1.0.162  
+Version: v1.0.163  
 Visibility: Unlisted  
 Summary: AI-powered metadata extraction via Gemini 2.5. Eligibility-first processing with configurable delay. Security-hardened moderator gates.
 
@@ -65,13 +65,13 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+1.0.163 — 2026-12-19
+- Fix dead distinguish/lock retry path for transient 13 INTERNAL gRPC errors, quiet recoverable Gemini 503 fallback logs, and remove verbose per-post debug & post-body snippet logs.
+
 1.0.162 — 2026-12-16
 - Fleet SDK baseline upgrade to Devvit v0.15.0 (Expanded mode navigation and header title enhancements); verified 100% type-safe compilation, 276 passing unit tests, and 0 audit errors.
 
 1.0.161 — 2026-12-16
-- Fleet SDK baseline upgrade to Devvit v0.15.0 (Expanded mode navigation and header title enhancements); verified 100% type-safe compilation, 276 passing unit tests, and 0 audit errors.
-
-1.0.160 — 2026-12-16
 - Fleet SDK baseline upgrade to Devvit v0.15.0 (Expanded mode navigation and header title enhancements); verified 100% type-safe compilation, 276 passing unit tests, and 0 audit errors.
 
 ## Links
