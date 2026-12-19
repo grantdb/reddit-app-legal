@@ -3,7 +3,7 @@
 # Suspended Remove
 
 Category: Security  
-Version: v1.0.112  
+Version: v1.0.113  
 Visibility: Public  
 Summary: High-precision account purification engine. Fleet-wide security infrastructure.
 
@@ -84,14 +84,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+1.0.113 — 2026-12-19
+- Prevent 30s timeout mid-batch item drops (Part 1 10s budget + mGet batching, Part 2 14s final-stage budget + max 3 final actions/tick + post-action commit with 60s atomic lease), expand transient gRPC retry to cover 2 UNKNOWN / Internal error / connection reset, and remove raw u/usernames from routine logs.
+
 1.0.112 — 2026-12-16
 - Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.
 
 1.0.111 — 2026-12-15
 - Option A concise queue attribution: shorten Removal Reason titles to <= 26 chars (Suspended Remove (Spam)/(Filter)/(AutoMod)/(Mod/App)/(Wait)/(Done)) with v2 cache keys, shorten default final/waiting notes with legacy-default normalization, compact [Orig: ...] source labels, and word-boundary clampModNote.
-
-1.0.110 — 2026-12-14
-- Preserve prior Spam/Removed queue attribution during temp_remove_waiting, update temp-removed prior items with [CHECK COMPLETE] on recovery, add 350ms settle delay before addRemovalNote on prior-removed transitions, and tighten removal-reason cache TTL to 24h.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/suspended-remove/TERMS.md)
