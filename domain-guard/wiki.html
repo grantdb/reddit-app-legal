@@ -2,7 +2,7 @@
 <h1>DomainGuard</h1>
 
 <p>Category: Security<br>
-Version: v0.0.184<br>
+Version: v0.0.185<br>
 Visibility: Unlisted<br>
 Summary: Professional URL and domain moderation engine with singleton architecture and hardened API gates.</p>
 
@@ -69,11 +69,11 @@ Summary: Professional URL and domain moderation engine with singleton architectu
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.185 — 2026-12-19<br>
+Guard admin takedowns (removedByCategory pre-check + 7 PERMISSION_DENIED [ADMIN_TAKEDOWN_SKIP] handler in executeAction/recheck), trim per-request/dedup/debug/0-post recheck log spam (>90% reduction), and remove raw u/usernames from routine logs.</p>
 <p>0.0.184 — 2026-12-16<br>
 Add configurable minutes/hours Time Between Checks with Devvit Web scheduler task registration, ignore self-triggered filter spamlink modactions, add subreddit modmail fallback for DM-restricted users, omit SPAM_WARNING label on non-spam removals, and fix deleteRule resurrection bug.</p>
 <p>0.0.183 — 2026-12-16<br>
-Add configurable minutes/hours Time Between Checks with Devvit Web scheduler task registration, ignore self-triggered filter spamlink modactions, add subreddit modmail fallback for DM-restricted users, omit SPAM_WARNING label on non-spam removals, and fix deleteRule resurrection bug.</p>
-<p>0.0.182 — 2026-12-16<br>
 Add configurable minutes/hours Time Between Checks with Devvit Web scheduler task registration, ignore self-triggered filter spamlink modactions, add subreddit modmail fallback for DM-restricted users, omit SPAM_WARNING label on non-spam removals, and fix deleteRule resurrection bug.</p>
 
 <h2>Links</h2>
