@@ -1,40 +1,116 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/mod360pro">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
-<h1>Mod360 Pro</h1>
-<blockquote><p><strong>Unified 360-degree moderation engine and waterfall pipeline for Reddit communities.</strong></p></blockquote>
-<h2>What It Includes</h2>
+<h1>mod360pro</h1>
+<blockquote><p><strong>The all-in-one Reddit moderation control center. Sub-10ms spam gates, deep multi-rule content evaluation, timed held posts, and off-site Modmail/JSON backups in a single unified engine.</strong></p></blockquote>
+<p>mod360pro replaces fragmented moderation bots and competing sticky comments with one coherent, high-speed moderation pipeline. Manage keyword filters, domain policies, sliding-window rate limits, user verification tiers, reputation scoring, and disaster backups from a single native dashboard.</p>
+<hr>
+<h2>At a Glance</h2>
 <ul>
-<li><strong>Interactive Post</strong>: Shows a compact Feed Card in your subreddit with an Expanded Full View.</li>
-<li><strong>mod360pro: Control Center</strong> (Subreddit menu, moderators only) — Open the unified mod360pro moderation dashboard.</li>
-<li><strong>mod360pro: Check Reputation</strong> (Post & Comment menus, moderators only) — Inspect 0-100 reputation score and account signals.</li>
-<li><strong>mod360pro: Sticky Notice</strong> (Post menu, moderators only) — Choose a sticky template, write a custom note, set an expiry timer, or remove an active sticky.</li>
-<li><strong>Automatic</strong>: Checks new posts automatically when they are submitted.</li>
-<li><strong>Automatic</strong>: Re-checks posts when authors edit them.</li>
-<li><strong>Automatic</strong>: Cleans up tracking when a post is deleted.</li>
-<li><strong>Automatic</strong>: Checks new comments automatically when they are submitted.</li>
-<li><strong>Automatic</strong>: Stays in sync when moderators approve, remove, or act on items.</li>
-<li><strong>Background Maintenance</strong>: Mod360 Unsticky Timer, Mod360 Recheck Timer, Mod360 Delayed Post Check.</li>
+<li><strong>Subreddit Setup & Readiness Audit</strong>: Automated 8-section inspection of community settings, rules, AutoMod baseline, flairs, mod team redundancy, and wiki permissions with 0–100 foundation scoring, persistent Redis checklists, and direct 1-click Mod Tool launchers.</li>
+<li><strong>Intelligent Standalone Deconfliction</strong>: Automatically isolates and displays only active bot conflicts (from 20+ recognized GrantDB Apps) and duplicate AutoMod rules with 1-click safe deconfliction to Test Mode (Log Only).</li>
+<li><strong>Contextual In-App Help & Deep Linking</strong>: Contextual help buttons on every setting and tab deep-linking directly into relevant articles with a dedicated back button returning moderators to their exact setting and scroll position.</li>
+<li><strong>AutoMod Migration Advisor & Read-Only Backup Vault</strong>: Analyzes AutoModerator YAML rules for Reddit Mod Tools Automations recipes (with 1-click token copy) or high-speed mod360pro native rules, alongside a read-only AutoMod snapshot archive.</li>
+<li><strong>Sub-10ms Pre-AutoMod Gate</strong>: Intercepts rapid-fire submission floods and duplicate content hashes on <code>onPostSubmit</code> via atomic Redis before content enters the community.</li>
+<li><strong>Deep Multi-Rule Content Engine</strong>: Evaluates author status (suspended/shadowbanned accounts), domain policies, keyword regexes, title format rules, local AI image/text forensics, and topic guides across <code>onPostCreate</code>, <code>onPostUpdate</code>, <code>onCommentSubmit</code>, and <code>onCommentCreate</code>.</li>
+<li><strong>Held Posts & Timed Holds</strong>: Holds borderline posts in a temporary review queue (15m–48h) with automated expiration timers and 1-click mod release.</li>
+<li><strong>Single Consolidated Sticky Notice</strong>: Groups all rule violations into exactly one clean markdown notice. Zero bot comment clutter.</li>
+<li><strong>0–100 User Trust Score</strong>: Instant trust score computed from account age, karma ratio, verified email, and domain history.</li>
+<li><strong>In-Feed Mod Quick Actions</strong>: Instant context menu tools (<code>mod360pro: Check Reputation</code> and <code>mod360pro: Sticky Notice</code>) on posts and comments without cluttering native moderator menus.</li>
+<li><strong>Queue & Tools Add-Ons</strong>: Opt-in Needs Review Inspector, Team Dispatch atomic claim locks, batch Modmail Inbox Cleanup, Queue Health SLA alerts, and Spam Rescue for 1-click restoration of Reddit spam-filter false positives.</li>
+<li><strong>Backups, Export/Import & Version History</strong>: 1-click archivable Modmail Inbox snapshots, downloadable JSON backups, sanitized shareable templates, and 1-click rollback across your last 10 saves.</li>
 </ul>
-<h2>Quick Setup</h2>
+<h2>How It Works: The 5-Step Operational Pipeline</h2>
+<h3>01 · Fast-Gate Interception (<code>onPostSubmit</code>)</h3>
+<blockquote><p><strong>Sub-10ms atomic Redis gate</strong></p></blockquote>
+<blockquote><p>- Incoming submissions pass through an atomic Redis gate in single-digit milliseconds.</p></blockquote>
+<blockquote><p>- Blocks duplicate cross-posts and rapid-fire flood bursts without external API round-trips.</p></blockquote>
+<hr>
+<h3>02 · Deep Content Inspection (<code>onPostCreate</code>)</h3>
+<blockquote><p><strong>Unified multi-rule evaluation</strong></p></blockquote>
+<blockquote><p>- Surviving posts undergo modular inspection across author status (suspended / shadowbanned accounts), keyword regex lists, domain rules, title compliance, and verification tiers.</p></blockquote>
+<hr>
+<h3>03 · Held Posts or Verdict</h3>
+<blockquote><p><strong>Atomic enforcement with timed holding</strong></p></blockquote>
+<blockquote><p>- Clear violations trigger immediate removal with concurrency locks (<code>SET NX</code>) and plain-English <code>Mod360 Pro:</code> removal notes.</p></blockquote>
+<blockquote><p>- Borderline posts enter the timed Held Posts queue awaiting manual review or auto-expiry.</p></blockquote>
+<hr>
+<h3>04 · Single-Notice Dispatch</h3>
+<blockquote><p><strong>Zero bot comment clutter</strong></p></blockquote>
+<blockquote><p>- Violations are assembled into a single formatted sticky comment detailing exact community guidelines violated and appeal steps.</p></blockquote>
+<hr>
+<h3>05 · Spam Rescue & Lifecycle Sync</h3>
+<blockquote><p><strong>False-positive recovery & quota accuracy</strong></p></blockquote>
+<blockquote><p>- Clean posts caught by Reddit's own spam filter are surfaced in Spam Rescue for 1-click restoration, while <code>onModAction</code>, <code>onPostUpdate</code>, and <code>onPostDelete</code> keep quotas and held items synchronized.</p></blockquote>
+<hr>
+<h2>Execution Pipeline & Action Matrix</h2>
+<hr>
+<h2>Core Features</h2>
+<h3>High-Speed Spam & Flood Protection</h3>
+<ul>
+<li><strong>Sliding-Window Frequency Limiter</strong>: Configurable post-per-minute counters that clamp burst submissions and coordinated spam floods.</li>
+<li><strong>Duplicate Content Fingerprinting</strong>: Per-subreddit hash caching that catches identical link and text spam across multiple accounts.</li>
+<li><strong>Suspended & Shadowban Filter</strong>: Real-time user API check identifying deleted or suspended accounts before they clutter the moderation queue.</li>
+</ul>
+<h3>Deep Content Policies</h3>
+<ul>
+<li><strong>Domain & URL Shortener Engine</strong>: Native detection for link shorteners, tracking parameters, chat links, and blacklisted domains.</li>
+<li><strong>Multi-Group Keyword & Regex Engine</strong>: Case-insensitive matching, word boundaries, and customizable match thresholds with built-in test simulators.</li>
+<li><strong>Author Verification Tiers</strong>: Restrict posting privileges based on verified email requirements, subreddit flair templates, or minimum karma milestones.</li>
+</ul>
+<h3>Timed Held Posts Queue</h3>
+<ul>
+<li><strong>Configurable Countdown Windows</strong>: Hold flagged items for 15m, 30m, 1h, 2h, 4h, 8h, 24h, or 48h.</li>
+<li><strong>Auto-Expiration Handling</strong>: Unreviewed held items automatically expire to permanent removal once the timer concludes.</li>
+<li><strong>1-Click Mod Release</strong>: Release and approve held items directly from the mod dashboard.</li>
+</ul>
+<h3>In-Feed Moderator Tools & Reputation Score</h3>
+<ul>
+<li><strong>0–100 Community Safety Score</strong>: Calculated from author age, karma ratios, email verification, and community post history.</li>
+<li><strong>Native Post & Comment Menu Actions</strong>:</li>
+<li><code>mod360pro: Check Reputation</code>: Displays comprehensive trust breakdown and account signals on posts and comments.</li>
+<li><code>mod360pro: Sticky Notice</code>: Posts and pins a pre-configured sticky notice (with optional expiry timer) or removes an active sticky on a submission.</li>
+</ul>
+<h3>Backups, Templates & Disaster Recovery</h3>
+<ul>
+<li><strong>Archivable Modmail Inbox Backups</strong>: Export complete multi-part JSON configuration snapshots directly to your Subreddit Modmail Inbox for off-site recovery and permanent archival.</li>
+<li><strong>Portable JSON Export & Import</strong>: Download or copy exact full backups for cloning across subreddits, or export sanitized shareable templates with Replace or Merge import preview.</li>
+<li><strong>Zero-Risk Test Mode (Log Only)</strong>: Run new rules in passive Test Mode with activity logging before switching them to active Live Mode.</li>
+</ul>
+<hr>
+<h2>Quick Setup (60 Seconds)</h2>
 <ol>
-<li>Add <strong>Mod360 Pro</strong> to your subreddit from the Reddit App Directory.</li>
-<li>Open your subreddit menu (<code>...</code>) and select <strong>mod360pro: Control Center</strong>.</li>
-<li>Open any post or comment menu (<code>...</code>) and select <strong>mod360pro: Check Reputation</strong>.</li>
+<li><strong>Install</strong>: Add <strong>mod360pro</strong> to your subreddit from the Reddit App Directory.</li>
+<li><strong>Open Control Center</strong>: Navigate to <strong>Mod Tools > mod360pro: Control Center</strong>.</li>
+<li><strong>Verify Settings in Test Mode (Log Only)</strong>: Test rules and run simulations using the in-dashboard safe rule testers.</li>
+<li><strong>Switch to Live Mode</strong>: Toggle operational status to <strong>Live</strong> in the Overview tab.</li>
 </ol>
+<hr>
+<h2>Dashboard Specifications</h2>
+<hr>
+<h2>Designed to Assist Moderators</h2>
+<p>mod360pro is built strictly on human-in-the-loop principles. All automated actions are transparent, auditable, and fully reversible:</p>
+<ul>
+<li><strong>No Black Box AI</strong>: Clear rule matches and explicit logic paths.</li>
+<li><strong>Zero PII Storage</strong>: Only standard Reddit IDs and metadata are processed; no personal identifiable data is ever collected or stored.</li>
+<li><strong>Moderator Authority</strong>: Human moderators retain full authority to override, release, approve, or reconfigure any rule at any time.</li>
+</ul>
+<hr>
 <h2>Fetch Domains</h2>
+<p>When optional local AI image forensics is enabled, <code>mod360pro</code> fetches image bytes (capped at 4 MB and an 8-second timeout) exclusively from the following hostnames to inspect embedded C2PA, IPTC, XMP, PNG metadata chunks, and camera EXIF headers without calling third-party AI APIs:</p>
 <ul>
-<li><code>i.redd.it</code> — Reads Reddit-hosted images for inspection.</li>
-<li><code>preview.redd.it</code> — Reads Reddit preview images for inspection.</li>
-<li><code>external-preview.redd.it</code> — Reads Reddit external preview images for inspection.</li>
-<li><code>i.imgur.com</code> — Reads Imgur-hosted images for inspection.</li>
+<li><code>i.redd.it</code></li>
+<li><code>preview.redd.it</code></li>
+<li><code>external-preview.redd.it</code></li>
+<li><code>i.imgur.com</code></li>
 </ul>
+<hr>
 <h2>Support</h2>
-<p>Need help, found a bug, or have a feature request? Post in <strong><a href="https://www.reddit.com/r/grantdb">r/grantdb</a></strong> with the app name (<code>mod360pro</code>), what you expected, what happened, and any error details or screenshots.</p>
-<h2>Documentation</h2>
-<ul>
-<li><a href="https://www.reddit.com/r/grantdb/wiki/mod360pro/">Full User Guide</a></li>
-<li><a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/mod360pro/">Technical Reference & Settings Spec</a></li>
-</ul>
+<blockquote><p><strong>Official Support Community</strong>: <a href="https://www.reddit.com/r/grantdb">r/grantdb</a></p></blockquote>
+<blockquote><p>- User Guide: <a href="https://www.reddit.com/r/grantdb/wiki/mod360pro/">Full User Guide</a></p></blockquote>
+<blockquote><p>- Technical Reference: <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/mod360pro/">Technical Reference & Settings Spec</a></p></blockquote>
+<p>For help, bug reports, or feature requests, post in r/grantdb with the app name (<code>mod360pro</code>), expected vs. actual behavior, and any relevant details.</p>
+<hr>
 <h2>Legal</h2>
+<p>This application is subject to the following legal agreements:</p>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/mod360pro/TERMS.md">Terms of Service</a></li>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/mod360pro/PRIVACY.md">Privacy Policy</a></li>

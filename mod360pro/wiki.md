@@ -3,7 +3,7 @@
 # Mod360 Pro
 
 Category: Moderation  
-Version: v0.0.80  
+Version: v0.0.81  
 Visibility: Public  
 Summary: Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.
 
@@ -11,7 +11,22 @@ Summary: Unified 360-degree moderation engine and waterfall pipeline consolidati
 Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.
 
 ## Key Features
-- Not documented yet.
+- Sliding-Window Frequency Limiter: Configurable post-per-minute counters that clamp burst submissions and coordinated spam floods.
+- Duplicate Content Fingerprinting: Per-subreddit hash caching that catches identical link and text spam across multiple accounts.
+- Suspended & Shadowban Filter: Real-time user API check identifying deleted or suspended accounts before they clutter the moderation queue.
+- Domain & URL Shortener Engine: Native detection for link shorteners, tracking parameters, chat links, and blacklisted domains.
+- Multi-Group Keyword & Regex Engine: Case-insensitive matching, word boundaries, and customizable match thresholds with built-in test simulators.
+- Author Verification Tiers: Restrict posting privileges based on verified email requirements, subreddit flair templates, or minimum karma milestones.
+- Configurable Countdown Windows: Hold flagged items for 15m, 30m, 1h, 2h, 4h, 8h, 24h, or 48h.
+- Auto-Expiration Handling: Unreviewed held items automatically expire to permanent removal once the timer concludes.
+- Click Mod Release: Release and approve held items directly from the mod dashboard.
+- –100 Community Safety Score: Calculated from author age, karma ratios, email verification, and community post history.
+- Native Post & Comment Menu Actions:
+- `mod360pro: Check Reputation`: Displays comprehensive trust breakdown and account signals on posts and comments.
+- `mod360pro: Sticky Notice`: Posts and pins a pre-configured sticky notice (with optional expiry timer) or removes an active sticky on a submission.
+- Archivable Modmail Inbox Backups: Export complete multi-part JSON configuration snapshots directly to your Subreddit Modmail Inbox for off-site recovery and permanent archival.
+- Portable JSON Export & Import: Download or copy exact full backups for cloning across subreddits, or export sanitized shareable templates with Replace or Merge import preview.
+- Zero-Risk Test Mode (Log Only)**: Run new rules in passive Test Mode with activity logging before switching them to active Live Mode.
 
 ## Permissions Used
 - reddit: Reddit API access (moderation actions, post/comment fetching, modmail)
@@ -61,23 +76,24 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key patterns: mod360:dashboard_post_id, mod360:rules:config, node:http, mod360:dispatch:claim:, mod360:dispatch:note:, mod360:emoji_heal_v1_done
 
 ## Setup and Usage
-- Add Mod360 Pro to your subreddit from the Reddit App Directory.
-- Open your subreddit menu (`...`) and select mod360pro: Control Center.
-- Open any post or comment menu (`...`) and select mod360pro: Check Reputation.
+- Install: Add mod360pro to your subreddit from the Reddit App Directory.
+- Open Control Center: Navigate to Mod Tools > mod360pro: Control Center.
+- Verify Settings in Test Mode (Log Only)**: Test rules and run simulations using the in-dashboard safe rule testers.
+- Switch to Live Mode: Toggle operational status to Live in the Overview tab.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.81 — 2026-12-19
+- Devvit SDK 0.15.8 upgrade + full standalone fleet parity (domain-guard, suspended-remove, sticky-pro, queue attribution, quiet Zero-PII logs) + comprehensive Control Center UI/UX overhaul: 6-tab layout with dedicated Live Review & lean Overview, C3 diagonal caution-stripe Live Mode switch, compact 2-row header with Panic Pause on Row 1 and locked 360 brand badge, flanked left/right nav scroll arrows with active-tab auto-scroll, inline header search + Full Guide modal with soft amber term highlighting & hidden keyword fallback, auto-saving dormant Add-Ons with Live Review guidance, contextual per-section Safety Packs, Manual Restore Points & backup timing visibility, YAML Analyzer placement, compact Modmail backup option, caution-amber flat ADV sub-tabs, and complete removal of Copy & Resubmit and Wiki Sync. Verified clean on r/mod360pro_dev playtest (0 log errors).
+
 0.0.80 — 2026-12-14
 - Fix dual vertical scrollbars in HelpView modal/drawer via canonical lockModalScroll() + html.app-expanded-mode.modal-open lock, wire fetchCachedJson() into ConflictChecklist/QueueHealthView/RulesAdvisorView/SubSetupView to eliminate redundant tab-switch API refetches, upgrade Advanced settings to full indigo/purple outline with header ADV badge, add larger click-to-exit bar on root Status Back navigation, and update ART-003 to plain-English Test Mode (Log Only) vs. Live Mode.
 
 0.0.79 — 2026-12-14
 - Full quality, function & aesthetics overhaul: fix migrateConfig wiping addons, rate-guard filter_comment/report, Comment Score off-by-one & log actions, scheduler mGet/SET NX/22s budget, dashboard fetch storms (remove premature setIsExpanded + api-cache + unified StatusHealthView), security/ReDoS/https/queue-attribution/onPostDelete scrubbing, flagship CSS/Light Mode/SVG health rings/mobile v2.1, lazy ExpandedApp bundle split, and README/PRIVACY/catalog sync.
-
-0.0.78 — 2026-12-14
-- Parity with postlimiter v0.0.9: add structured zero-PII lifecycle_mod_action logging with actorType and keptCounted on approvelink/removelink/spamlink.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/mod360pro/TERMS.md)
