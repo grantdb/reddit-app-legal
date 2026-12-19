@@ -3,7 +3,7 @@
 # Post Title Check
 
 Category: Validation  
-Version: v0.0.96  
+Version: v0.0.97  
 Visibility: Public  
 Summary: Real-time title validation against community guidelines. Now with support for customizable removal reasons per rule.
 
@@ -55,10 +55,6 @@ Subreddit moderators configure the app in Mod Tools -> App Settings.
 - exemptPostFlairTemplateIds: Exempt Post Flair Template IDs (comma-separated) (string, default: ). Comma-separated post flair template UUIDs. Posts with any matching post flair template ID skip all checks.
 - lockRemovedPost: Lock removed post (boolean, default: false). When enabled, locks the removed post thread so no new comments can be added.
 - lockRemovalComment: Lock app removal comment (boolean, default: false). When enabled, locks the distinguished removal comment posted by Post Title Check so users cannot reply to it.
-- copyResubmitMode: Copy & Resubmit Delivery (select, default: both). Choose where to show the Copy & Resubmit block. Author PM only keeps removed-post sticky comments short and private.
-- copyResubmitIncludeBody: Include original post body (boolean, default: true). When enabled, includes up to 1,500 characters of the original text post body in Copy & Resubmit.
-- copyResubmitIncludeUrl: Include original link URL (boolean, default: true). When enabled, includes the submitted URL for link posts in Copy & Resubmit.
-- copyResubmitSkipOnBannedPhrase: Hide original text on Banned Phrase removals (boolean, default: true). When enabled, omits the Copy & Resubmit block when a post is removed for a banned phrase so offensive terms, spam, or spoilers are not repeated.
 
 ## Automation Capabilities
 - Submits Automated Comments: Yes — Posts automated comments on target submissions.
@@ -83,14 +79,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.97 — 2026-12-19
+- Remove deprecated Copy & Resubmit settings, PM/quote blocks, and README references.
+
 0.0.96 — 2026-12-16
 - Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.
 
 0.0.95 — 2026-12-09
 - Add Copy & Resubmit Options settings group (delivery mode: both/pm_only/comment_only/off, include body/URL, hide on banned phrase removals), direct resubmit link, safe Markdown/mention defanging, unbalanced fence & truncation handling, accurate self-post/body fallback, and 9800-char clamp
-
-0.0.94 — 2026-12-07
-- Add simple Body Check rule (text-posts-only/all-posts scope, min chars, min words, banned phrases, body in Copy & Resubmit), Exceptions (approved users, user flair template IDs, post flair template IDs), Locking Options (lock removed post + lock app removal comment), placeholder-title guard, zero-PII routine logs, and README updates
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/post-title-check/TERMS.md)

@@ -2,9 +2,9 @@
 
 # Post Title Check
 
-> Enforce title standards, require bracket tags, and guide authors to fix and resubmit automatically.
+> Enforce title standards, require bracket tags, and post clear removal feedback automatically.
 
-Post Title Check keeps your subreddit feed readable and consistent by checking new post titles against word counts, bracket tags, banned phrases, and character rules — with optional body checks, flexible exemptions, and clear feedback so authors can fix their post and resubmit.
+Post Title Check keeps your subreddit feed readable and consistent by checking new post titles against word counts, bracket tags, banned phrases, and character rules — with optional body checks, flexible exemptions, and clear removal comments explaining which rule was triggered.
 
 ---
 
@@ -14,7 +14,6 @@ Post Title Check keeps your subreddit feed readable and consistent by checking n
 - **Optional Body Checks**: Optionally check minimum body character count, minimum body word count, and banned phrases on text posts or all posts.
 - **Flexible Exemptions**: Exempt subreddit moderators, approved users, specific user flair template IDs, or specific post flair template IDs.
 - **Custom Removal Comments & Locking**: Customize the global preamble, comment template, and per-rule removal reasons, with independent toggles to lock removed posts and/or lock the distinguished sticky removal comment.
-- **Configurable Copy & Resubmit**: Choose how authors receive their original text to resubmit (`Public comment + PM`, `Author PM only`, `Public comment only`, or `Off`), with options to include or omit original body/link URLs or hide original text on Banned Phrase removals.
 
 ---
 
@@ -29,9 +28,6 @@ Post Title Check keeps your subreddit feed readable and consistent by checking n
 
 ### 3. Remove & Notify Clearly
 - When a rule is violated, removes the post with an attributed queue removal note, posts your distinguished sticky removal comment explaining the exact rule, and applies any configured post or comment locks.
-
-### 4. Help the Author Resubmit
-- Delivers the author's original text according to your **Copy & Resubmit** setting so they can adjust the title and repost without starting from scratch.
 
 ---
 
