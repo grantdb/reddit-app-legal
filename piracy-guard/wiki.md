@@ -3,7 +3,7 @@
 # Piracy Guard
 
 Category: Moderation  
-Version: v0.0.11  
+Version: v0.0.12  
 Visibility: Public  
 Summary: Configurable piracy-content moderation filters for Reddit communities.
 
@@ -72,14 +72,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.12 — 2026-12-19
+- Re-publish v0.0.12 publicly to resolve Reddit portal visibility mismatch on approved v0.0.11.
+
 0.0.11 — 2026-12-17
 - Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.
 
 0.0.10 — 2026-12-12
 - Audit fixes: migrate all inline onclick handlers to CSP-safe delegated addEventListener bindings (fixes Category Disable/Enable and all dynamic rule/history buttons), redesign First-Run Onboarding Checklist with non-overlapping pills, click-to-tab navigation, Hide/Show toggle, real telemetry stats, and Test Console completion tracking, fix Refresh button feedback/no-store/window preservation, adopt canonical icon-only Sun/Moon theme switcher, fix category card gap/table overflow/mobile 44px touch targets, bypass 15s config cache on mutations, batch 30-day Redis telemetry reads, tighten payload cap to 256KB, route onAppUpgrade to handleAppUpgrade, and clean up README terminology.
-
-0.0.9 — 2026-12-11
-- Replace legacy wildcard-origin window.parent.postMessage('*', ...) in webroot/app.js with official @devvit/web/client requestExpandedMode/exitExpandedMode bridge to clear Reddit App Review Security warning.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/piracy-guard/TERMS.md)

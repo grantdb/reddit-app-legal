@@ -1,16 +1,16 @@
 {
   "slug": "piracy-guard",
   "title": "Piracy Guard",
-  "version": "0.0.11",
-  "date": "2026-12-17",
+  "version": "0.0.12",
+  "date": "2026-12-19",
   "category": "Moderation",
   "description": "Configurable piracy-content moderation filters for Reddit communities.",
   "visibility": "Public",
-  "notes": "- Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.",
-  "postTitle": "[App Update] Piracy Guard v0.0.11 Released",
-  "postBody": "# Piracy Guard v0.0.11 is Now Available\n\n> **Configurable piracy-content moderation filters for Reddit communities.**\n\n---\n\n### What's New in v0.0.11\n- Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/piracy-guard)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/piracy-guard)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Piracy Guard** and click **Update** (or verify it displays `v0.0.11`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
+  "notes": "- Re-publish v0.0.12 publicly to resolve Reddit portal visibility mismatch on approved v0.0.11.",
+  "postTitle": "[App Update] Piracy Guard v0.0.12 Released",
+  "postBody": "# Piracy Guard v0.0.12 is Now Available\n\n> **Configurable piracy-content moderation filters for Reddit communities.**\n\n---\n\n### What's New in v0.0.12\n- Re-publish v0.0.12 publicly to resolve Reddit portal visibility mismatch on approved v0.0.11.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/piracy-guard)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/piracy-guard)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Piracy Guard** and click **Update** (or verify it displays `v0.0.12`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
   "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/piracy-guard",
   "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/piracy-guard-flowchart.png",
   "directoryUrl": "https://developers.reddit.com/apps/piracy-guard",
-  "generatedAt": "2026-12-17T18:41:13.398Z"
+  "generatedAt": "2026-12-19T03:05:52.096Z"
 }
