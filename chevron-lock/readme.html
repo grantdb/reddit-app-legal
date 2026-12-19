@@ -8,43 +8,47 @@
 <li><strong>7-Round Escalating Difficulty</strong>: Onboarding starts at 3 chevrons and ramps smoothly to a full 7-chevron Master Gate Lock.</li>
 <li><strong>3 Dynamic Puzzle Modes</strong>: Test memory and reflexes across Recall, Repair (corrupted DHD slots), and Reorder (scrambled glyph sequences).</li>
 <li><strong>Subreddit Leaderboards</strong>: Server-authoritative scoring with zero client trust, monotonic personal best tracking, and deterministic daily seeds.</li>
-<li><strong>Responsive Tactical Console</strong>: Native Feed Card launch preview and full Expanded View console with native Reddit Exit support.</li>
+<li><strong>Responsive Tactical Console</strong>: Native Feed Card launch preview and Full View console with native Reddit exit support.</li>
 </ul>
 <hr>
-<h2>How It Works: The 4-Step Operational Pipeline</h2>
-<h3>01 · Launch Console</h3>
-<blockquote><p><strong>Feed Card Entry</strong></p></blockquote>
-<blockquote><p>- Moderators create a Chevron Lock custom post from the subreddit menu (<strong>Create Chevron Lock Post</strong>).</p></blockquote>
-<blockquote><p>- Players select <strong>Start Random Run</strong>, <strong>Start Daily Dial</strong>, or <strong>Subreddit Leaderboard</strong> directly from the Feed Card.</p></blockquote>
-<hr>
-<h3>02 · Calibrate & Analyze</h3>
-<blockquote><p><strong>Round Briefing</strong></p></blockquote>
-<blockquote><p>- The server generates a seeded 7-round sequence (procedural or shared UTC daily seed) and delivers sanitized round parameters.</p></blockquote>
-<blockquote><p>- Players memorize sequences in Recall rounds, locate corrupted slots in Repair rounds, or inspect scrambled glyphs in Reorder rounds.</p></blockquote>
-<hr>
-<h3>03 · Encode & Lock Chevrons</h3>
-<blockquote><p><strong>Server-Authoritative Validation</strong></p></blockquote>
-<blockquote><p>- Operators select glyphs from the DHD pool, use optional hints (-15 pts), and submit via <strong>Lock Chevrons</strong>.</p></blockquote>
-<blockquote><p>- Every submission, timer check, stability penalty, and hint is validated on the Devvit server.</p></blockquote>
-<hr>
-<h3>04 · Debrief & Rank</h3>
-<blockquote><p><strong>Leaderboard Recording</strong></p></blockquote>
-<blockquote><p>- Upon clearing all 7 rounds or suffering a stability collapse, the server computes the final score breakdown.</p></blockquote>
-<blockquote><p>- Authenticated players' personal bests and daily challenge scores are recorded in subreddit-scoped Redis sorted sets.</p></blockquote>
+<h2>How It Works</h2>
+<h3>1. Launch Console — Feed Card Entry</h3>
+<ul>
+<li>Moderators create a Chevron Lock custom post from the subreddit menu (<code>...</code>) by selecting <strong>Create Chevron Lock Post</strong>.</li>
+<li>Players choose <strong>Start Random Run</strong>, <strong>Start Daily Dial</strong>, or <strong>Subreddit Leaderboard</strong> directly from the Feed Card.</li>
+</ul>
+<h3>2. Calibrate & Analyze — Seeded 7-Round Briefing</h3>
+<ul>
+<li>The server generates a seeded 7-round sequence (procedural or shared UTC daily seed) and delivers sanitized round parameters.</li>
+<li>Players memorize sequences in Recall rounds, locate corrupted slots in Repair rounds, or inspect scrambled glyphs in Reorder rounds.</li>
+</ul>
+<h3>3. Encode & Lock Chevrons — Server-Authoritative Validation</h3>
+<ul>
+<li>Operators select glyphs from the DHD pool, use optional hints (-15 pts), and submit via <strong>Lock Chevrons</strong>.</li>
+<li>Every submission, timer check, stability penalty, and hint is validated on the Devvit server.</li>
+</ul>
+<h3>4. Debrief & Rank — Subreddit Leaderboard Recording</h3>
+<ul>
+<li>Upon clearing all 7 rounds or suffering a stability collapse, the server computes the final score breakdown.</li>
+<li>Authenticated players' personal bests and daily challenge scores are recorded in subreddit-scoped Redis sorted sets.</li>
+</ul>
 <hr>
 <h2>Quick Setup</h2>
 <ol>
-<li><strong>Install</strong>: Add <strong>Chevron Lock</strong> to your subreddit via the Reddit App Directory.</li>
-<li><strong>Create Post</strong>: Open the subreddit Moderator Menu (<code>...</code>) and select <strong>Create Chevron Lock Post</strong>.</li>
-<li><strong>Play & Compete</strong>: Community members launch the dialing console directly from the post Feed Card.</li>
+<li>Add <strong>Chevron Lock</strong> to your subreddit from the Reddit App Directory.</li>
+<li>Open your subreddit menu (<code>...</code>) and select <strong>Create Chevron Lock Post</strong>.</li>
+<li>Community members launch the dialing console directly from the post Feed Card.</li>
 </ol>
+<hr>
 <h2>Support</h2>
 <p>Need help, found a bug, or have a feature request? Post in <strong><a href="https://www.reddit.com/r/grantdb">r/grantdb</a></strong> with the app name (<code>chevron-lock</code>), what you expected, what happened, and any error details or screenshots.</p>
+<hr>
 <h2>Documentation</h2>
 <ul>
 <li><a href="https://www.reddit.com/r/grantdb/wiki/chevron-lock/">Full User Guide</a></li>
 <li><a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/chevron-lock/">Technical Reference & Settings Spec</a></li>
 </ul>
+<hr>
 <h2>Legal</h2>
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/chevron-lock/TERMS.md">Terms of Service</a></li>

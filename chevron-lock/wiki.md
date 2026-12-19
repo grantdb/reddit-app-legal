@@ -3,7 +3,7 @@
 # Chevron Lock
 
 Category: Interactive  
-Version: v0.0.23  
+Version: v0.0.24  
 Visibility: Unlisted  
 Summary: Stargate-inspired 7-chevron dialing console puzzle game.
 
@@ -46,22 +46,22 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key patterns: node:http, chevlock:daily
 
 ## Setup and Usage
-- Install: Add Chevron Lock to your subreddit via the Reddit App Directory.
-- Create Post: Open the subreddit Moderator Menu (`...`) and select Create Chevron Lock Post.
-- Play & Compete: Community members launch the dialing console directly from the post Feed Card.
+- Add Chevron Lock to your subreddit from the Reddit App Directory.
+- Open your subreddit menu (`...`) and select Create Chevron Lock Post.
+- Community members launch the dialing console directly from the post Feed Card.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.24 — 2026-12-19
+- Migrate README.md to the 3-tier native Markdown readme-standard (clean ## How It Works numbered steps, zero post-tagline blockquotes, --- dividers).
+
 0.0.23 — 2026-12-16
 - Implemented direct platform exit fallback dispatch (exitExpandedModeDirect), header and debrief exit buttons, leaderboard exit button, and browser back popstate coordinator to ensure pressing browser back returns cleanly to feed from expanded game and leaderboard screens; verified and passed live user playtest on r/word_guard_dev.
 
 0.0.22 — 2026-12-16
-- Implemented direct platform exit fallback dispatch (exitExpandedModeDirect), header and debrief exit buttons, leaderboard exit button, and browser back popstate coordinator to ensure pressing browser back returns cleanly to feed from expanded game and leaderboard screens; verified and passed live user playtest on r/word_guard_dev.
-
-0.0.21 — 2026-12-16
 - Implemented direct platform exit fallback dispatch (exitExpandedModeDirect), header and debrief exit buttons, leaderboard exit button, and browser back popstate coordinator to ensure pressing browser back returns cleanly to feed from expanded game and leaderboard screens; verified and passed live user playtest on r/word_guard_dev.
 
 ## Links
