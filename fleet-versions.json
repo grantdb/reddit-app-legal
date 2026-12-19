@@ -1,7 +1,7 @@
 {
   "suspended-remove": {
     "name": "Suspended Remove",
-    "version": "1.0.112",
+    "version": "1.0.113",
     "visibility": "public"
   },
   "sticky-pro": {
@@ -16,7 +16,7 @@
   },
   "playscraper-bot": {
     "name": "Playscraper Bot",
-    "version": "1.0.162",
+    "version": "1.0.163",
     "visibility": "unlisted"
   },
   "screen-shot-bot": {
@@ -26,7 +26,7 @@
   },
   "post-title-check": {
     "name": "Post Title Check",
-    "version": "0.0.96",
+    "version": "0.0.97",
     "visibility": "public"
   },
   "stargate-trivia": {
@@ -91,7 +91,7 @@
   },
   "domain-guard": {
     "name": "DomainGuard",
-    "version": "0.0.184",
+    "version": "0.0.185",
     "visibility": "unlisted"
   },
   "user-guard": {
@@ -126,7 +126,7 @@
   },
   "gimmecode-guard": {
     "name": "GimmeCode Guard",
-    "version": "0.0.57",
+    "version": "0.0.58",
     "visibility": "unlisted"
   },
   "action-guard": {
@@ -216,7 +216,7 @@
   },
   "mod360pro": {
     "name": "Mod360 Pro",
-    "version": "0.0.80",
+    "version": "0.0.81",
     "visibility": "public"
   },
   "automod-easy": {
@@ -236,7 +236,7 @@
   },
   "testrank": {
     "name": "TestRank",
-    "version": "0.0.51",
+    "version": "0.0.52",
     "visibility": "unlisted"
   },
   "queueclue": {
@@ -271,7 +271,7 @@
   },
   "sub-signals": {
     "name": "Sub Signals",
-    "version": "0.0.6",
+    "version": "0.0.7",
     "visibility": "public"
   }
 }

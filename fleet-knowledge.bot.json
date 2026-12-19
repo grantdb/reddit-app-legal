@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T11:57:49.929Z",
+  "generatedAt": "2026-12-19T12:21:57.189Z",
   "subreddit": "grantdb",
   "apps": [
     {
@@ -839,9 +839,9 @@
         "gatedefender"
       ],
       "setupSteps": [
-        "Install: Add Gate Defender to your subreddit from the Reddit App Directory.",
-        "Create a Game Post: Open the subreddit menu and select Create Gate Defender Game.",
-        "Play & Compete: Tap LAUNCH GAME on the new post to start defending the gate and climb the SGC Operatives leaderboard."
+        "Add Gate Defender to your subreddit from the Reddit App Directory.",
+        "Open your subreddit menu (`...`) and select Create Gate Defender Game.",
+        "Tap LAUNCH GAME on the new post to start defending the gate and climb the SGC Operatives leaderboard."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -878,7 +878,7 @@
         "troubleshooting": "Check the Gate Defender troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-16"
+      "lastUpdated": "2026-12-19"
     },
     {
       "appId": "ai-checker",
@@ -2345,9 +2345,9 @@
         "chevronlock"
       ],
       "setupSteps": [
-        "Install: Add Chevron Lock to your subreddit via the Reddit App Directory.",
-        "Create Post: Open the subreddit Moderator Menu (`...`) and select Create Chevron Lock Post.",
-        "Play & Compete: Community members launch the dialing console directly from the post Feed Card."
+        "Add Chevron Lock to your subreddit from the Reddit App Directory.",
+        "Open your subreddit menu (`...`) and select Create Chevron Lock Post.",
+        "Community members launch the dialing console directly from the post Feed Card."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -2384,7 +2384,7 @@
         "troubleshooting": "Check the Chevron Lock troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-16"
+      "lastUpdated": "2026-12-19"
     },
     {
       "appId": "testrank",
@@ -2954,10 +2954,10 @@
         "moderation"
       ],
       "setupSteps": [
-        "Install: Add mod360pro to your subreddit from the Reddit App Directory.",
-        "Open Control Center: Navigate to Mod Tools > mod360pro: Control Center.",
-        "Verify Settings in Test Mode (Log Only)**: Test rules and run simulations using the in-dashboard safe rule testers.",
-        "Switch to Live Mode: Toggle operational status to Live in the Overview tab."
+        "Add mod360pro to your subreddit from the Reddit App Directory.",
+        "Open your subreddit menu (`...`) and select mod360pro: Control Center.",
+        "Configure rules, run dry tests in Live Review > Activity & Testing, and verify behavior in Test Mode (Log Only)**.",
+        "Flip the Live Mode switch in Overview > Status when you are ready for active enforcement."
       ],
       "commonIssues": [],
       "troubleshooting": {
@@ -3004,7 +3004,7 @@
         "troubleshooting": "Check the Mod360 Pro troubleshooting guide or view logs via devvit logs."
       },
       "status": "active",
-      "lastUpdated": "2026-12-16"
+      "lastUpdated": "2026-12-19"
     },
     {
       "appId": "queueclue",
