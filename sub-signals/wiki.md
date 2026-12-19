@@ -3,7 +3,7 @@
 # Sub Signals
 
 Category: Moderation  
-Version: v0.0.6  
+Version: v0.0.7  
 Visibility: Public  
 Summary: Strictly read-only moderator analytics dashboard tracking live moderation activity, queue health, content trends, and contributor insights.
 
@@ -59,14 +59,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.7 — 2026-12-19
+- Replace eager 1,000-item .all() pagination in hourly content/mod snapshots with lazy for-await iteration and 25-item consecutive-seen early-exit in mod-snapshot to cut hourly runtime from ~10-15s to ~1-2s.
+
 0.0.6 — 2026-12-16
 - Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.
 
 0.0.5 — 2026-12-13
 - Phase 1 zero-scroll Inline Feed Card (eliminates clipped inline view) + openSafePermalink user profile links; Option A Community Pulse (subscribers/growth, online/peak, mod team participation, banned/muted); Option B 4-queue health (Needs Review, Reported, Unmoderated, Spam), SLA age buckets (24h), and read-only Modmail counts; Option C Human vs. AutoMod/Bot split, daily Removals vs. Approvals trend, 24h Mod Coverage vs. Posting Hours overlay, Mon-Sun day-of-week volume, post removal rate, and avg score/comments by post type and flair.
-
-0.0.4 — 2026-12-13
-- Phase 4A hardening: daily-partitioned seen-ID Redis hashes, onPostDelete Top Posts scrubbing, onAppInstall/onAppUpgrade bootstrap, zero-PII cron logs, 90s fail-closed mod auth cache, and React.lazy tab code-splitting with ErrorBoundary.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/sub-signals/TERMS.md)
