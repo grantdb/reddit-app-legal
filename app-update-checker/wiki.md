@@ -3,7 +3,7 @@
 # App Update Checker
 
 Category: Utility  
-Version: v0.0.91  
+Version: v0.0.92  
 Visibility: Unlisted  
 Summary: Automated version tracking and release notification engine for Reddit Devvit apps. Daily silent audits and modmail alerts.
 
@@ -16,12 +16,10 @@ Automated version tracking and release notification engine for Reddit Devvit app
 ## Permissions Used
 - reddit: Reddit API access (moderation actions, post/comment fetching, modmail)
 - redis: Redis key-value storage (state tracking, caching, strike memory)
-- http: External HTTP Fetch access [Domains: raw.githubusercontent.com]
 
 ## Triggers and Activation
 ### Menu Actions
-- App Update Checker: Open moderator controls for update checks, baselines, and cache (Location: subreddit)
-- App Update Checker: Open moderator controls for update checks, baselines, and cache (Location: post)
+- App Update Checker (Retired): View retirement notice and clear remaining local data before uninstalling (Location: subreddit)
 
 ### Custom Post Types and Entrypoints
 - Features interactive custom post UI or Block views rendered natively on Reddit. (Entrypoint: src/main.ts)
@@ -29,16 +27,13 @@ Automated version tracking and release notification engine for Reddit Devvit app
 ## Settings Reference
 Subreddit moderators configure the app in Mod Tools -> App Settings.
 
-- auto_check_enabled: Enable Daily Auto Check (boolean, default: true). Automatically checks for app updates daily at 12:00 UTC. Modmail is only sent when a new update is found.
-- include_unlisted_bots: Include Unlisted / Custom Bots in Manual Reports (boolean, default: true). Include detected moderator bots that are not in the public Reddit App Directory in manual reports as informational entries.
-- extra_slugs: Extra App Slugs to Track (paragraph, default: -). Optional. Comma or newline-separated app slugs to monitor (e.g. comment-mop, bot-bouncer, sticky-pro). Add a baseline with slug:version (e.g. domain-guard:0.0.38).
-- modmail_destination: Modmail Delivery Destination (select, default: inbox). Choose where app update reports are delivered. "Modmail Inbox" allows reports to be archived to remove them from view once reviewed.
+- action: Cleanup Action (select, default: [cleanup]). Cleanup Action
 
 ## Automation Capabilities
 - Submits Automated Comments: No — Does not submit automated comments.
 - Attaches Removal Notes: No — Does not attach removal notes.
 - Approves Content: No — Does not approve content.
-- Removes or Filters Content: Yes — Removes or filters non-compliant submissions.
+- Removes or Filters Content: No — Does not remove or filter content.
 - Dispatches Modmail Alerts: Yes — Sends modmail notifications.
 - Updates User or Post Flair: No — Does not update flair.
 
@@ -46,31 +41,25 @@ Subreddit moderators configure the app in Mod Tools -> App Settings.
 This app utilizes Reddit Redis storage for state management, caching, and rate limiting.
 
 - Key-Value Strings (deduplication & cooldown markers)
-- Hashes (structured records & alias indices)
 
 ## Setup and Usage
-- Add App Update Checker to your subreddit from the Reddit App Directory.
-- Open Mod Tools > Installed Apps and update any outdated apps.
-- Open the subreddit menu (`...`), select App Update Checker, and run Sync All Apps as Updated to lock in your starting baseline.
-- Optional: Open Mod Tools > Installed Apps > App Update Checker to toggle daily checks, include unlisted bots in manual reports, add extra app slugs, or choose your Modmail delivery destination.
+- Install: Add app via Reddit App Directory.
+- Configure: Open Mod Tools -> App Settings in your subreddit to configure options.
+- Launch: Use mod menu or triggers as configured.
 
 ## Troubleshooting
 - Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.92 — 2026-12-20
+- Final sunset release: remove HTTP fetch permissions and scraper files, cancel scheduled daily checks, clear legacy Redis cache, and deliver one-time retirement notice.
+
 0.0.91 — 2026-12-17
 - Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.
 
 0.0.87 — 2026-11-09
 - Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.
-
-0.0.86 — 2026-11-02
-- Feature: Replaced monolithic 3-column inventory table with action-first tiered Modmail layout that features pending updates at the top and reduces message height by >70%.
-- Feature: Added high-visibility callout box directly below pending updates guiding moderators to mark apps as updated via Subreddit Menu (...) > App Update Checker > Sync All Apps as Updated.
-- Feature: Universal direct portal links for all apps (both public and unlisted) to https://developers.reddit.com/apps/.
-- Feature: Separated up-to-date applications into distinct, tidy summaries for Public Directory Apps and Unlisted Apps.
-- Testing: Added comprehensive Vitest unit test suite covering delta rendering, universal links, and baseline synchronization guidance.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/app-update-checker/TERMS.md)

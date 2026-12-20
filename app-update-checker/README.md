@@ -2,60 +2,52 @@
 
 # App Update Checker
 
-> **Track installed Reddit apps and get archivable Modmail alerts when updates are released.**
+> **Lifecycle Status: Sunset / Archived** — App Update Checker has been permanently retired. Please uninstall it from **Mod Tools > Installed Apps**.
 
-App Update Checker monitors the Devvit apps installed in your subreddit against a public Reddit App Directory version manifest and sends a Modmail alert when an author publishes a new release. Run manual scans, sync your installed baselines, or reset the version cache directly from the subreddit or post moderator menu.
+App Update Checker has been discontinued and archived. This final sunset release removes all external network permissions, cancels scheduled daily checks, clears cached subreddit tracking data from Redis, and notifies installed communities so moderators can cleanly uninstall the app.
 
 ---
 
 ## At a Glance
 
-- **Automatic App Discovery**: Detects installed Devvit apps from your subreddit's moderator bot list and any optional custom slugs configured in settings.
-- **Silent Daily Audits**: Runs an automated check daily at 12:00 UTC and sends Modmail only when a new update is available.
-- **Moderator Controls Menu**: Open **App Update Checker** from the subreddit header (`...`) or post menu to run a manual update check, lock in your current baselines, or reset the cached manifest.
-- **Configurable Modmail Delivery**: Sends formatted update summaries to your **Modmail Inbox** (archivable, recommended), **Mod Discussions**, or **Mod Notifications**.
-- **Unlisted Bot Visibility**: Optionally lists detected moderator bots that are not in the public directory as informational entries in manual reports.
+- **Permanently Retired**: Standalone development, maintenance, and version tracking have concluded.
+- **Zero External Network Access**: All HTTP fetch permissions and external manifest lookups have been removed.
+- **Automatic Cleanup on Upgrade**: Cancels any active daily scheduler jobs and clears legacy Redis cache entries automatically.
+- **Clean Moderator Handoff**: Delivers a one-time archivable Modmail Inbox notice and provides a subreddit menu cleanup option prior to uninstalling.
 
 ---
 
 ## How It Works
 
-### 1. Discover Installed Apps
+### 1. Cancel Scheduled Jobs
 
-- Scans your subreddit's moderator list for Devvit app accounts and merges any extra slugs listed in **Extra App Slugs to Track**.
+- On upgrade (or if a legacy job runs), the app cancels any remaining `daily_app_update_check` scheduler jobs registered for the subreddit.
 
-### 2. Establish Your Baseline
+### 2. Clear Stored Cache
 
-- Update your apps in **Mod Tools > Installed Apps**, then open **App Update Checker** and choose **Sync All Apps as Updated** to record your current installed versions.
+- Deletes legacy `tracked_devvit_apps` and `latest_versions_cache` entries from Reddit-provided Redis storage.
 
-### 3. Check for Updates
+### 3. Deliver One-Time Retirement Notice
 
-- Runs automatically once per day at 12:00 UTC (or immediately on demand) by comparing your tracked apps against the public version manifest.
+- Sends a single archivable Modmail Inbox message letting moderators know the app is retired and how to uninstall it.
 
-### 4. Deliver Modmail Alerts
+### 4. Uninstall via Mod Tools
 
-- Sends a Modmail summary only when a newer version is published (or immediately after a manual scan), and records notified versions so the same release is not re-alerted.
-
----
-
-## Quick Setup
-
-1. Add **App Update Checker** to your subreddit from the Reddit App Directory.
-2. Open **Mod Tools > Installed Apps** and update any outdated apps.
-3. Open the subreddit menu (`...`), select **App Update Checker**, and run **Sync All Apps as Updated** to lock in your starting baseline.
-4. Optional: Open **Mod Tools > Installed Apps > App Update Checker** to toggle daily checks, include unlisted bots in manual reports, add extra app slugs, or choose your Modmail delivery destination.
+- Moderators can optionally trigger cleanup via **Subreddit Menu (...) > App Update Checker (Retired)** and then uninstall the app from **Mod Tools > Installed Apps > App Update Checker**.
 
 ---
 
-## Fetch Domains
+## Uninstall
 
-- `raw.githubusercontent.com` — Used exclusively for read-only HTTPS GET requests to fetch the public Reddit App Directory version manifest (`latest_versions.json`), cached locally for 1 hour. No subreddit data, user data, or credentials are sent externally.
+1. Open **Mod Tools > Installed Apps** in your subreddit.
+2. Select **App Update Checker**.
+3. Click **Uninstall**.
 
 ---
 
 ## Support
 
-Need help, found a bug, or have a feature request? Post in [r/grantdb](https://www.reddit.com/r/grantdb) with the app name (`app-update-checker`), what you expected, what happened, and any error details or screenshots.
+Need help or have questions about the retirement? Post in [r/grantdb](https://www.reddit.com/r/grantdb) with the app name (`app-update-checker`).
 
 ---
 

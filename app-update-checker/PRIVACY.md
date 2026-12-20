@@ -1,25 +1,17 @@
 # Privacy Policy - App Update Checker
 
-Last Updated: December 17, 2026
+Last Updated: December 20, 2026
+
+**Status: Retired / Sunset** — App Update Checker has been permanently discontinued.
 
 ## 1. Information Collected
-App Update Checker reads only the information required to track installed Devvit apps in your subreddit:
-- Your subreddit's moderator list (specifically to identify Devvit app/bot accounts) and subreddit ID/name.
-- App slugs and optional version baselines configured in **Mod Tools > Installed Apps > App Update Checker**.
-
-App Update Checker does not read or store posts, comments, private messages, or regular user activity.
+As of the final retirement release (`v0.0.92`), App Update Checker does not collect, monitor, or store subreddit app inventories, posts, comments, or user activity. On upgrade, it reads the subreddit name once solely to deliver a one-time retirement notice to Modmail Inbox and checks moderator status if a moderator opens the retirement menu dialog.
 
 ## 2. External Requests (HTTP Fetch)
-App Update Checker makes read-only HTTPS GET requests to `raw.githubusercontent.com` to fetch a public JSON manifest of Reddit App Directory versions (`latest_versions.json`). No subreddit names, user data, moderator lists, or credentials are sent in any external request.
+App Update Checker makes **zero external HTTP requests**. All external network permissions have been removed.
 
-## 3. Storage & Security
-Tracked app slugs, baseline versions, notification state, and a 1-hour cache of the public version manifest are stored exclusively inside Reddit-provided Redis storage for your subreddit. No data is exported, shared, or sold to third parties.
+## 3. Storage & Deletion
+On upgrade or via the **App Update Checker (Retired)** subreddit menu, the app automatically cancels all scheduled jobs and deletes legacy cached keys (`tracked_devvit_apps` and `latest_versions_cache`) from Reddit-provided Redis storage. A single timestamp sentinel (`retirement_notice_sent_v1`) prevents duplicate retirement notices and is deleted automatically when you uninstall the app via **Mod Tools > Installed Apps**.
 
-## 4. Data Retention & Deletion
-Cached version manifest data expires automatically after 1 hour. Moderators can clear all tracked app and cache entries at any time using **Reset App Cache** in the **App Update Checker** menu, or by uninstalling the app.
-
-## 5. Updates to Policy
-This policy may be updated periodically to reflect application enhancements.
-
-## 6. Contact
+## 4. Contact
 For privacy questions or support, post in r/grantdb.

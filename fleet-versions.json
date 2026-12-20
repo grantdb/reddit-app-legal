@@ -66,7 +66,7 @@
   },
   "gate-defender": {
     "name": "Gate Defender",
-    "version": "0.0.111",
+    "version": "0.0.112",
     "visibility": "unlisted"
   },
   "ai-checker": {
@@ -161,7 +161,7 @@
   },
   "chevron-lock": {
     "name": "Chevron Lock",
-    "version": "0.0.23",
+    "version": "0.0.24",
     "visibility": "unlisted"
   },
   "reference-reply-bot": {
@@ -216,7 +216,7 @@
   },
   "mod360pro": {
     "name": "Mod360 Pro",
-    "version": "0.0.81",
+    "version": "0.0.82",
     "visibility": "public"
   },
   "automod-easy": {

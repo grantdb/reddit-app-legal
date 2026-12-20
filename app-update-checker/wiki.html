@@ -2,7 +2,7 @@
 <h1>App Update Checker</h1>
 
 <p>Category: Utility<br>
-Version: v0.0.91<br>
+Version: v0.0.92<br>
 Visibility: Unlisted<br>
 Summary: Automated version tracking and release notification engine for Reddit Devvit apps. Daily silent audits and modmail alerts.</p>
 
@@ -13,7 +13,6 @@ Summary: Automated version tracking and release notification engine for Reddit D
 <ul>
 <li>reddit: Reddit API access (moderation actions, post/comment fetching, modmail)</li>
 <li>redis: Redis key-value storage (state tracking, caching, strike memory)</li>
-<li>http: External HTTP Fetch access [Domains: raw.githubusercontent.com]</li>
 </ul>
 
 <h2>Triggers and Activation</h2>
@@ -24,8 +23,7 @@ Summary: Automated version tracking and release notification engine for Reddit D
 </ul>
 <h3>Menu Actions</h3>
 <ul>
-<li>App Update Checker: Open moderator controls for update checks, baselines, and cache (Location: subreddit)</li>
-<li>App Update Checker: Open moderator controls for update checks, baselines, and cache (Location: post)</li>
+<li>App Update Checker (Retired): View retirement notice and clear remaining local data before uninstalling (Location: subreddit)</li>
 </ul>
 <h3>Custom Post Types and Entrypoints</h3>
 <p>Features interactive custom post UI or Block views rendered natively on Reddit. Entrypoint: src/main.ts</p>
@@ -33,10 +31,7 @@ Summary: Automated version tracking and release notification engine for Reddit D
 <h2>Settings Reference</h2>
 <p>Subreddit moderators configure the app in Mod Tools -&gt; App Settings.</p>
 <ul>
-<li>auto_check_enabled: Enable Daily Auto Check (boolean, default: true). Automatically checks for app updates daily at 12:00 UTC. Modmail is only sent when a new update is found.</li>
-<li>include_unlisted_bots: Include Unlisted / Custom Bots in Manual Reports (boolean, default: true). Include detected moderator bots that are not in the public Reddit App Directory in manual reports as informational entries.</li>
-<li>extra_slugs: Extra App Slugs to Track (paragraph, default: -). Optional. Comma or newline-separated app slugs to monitor (e.g. comment-mop, bot-bouncer, sticky-pro). Add a baseline with slug:version (e.g. domain-guard:0.0.38).</li>
-<li>modmail_destination: Modmail Delivery Destination (select, default: inbox). Choose where app update reports are delivered. "Modmail Inbox" allows reports to be archived to remove them from view once reviewed.</li>
+<li>action: Cleanup Action (select, default: [cleanup]). Cleanup Action</li>
 </ul>
 
 <h2>Automation Capabilities</h2>
@@ -44,7 +39,7 @@ Summary: Automated version tracking and release notification engine for Reddit D
 <li>Submits Automated Comments: No — Does not submit automated comments.</li>
 <li>Attaches Removal Notes: No — Does not attach removal notes.</li>
 <li>Approves Content: No — Does not approve content.</li>
-<li>Removes or Filters Content: Yes — Removes or filters non-compliant submissions.</li>
+<li>Removes or Filters Content: No — Does not remove or filter content.</li>
 <li>Dispatches Modmail Alerts: Yes — Sends notifications or summaries to modmail.</li>
 <li>Updates User or Post Flair: No — Does not update flair.</li>
 </ul>
@@ -53,15 +48,15 @@ Summary: Automated version tracking and release notification engine for Reddit D
 <p>This app utilizes Reddit Redis storage for state management, caching, and rate limiting.</p>
 <ul>
 <li>Key-Value Strings (deduplication & cooldown markers)</li>
-<li>Hashes (structured records & alias indices)</li>
 </ul>
 
 <h2>Setup and Usage</h2>
 <ul>
-<li>Add App Update Checker to your subreddit from the Reddit App Directory.</li>
-<li>Open Mod Tools > Installed Apps and update any outdated apps.</li>
-<li>Open the subreddit menu (`...`), select App Update Checker, and run Sync All Apps as Updated to lock in your starting baseline.</li>
-<li>Optional: Open Mod Tools > Installed Apps > App Update Checker to toggle daily checks, include unlisted bots in manual reports, add extra app slugs, or choose your Modmail delivery destination.</li>
+<li>Install: Add app via Reddit App Directory or Mod Tools.</li>
+<li>Open: Open Mod Tools -&gt; App Settings in your subreddit to configure options.</li>
+<li>Configure: Set active options and API keys as needed.</li>
+<li>Use: App runs automatically in background according to event triggers and settings.</li>
+<li>Review: Verify bot activity and comments directly on subreddit posts or in mod logs.</li>
 </ul>
 
 <h2>Troubleshooting</h2>
@@ -71,12 +66,12 @@ Summary: Automated version tracking and release notification engine for Reddit D
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.92 — 2026-12-20<br>
+Final sunset release: remove HTTP fetch permissions and scraper files, cancel scheduled daily checks, clear legacy Redis cache, and deliver one-time retirement notice.</p>
 <p>0.0.91 — 2026-12-17<br>
 Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.</p>
 <p>0.0.87 — 2026-11-09<br>
 Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.</p>
-<p>0.0.86 — 2026-11-02<br>
-Feature: Replaced monolithic 3-column inventory table with action-first tiered Modmail layout that features pending updates at the top and reduces message height by >70%.; Feature: Added high-visibility callout box directly below pending updates guiding moderators to mark apps as updated via Subreddit Menu (...) > App Update Checker > Sync All Apps as Updated.; Feature: Universal direct portal links for all apps (both public and unlisted) to https://developers.reddit.com/apps/.; Feature: Separated up-to-date applications into distinct, tidy summaries for Public Directory Apps and Unlisted Apps.; Testing: Added comprehensive Vitest unit test suite covering delta rendering, universal links, and baseline synchronization guidance.</p>
 
 <h2>Links</h2>
 <ul>

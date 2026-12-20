@@ -1,50 +1,43 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/app-update-checker">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
 <h1>App Update Checker</h1>
-<blockquote><p><strong>Track installed Reddit apps and get archivable Modmail alerts when updates are released.</strong></p></blockquote>
-<p>App Update Checker monitors the Devvit apps installed in your subreddit against a public Reddit App Directory version manifest and sends a Modmail alert when an author publishes a new release. Run manual scans, sync your installed baselines, or reset the version cache directly from the subreddit or post moderator menu.</p>
+<blockquote><p><strong>Lifecycle Status: Sunset / Archived</strong> — App Update Checker has been permanently retired. Please uninstall it from <strong>Mod Tools > Installed Apps</strong>.</p></blockquote>
+<p>App Update Checker has been discontinued and archived. This final sunset release removes all external network permissions, cancels scheduled daily checks, clears cached subreddit tracking data from Redis, and notifies installed communities so moderators can cleanly uninstall the app.</p>
 <hr>
 <h2>At a Glance</h2>
 <ul>
-<li><strong>Automatic App Discovery</strong>: Detects installed Devvit apps from your subreddit's moderator bot list and any optional custom slugs configured in settings.</li>
-<li><strong>Silent Daily Audits</strong>: Runs an automated check daily at 12:00 UTC and sends Modmail only when a new update is available.</li>
-<li><strong>Moderator Controls Menu</strong>: Open <strong>App Update Checker</strong> from the subreddit header (<code>...</code>) or post menu to run a manual update check, lock in your current baselines, or reset the cached manifest.</li>
-<li><strong>Configurable Modmail Delivery</strong>: Sends formatted update summaries to your <strong>Modmail Inbox</strong> (archivable, recommended), <strong>Mod Discussions</strong>, or <strong>Mod Notifications</strong>.</li>
-<li><strong>Unlisted Bot Visibility</strong>: Optionally lists detected moderator bots that are not in the public directory as informational entries in manual reports.</li>
+<li><strong>Permanently Retired</strong>: Standalone development, maintenance, and version tracking have concluded.</li>
+<li><strong>Zero External Network Access</strong>: All HTTP fetch permissions and external manifest lookups have been removed.</li>
+<li><strong>Automatic Cleanup on Upgrade</strong>: Cancels any active daily scheduler jobs and clears legacy Redis cache entries automatically.</li>
+<li><strong>Clean Moderator Handoff</strong>: Delivers a one-time archivable Modmail Inbox notice and provides a subreddit menu cleanup option prior to uninstalling.</li>
 </ul>
 <hr>
 <h2>How It Works</h2>
-<h3>1. Discover Installed Apps</h3>
+<h3>1. Cancel Scheduled Jobs</h3>
 <ul>
-<li>Scans your subreddit's moderator list for Devvit app accounts and merges any extra slugs listed in <strong>Extra App Slugs to Track</strong>.</li>
+<li>On upgrade (or if a legacy job runs), the app cancels any remaining <code>daily_app_update_check</code> scheduler jobs registered for the subreddit.</li>
 </ul>
-<h3>2. Establish Your Baseline</h3>
+<h3>2. Clear Stored Cache</h3>
 <ul>
-<li>Update your apps in <strong>Mod Tools > Installed Apps</strong>, then open <strong>App Update Checker</strong> and choose <strong>Sync All Apps as Updated</strong> to record your current installed versions.</li>
+<li>Deletes legacy <code>tracked_devvit_apps</code> and <code>latest_versions_cache</code> entries from Reddit-provided Redis storage.</li>
 </ul>
-<h3>3. Check for Updates</h3>
+<h3>3. Deliver One-Time Retirement Notice</h3>
 <ul>
-<li>Runs automatically once per day at 12:00 UTC (or immediately on demand) by comparing your tracked apps against the public version manifest.</li>
+<li>Sends a single archivable Modmail Inbox message letting moderators know the app is retired and how to uninstall it.</li>
 </ul>
-<h3>4. Deliver Modmail Alerts</h3>
+<h3>4. Uninstall via Mod Tools</h3>
 <ul>
-<li>Sends a Modmail summary only when a newer version is published (or immediately after a manual scan), and records notified versions so the same release is not re-alerted.</li>
+<li>Moderators can optionally trigger cleanup via <strong>Subreddit Menu (...) > App Update Checker (Retired)</strong> and then uninstall the app from <strong>Mod Tools > Installed Apps > App Update Checker</strong>.</li>
 </ul>
 <hr>
-<h2>Quick Setup</h2>
+<h2>Uninstall</h2>
 <ol>
-<li>Add <strong>App Update Checker</strong> to your subreddit from the Reddit App Directory.</li>
-<li>Open <strong>Mod Tools > Installed Apps</strong> and update any outdated apps.</li>
-<li>Open the subreddit menu (<code>...</code>), select <strong>App Update Checker</strong>, and run <strong>Sync All Apps as Updated</strong> to lock in your starting baseline.</li>
-<li>Optional: Open <strong>Mod Tools > Installed Apps > App Update Checker</strong> to toggle daily checks, include unlisted bots in manual reports, add extra app slugs, or choose your Modmail delivery destination.</li>
+<li>Open <strong>Mod Tools > Installed Apps</strong> in your subreddit.</li>
+<li>Select <strong>App Update Checker</strong>.</li>
+<li>Click <strong>Uninstall</strong>.</li>
 </ol>
 <hr>
-<h2>Fetch Domains</h2>
-<ul>
-<li><code>raw.githubusercontent.com</code> — Used exclusively for read-only HTTPS GET requests to fetch the public Reddit App Directory version manifest (<code>latest_versions.json</code>), cached locally for 1 hour. No subreddit data, user data, or credentials are sent externally.</li>
-</ul>
-<hr>
 <h2>Support</h2>
-<p>Need help, found a bug, or have a feature request? Post in <a href="https://www.reddit.com/r/grantdb">r/grantdb</a> with the app name (<code>app-update-checker</code>), what you expected, what happened, and any error details or screenshots.</p>
+<p>Need help or have questions about the retirement? Post in <a href="https://www.reddit.com/r/grantdb">r/grantdb</a> with the app name (<code>app-update-checker</code>).</p>
 <hr>
 <h2>Documentation</h2>
 <ul>
