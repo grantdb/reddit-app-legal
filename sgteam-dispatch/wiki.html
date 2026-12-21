@@ -2,7 +2,7 @@
 <h1>SG Team Dispatch</h1>
 
 <p>Category: Interactive<br>
-Version: v0.0.13<br>
+Version: v0.0.14<br>
 Visibility: Unlisted<br>
 Summary: Replayable Stargate SG-1 inspired tactical mission command game.</p>
 
@@ -52,12 +52,12 @@ Summary: Replayable Stargate SG-1 inspired tactical mission command game.</p>
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.14 — 2026-12-21<br>
+Restrict custom post creation strictly to /internal/menu/post-create with fail-closed moderator check and add Cache-Control: no-store headers.</p>
 <p>0.0.13 — 2026-12-16<br>
 Implemented direct platform exit fallback dispatch (exitExpandedModeDirect), header, outcome, and leaderboard exit buttons, and browser back popstate coordinator to ensure pressing browser back returns cleanly to feed from expanded game and leaderboard screens; verified and passed live user playtest on r/word_guard_dev.</p>
 <p>0.0.12 — 2026-12-16<br>
 Implemented direct platform exit fallback dispatch (exitExpandedModeDirect), header, outcome, and leaderboard exit buttons, and browser back popstate coordinator to ensure pressing browser back returns cleanly to feed from expanded game and leaderboard screens; verified and passed live user playtest on r/word_guard_dev.</p>
-<p>0.0.11 — 2026-12-14<br>
-Audit fixes: enforce terminal-state & idempotency checks on /api/complete-mission, replace wildcard postMessage('*') with official exitExpandedMode, eliminate unsanitized innerHTML in leaderboard, isolate anonymous runs from leaderboard writes, add subreddit fallback on post-create, fix Expanded Mode scroll CSS, batch leaderboard Redis lookups with Promise.all, target node22+treeShaking, fix role SVGs, and upgrade README to 3-Tier standard.</p>
 
 <h2>Links</h2>
 <ul>

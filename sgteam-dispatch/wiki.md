@@ -3,7 +3,7 @@
 # SG Team Dispatch
 
 Category: Interactive  
-Version: v0.0.13  
+Version: v0.0.14  
 Visibility: Unlisted  
 Summary: Replayable Stargate SG-1 inspired tactical mission command game.
 
@@ -55,14 +55,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.14 — 2026-12-21
+- Restrict custom post creation strictly to /internal/menu/post-create with fail-closed moderator check and add Cache-Control: no-store headers.
+
 0.0.13 — 2026-12-16
 - Implemented direct platform exit fallback dispatch (exitExpandedModeDirect), header, outcome, and leaderboard exit buttons, and browser back popstate coordinator to ensure pressing browser back returns cleanly to feed from expanded game and leaderboard screens; verified and passed live user playtest on r/word_guard_dev.
 
 0.0.12 — 2026-12-16
 - Implemented direct platform exit fallback dispatch (exitExpandedModeDirect), header, outcome, and leaderboard exit buttons, and browser back popstate coordinator to ensure pressing browser back returns cleanly to feed from expanded game and leaderboard screens; verified and passed live user playtest on r/word_guard_dev.
-
-0.0.11 — 2026-12-14
-- Audit fixes: enforce terminal-state & idempotency checks on /api/complete-mission, replace wildcard postMessage('*') with official exitExpandedMode, eliminate unsanitized innerHTML in leaderboard, isolate anonymous runs from leaderboard writes, add subreddit fallback on post-create, fix Expanded Mode scroll CSS, batch leaderboard Redis lookups with Promise.all, target node22+treeShaking, fix role SVGs, and upgrade README to 3-Tier standard.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/sgteam-dispatch/TERMS.md)
