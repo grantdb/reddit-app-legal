@@ -1,16 +1,16 @@
 {
   "slug": "linux-quest",
   "title": "Linux Quest",
-  "version": "0.0.139",
+  "version": "0.0.140",
   "date": "2026-12-21",
   "category": "Community",
   "description": "Industrial OS simulator. Refactored architecture for direct webview rendering. Hardened state machine.",
   "visibility": "Public",
-  "notes": "- Add Cache-Control: no-store, no-cache, must-revalidate and Pragma: no-cache headers to writeJSON responses for Android/tablet WebView freshness, and migrate leaderboard.test.ts from node:test to Vitest.",
-  "postTitle": "[App Update] Linux Quest v0.0.139 Released",
-  "postBody": "# Linux Quest v0.0.139 is Now Available\n\n> **Industrial OS simulator. Refactored architecture for direct webview rendering. Hardened state machine.**\n\n---\n\n### What's New in v0.0.139\n- Add Cache-Control: no-store, no-cache, must-revalidate and Pragma: no-cache headers to writeJSON responses for Android/tablet WebView freshness, and migrate leaderboard.test.ts from node:test to Vitest.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Community\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/linux-quest)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/linux-quest)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Linux Quest** and click **Update** (or verify it displays `v0.0.139`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
+  "notes": "- Require authenticated Reddit username (401 on anonymous score submit) and scrub raw u/username from routine console logs.",
+  "postTitle": "[App Update] Linux Quest v0.0.140 Released",
+  "postBody": "# Linux Quest v0.0.140 is Now Available\n\n> **Industrial OS simulator. Refactored architecture for direct webview rendering. Hardened state machine.**\n\n---\n\n### What's New in v0.0.140\n- Require authenticated Reddit username (401 on anonymous score submit) and scrub raw u/username from routine console logs.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Community\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/linux-quest)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/linux-quest)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Linux Quest** and click **Update** (or verify it displays `v0.0.140`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
   "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/linux-quest",
   "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/linux-quest-flowchart.png",
   "directoryUrl": "https://developers.reddit.com/apps/linux-quest",
-  "generatedAt": "2026-12-21T01:16:14.145Z"
+  "generatedAt": "2026-12-21T05:01:27.186Z"
 }

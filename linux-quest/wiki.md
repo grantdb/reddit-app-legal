@@ -3,7 +3,7 @@
 # Linux Quest
 
 Category: Community  
-Version: v0.0.139  
+Version: v0.0.140  
 Visibility: Public  
 Summary: Industrial OS simulator. Refactored architecture for direct webview rendering. Hardened state machine.
 
@@ -54,14 +54,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.140 — 2026-12-21
+- Require authenticated Reddit username (401 on anonymous score submit) and scrub raw u/username from routine console logs.
+
 0.0.139 — 2026-12-21
 - Add Cache-Control: no-store, no-cache, must-revalidate and Pragma: no-cache headers to writeJSON responses for Android/tablet WebView freshness, and migrate leaderboard.test.ts from node:test to Vitest.
 
 0.0.138 — 2026-12-17
 - Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.
-
-0.0.137 — 2026-12-14
-- Address Devvit review findings: remove wildcard postMessage('*') from ErrorBoundary.handleReset in webviews/src/App.tsx, replace nested overflowY:auto scroll container in webviews/src/components/PartitionCheck.tsx with minHeight:140px (12px font), and rebuild webroot.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/linux-quest/TERMS.md)
