@@ -3,7 +3,7 @@
 # Reference Reply Bot
 
 Category: Support  
-Version: v0.0.36  
+Version: v0.0.37  
 Visibility: Unlisted  
 Summary: Post-only support intake and reference bot for r/grantdb.
 
@@ -65,14 +65,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.37 — 2026-12-21
+- Scrub raw u/authorName interpolation from routine console logs (Zero-PII compliance).
+
 0.0.36 — 2026-12-16
 - No pending release queued
 
 0.0.35 — 2026-11-13
 - Remove Flowchart from User Guide link, remove unicode emojis from modHubForm, add server-side moderator & duplicate-reply guards
-
-0.0.34 — 2026-11-13
-- No pending release queued
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/reference-reply-bot/TERMS.md)
