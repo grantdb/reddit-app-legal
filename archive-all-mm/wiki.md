@@ -3,7 +3,7 @@
 # Archive All MM
 
 Category: Modmail  
-Version: v0.0.78  
+Version: v0.0.79  
 Visibility: Public  
 Summary: Modmail archival utility. High-volume message indexing and backup.
 
@@ -52,14 +52,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.79 — 2026-12-21
+- Expand TERMS.md and PRIVACY.md from stubs to full branded GrantDB legal docs and sync with reddit-app-legal.
+
 0.0.78 — 2026-12-17
 - Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.
 
 0.0.77 — 2026-11-16
 - Narrow circuit breaker to restricted threads, clean lock on runJob error, show live progress in check_status, and align README
-
-0.0.76 — 2026-11-09
-- Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/archive-all-mm/TERMS.md)
