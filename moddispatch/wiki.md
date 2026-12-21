@@ -3,7 +3,7 @@
 # Mod Dispatch
 
 Category: Moderation  
-Version: v0.0.10  
+Version: v0.0.11  
 Visibility: Unlisted  
 Summary: Mod Dispatch adds shared ownership, live coordination, suggestions, and handoffs to the Reddit mod queue.
 
@@ -60,14 +60,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.11 — 2026-12-21
+- Lower MAX_PAYLOAD_BYTES ceiling from 512 KB to 256 KB to match fleet standard.
+
 0.0.10 — 2026-12-21
 - Remove remaining @devvit/public-api type import from tests/mockRedis.ts (use local @devvit/web/server RedisClient type).
 
 0.0.9 — 2026-12-16
 - Standard fleet synchronization and maintenance.
-
-0.0.6 — 2026-11-16
-- Replace unsupported Redis Set/List calls with Sorted Sets, add scheduler crons, fix ModAction IDs, filter queue leaks, add Slack alerts, and align README
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/moddispatch/TERMS.md)
