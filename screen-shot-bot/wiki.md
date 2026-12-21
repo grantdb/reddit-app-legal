@@ -3,7 +3,7 @@
 # Screen-Shot Bot
 
 Category: Rendering  
-Version: v1.0.87  
+Version: v1.0.88  
 Visibility: Public  
 Summary: Automated screen-capture and visual logging utility.
 
@@ -60,14 +60,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+1.0.88 — 2026-12-21
+- Remove Gemini API key length metadata from routine console log output.
+
 1.0.87 — 2026-12-17
 - Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.
 
 1.0.86 — 2026-11-18
 - Migrate Gemini Vision candidate models to gemini-3.5-flash-lite / gemini-3.6-flash and avoid 429 bursting
-
-1.0.85 — 2026-11-11
-- Devvit SDK v0.15.2 baseline and minor/patch dependency maintenance update.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/screen-shot-bot/TERMS.md)
