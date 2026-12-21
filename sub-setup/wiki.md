@@ -3,7 +3,7 @@
 # Sub Setup
 
 Category: Moderation  
-Version: v0.0.22  
+Version: v0.0.23  
 Visibility: Unlisted  
 Summary: Comprehensive subreddit setup guide and configuration auditor.
 
@@ -51,13 +51,13 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.23 — 2026-12-21
+- Add Cache-Control: no-store, no-cache, must-revalidate and Pragma: no-cache headers to writeJSON().
+
 0.0.22 — 2026-12-16
 - Adopted full-width sleek slider navigation tab bar with active tab auto-scroll-into-view; eliminated circular flanking arrows (nav-scroll-btn) and floating vertical page scroll controls (ScrollSidebar); implemented fleet standard browser history coordinator (pushState and popstate) with direct platform modal exit dispatch (exitExpandedModeDirect) to prevent accidental webview closure and placeholder flashing inside expanded modal; eliminated 250ms polling loop that caused premature inline lock; verified and passed live user playtest on r/word_guard_dev.
 
 0.0.21 — 2026-12-16
-- Adopted full-width sleek slider navigation tab bar with active tab auto-scroll-into-view; eliminated circular flanking arrows (nav-scroll-btn) and floating vertical page scroll controls (ScrollSidebar); implemented fleet standard browser history coordinator (pushState and popstate) with direct platform modal exit dispatch (exitExpandedModeDirect) to prevent accidental webview closure and placeholder flashing inside expanded modal; eliminated 250ms polling loop that caused premature inline lock; verified and passed live user playtest on r/word_guard_dev.
-
-0.0.20 — 2026-12-16
 - Adopted full-width sleek slider navigation tab bar with active tab auto-scroll-into-view; eliminated circular flanking arrows (nav-scroll-btn) and floating vertical page scroll controls (ScrollSidebar); implemented fleet standard browser history coordinator (pushState and popstate) with direct platform modal exit dispatch (exitExpandedModeDirect) to prevent accidental webview closure and placeholder flashing inside expanded modal; eliminated 250ms polling loop that caused premature inline lock; verified and passed live user playtest on r/word_guard_dev.
 
 ## Links
