@@ -44,7 +44,7 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Key-Value Strings (deduplication & cooldown markers)
 - Hashes (structured records & alias indices)
 - Sorted Sets (time-series audit logs)
-- Key patterns: node:http, gimmecode_guard:dashboard_post_id, gimmecode_guard:creation_lock
+- Key patterns: node:http, gimmecode_guard:dashboard_post_id, gimmecode_guard:creation_lock, node:fs, node:path
 
 ## Setup and Usage
 - Add GimmeCode Guard to your subreddit from the Reddit App Directory.

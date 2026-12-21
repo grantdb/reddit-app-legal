@@ -42,7 +42,7 @@ Subreddit moderators configure the app in Mod Tools -> App Settings.
 This app utilizes Reddit Redis storage for state management, caching, and rate limiting.
 
 - Key-Value Strings (deduplication & cooldown markers)
-- Key patterns: node:http
+- Key patterns: node:http, ub:lock:snapshot:t5_test:tf7
 
 ## Setup and Usage
 - Add User Board to your subreddit from the Reddit App Directory.
