@@ -2,7 +2,7 @@
 <h1>Linux Quest</h1>
 
 <p>Category: Community<br>
-Version: v0.0.138<br>
+Version: v0.0.139<br>
 Visibility: Public<br>
 Summary: Industrial OS simulator. Refactored architecture for direct webview rendering. Hardened state machine.</p>
 
@@ -38,7 +38,7 @@ Summary: Industrial OS simulator. Refactored architecture for direct webview ren
 <ul>
 <li>Key-Value Strings (deduplication & cooldown markers)</li>
 <li>Sorted Sets (time-series audit logs)</li>
-<li>Key patterns: node:test, leaderboard:t3_1, node:http</li>
+<li>Key patterns: leaderboard:t3_1, node:http</li>
 </ul>
 
 <h2>Setup and Usage</h2>
@@ -55,12 +55,12 @@ Summary: Industrial OS simulator. Refactored architecture for direct webview ren
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.139 — 2026-12-21<br>
+Add Cache-Control: no-store, no-cache, must-revalidate and Pragma: no-cache headers to writeJSON responses for Android/tablet WebView freshness, and migrate leaderboard.test.ts from node:test to Vitest.</p>
 <p>0.0.138 — 2026-12-17<br>
 Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.</p>
 <p>0.0.137 — 2026-12-14<br>
 Address Devvit review findings: remove wildcard postMessage('*') from ErrorBoundary.handleReset in webviews/src/App.tsx, replace nested overflowY:auto scroll container in webviews/src/components/PartitionCheck.tsx with minHeight:140px (12px font), and rebuild webroot.</p>
-<p>0.0.136 — 2026-12-13<br>
-Remove external Google Fonts links from webviews HTML templates and rebuild webroot for Zero External Webview Assets compliance.</p>
 
 <h2>Links</h2>
 <ul>
