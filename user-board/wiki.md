@@ -3,7 +3,7 @@
 # User Board
 
 Category: Utility  
-Version: v0.0.56  
+Version: v0.0.57  
 Visibility: Public  
 Summary: Interactive subreddit contributor leaderboard and gamification dashboard.
 
@@ -54,14 +54,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.57 — 2026-12-21
+- Enforce strict timeframeDays allowlist (7, 30, 90), atomic Redis SET NX snapshot lock, and <= 256 KB request body cap.
+
 0.0.56 — 2026-12-21
 - Add Cache-Control: no-store, no-cache, must-revalidate and Pragma: no-cache headers to /api/* Hono middleware and writeJSON responses for Android/tablet WebView freshness.
 
 0.0.55 — 2026-12-17
 - Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.
-
-0.0.54 — 2026-12-14
-- Address Devvit review finding: remove wildcard postMessage('*') exitExpandedModeDirect() fallback and popstate listener from webviews/leaderboard.html (rely solely on official exitExpandedMode from @devvit/web/client) and rebuild webroot.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/user-board/TERMS.md)
