@@ -3,7 +3,7 @@
 # QueueClue
 
 Category: Utility  
-Version: v0.0.28  
+Version: v0.0.29  
 Visibility: Public  
 Summary: Find the available source and reason behind a queue item.
 
@@ -62,14 +62,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.29 — 2026-12-21
+- Parallelize post/comment menu lookup waves with Promise.all to cut tablet/mobile menu-to-modal latency, bound moderation log scans with listing.get(scanLimit), and add privacy-safe menu_invoked/early_exit/durationMs telemetry.
+
 0.0.28 — 2026-12-17
 - Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.
 
 0.0.27 — 2026-12-10
 - Restore strictly read-only modal (remove Quick Add User Mod Note / addModNote write action) and document v0.0.26 read-only features & settings in README for Devvit App Review
-
-0.0.26 — 2026-12-09
-- Phases 1-3: display 5 most recent user mod notes (text/label/mod/time), on-demand author previous posts & comments in subreddit (with removed/live status & toggle), parallelized fetchAuthorContext, configurable mod log scan depth (50/100), plain-English Review Summary label, and optional Quick Add User Mod Note in modal
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/queueclue/TERMS.md)
