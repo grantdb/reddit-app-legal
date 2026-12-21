@@ -1,16 +1,16 @@
 {
   "slug": "sub-signals",
   "title": "Sub Signals",
-  "version": "0.0.7",
-  "date": "2026-12-19",
+  "version": "0.0.8",
+  "date": "2026-12-21",
   "category": "Moderation",
   "description": "Strictly read-only moderator analytics dashboard tracking live moderation activity, queue health, content trends, and contributor insights.",
   "visibility": "Public",
-  "notes": "- Replace eager 1,000-item .all() pagination in hourly content/mod snapshots with lazy for-await iteration and 25-item consecutive-seen early-exit in mod-snapshot to cut hourly runtime from ~10-15s to ~1-2s.",
-  "postTitle": "[App Update] Sub Signals v0.0.7 Released",
-  "postBody": "# Sub Signals v0.0.7 is Now Available\n\n> **Strictly read-only moderator analytics dashboard tracking live moderation activity, queue health, content trends, and contributor insights.**\n\n---\n\n### What's New in v0.0.7\n- Replace eager 1,000-item .all() pagination in hourly content/mod snapshots with lazy for-await iteration and 25-item consecutive-seen early-exit in mod-snapshot to cut hourly runtime from ~10-15s to ~1-2s.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/sub-signals)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/sub-signals)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Sub Signals** and click **Update** (or verify it displays `v0.0.7`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
+  "notes": "- Add Cache-Control: no-store, no-cache, must-revalidate and Pragma: no-cache headers to /api/* Hono middleware for Android/tablet WebView freshness.",
+  "postTitle": "[App Update] Sub Signals v0.0.8 Released",
+  "postBody": "# Sub Signals v0.0.8 is Now Available\n\n> **Strictly read-only moderator analytics dashboard tracking live moderation activity, queue health, content trends, and contributor insights.**\n\n---\n\n### What's New in v0.0.8\n- Add Cache-Control: no-store, no-cache, must-revalidate and Pragma: no-cache headers to /api/* Hono middleware for Android/tablet WebView freshness.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/sub-signals)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/sub-signals)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Sub Signals** and click **Update** (or verify it displays `v0.0.8`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
   "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/sub-signals",
   "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/sub-signals-flowchart.png",
   "directoryUrl": "https://developers.reddit.com/apps/sub-signals",
-  "generatedAt": "2026-12-19T12:05:23.961Z"
+  "generatedAt": "2026-12-21T01:22:34.201Z"
 }
