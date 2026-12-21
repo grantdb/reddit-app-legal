@@ -3,7 +3,7 @@
 # Ultimate WWE Hub
 
 Category: Interactive  
-Version: v0.0.67  
+Version: v0.0.68  
 Visibility: Unlisted  
 Summary: Interactive WWE live event mega-thread engine with match cards, pick 'em prediction game, and dual leaderboards.
 
@@ -59,14 +59,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.68 — 2026-12-21
+- Escape dynamic contender, belt, superstar, and schedule strings via escapeHtmlInline() before innerHTML rendering.
+
 0.0.67 — 2026-12-16
 - Move active LIVE match/segment tab first in Expanded & Inline views, auto-select live match on load, suppress duplicate realtime self-echo chant bursts, stop background tab/chat refreshes from scrolling page to top, add [ END SHOW & RECAP ] button in Moderator Controls, expand roster to 101 contenders and 18 WWE championships, and unify all datalist/select pickers into one compact searchable picker.
 
 0.0.66 — 2026-12-15
 - Move the active LIVE match/segment tab first, auto-select live match on load, suppress duplicate realtime self-echo chant bursts, stop background tab/chat refreshes from scrolling the page to top, add [ END SHOW & RECAP ] button in Moderator Controls, expand roster to 101 contenders and 18 WWE championships, and replace all native datalist/select pickers with one unified compact searchable picker.
-
-0.0.65 — 2026-12-14
-- Zero Wildcard postMessage('*') compliance: remove exitExpandedModeDirect() fallback from src/client/main.ts and migrate src/client/realtime.ts from raw postMessage('*') to official connectRealtime from @devvit/web/client.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/ultimate-wwe/TERMS.md)
