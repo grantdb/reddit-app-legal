@@ -3,7 +3,7 @@
 # Mod360 Pro
 
 Category: Moderation  
-Version: v0.0.83  
+Version: v0.0.84  
 Visibility: Public  
 Summary: Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.
 
@@ -71,14 +71,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.84 — 2026-12-21
+- Bound domain-recheck fallback post.comments scan to 50 comments via .get(50).
+
 0.0.83 — 2026-12-21
 - Remove deprecated @devvit/public-api dependency, retire legacy src/main.ts stub, migrate safe-actions.ts and packages/guard-engine types to @devvit/web/server, and add Cache-Control: no-store headers to writeJSON API responses for Android/tablet WebView freshness.
 
 0.0.82 — 2026-12-19
 - Migrate README.md to the 3-tier native Markdown readme-standard (clean ## How It Works numbered steps, zero post-tagline blockquotes, ## Support -> ## Documentation -> ## Legal).
-
-0.0.81 — 2026-12-19
-- Devvit SDK 0.15.8 upgrade + full standalone fleet parity (domain-guard, suspended-remove, sticky-pro, queue attribution, quiet Zero-PII logs) + comprehensive Control Center UI/UX overhaul: 6-tab layout with dedicated Live Review & lean Overview, C3 diagonal caution-stripe Live Mode switch, compact 2-row header with Panic Pause on Row 1 and locked 360 brand badge, flanked left/right nav scroll arrows with active-tab auto-scroll, inline header search + Full Guide modal with soft amber term highlighting & hidden keyword fallback, auto-saving dormant Add-Ons with Live Review guidance, contextual per-section Safety Packs, Manual Restore Points & backup timing visibility, YAML Analyzer placement, compact Modmail backup option, caution-amber flat ADV sub-tabs, and complete removal of Copy & Resubmit and Wiki Sync. Verified clean on r/mod360pro_dev playtest (0 log errors).
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/mod360pro/TERMS.md)

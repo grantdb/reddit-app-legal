@@ -1,16 +1,16 @@
 {
   "slug": "mod360pro",
   "title": "Mod360 Pro",
-  "version": "0.0.83",
+  "version": "0.0.84",
   "date": "2026-12-21",
   "category": "Moderation",
   "description": "Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.",
   "visibility": "Public",
-  "notes": "- Remove deprecated @devvit/public-api dependency, retire legacy src/main.ts stub, migrate safe-actions.ts and packages/guard-engine types to @devvit/web/server, and add Cache-Control: no-store headers to writeJSON API responses for Android/tablet WebView freshness.",
-  "postTitle": "[App Update] Mod360 Pro v0.0.83 Released",
-  "postBody": "# Mod360 Pro v0.0.83 is Now Available\n\n> **Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.**\n\n---\n\n### What's New in v0.0.83\n- Remove deprecated @devvit/public-api dependency, retire legacy src/main.ts stub, migrate safe-actions.ts and packages/guard-engine types to @devvit/web/server, and add Cache-Control: no-store headers to writeJSON API responses for Android/tablet WebView freshness.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/mod360pro)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/mod360pro)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Mod360 Pro** and click **Update** (or verify it displays `v0.0.83`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
+  "notes": "- Bound domain-recheck fallback post.comments scan to 50 comments via .get(50).",
+  "postTitle": "[App Update] Mod360 Pro v0.0.84 Released",
+  "postBody": "# Mod360 Pro v0.0.84 is Now Available\n\n> **Unified 360-degree moderation engine and waterfall pipeline consolidating 14+ moderation tools.**\n\n---\n\n### What's New in v0.0.84\n- Bound domain-recheck fallback post.comments scan to 50 comments via .get(50).\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Moderation\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/mod360pro)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/mod360pro)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Mod360 Pro** and click **Update** (or verify it displays `v0.0.84`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
   "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/mod360pro",
   "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/mod360pro-flowchart.png",
   "directoryUrl": "https://developers.reddit.com/apps/mod360pro",
-  "generatedAt": "2026-12-21T01:18:53.988Z"
+  "generatedAt": "2026-12-21T05:16:04.024Z"
 }
