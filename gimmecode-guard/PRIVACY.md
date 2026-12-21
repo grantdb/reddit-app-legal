@@ -40,7 +40,7 @@ GimmeCode Guard provides comprehensive, automated and on-demand deletion mechani
    - If a Reddit user account is deleted or ceases to exist (`[deleted]`), GimmeCode Guard purges all stored account-linked cumulative scores, strike records, action cooldowns, and all copied comment snippets associated with that author ID across the subreddit database.
 
 3. **On-Demand Moderator Database Wipe**:
-   - Subreddit moderators have direct administrative control to purge the entire database at any time. Selecting **Reset User Database** from the GimmeCode Guard moderator menu permanently deletes all cumulative user scores, strikes, and logged comment records for the subreddit.
+   - Subreddit moderators have direct administrative control to purge the entire database at any time. Selecting **Wipe Database** in the **Database Maintenance** tab of the GimmeCode Guard dashboard permanently deletes all cumulative user scores, strikes, and logged comment records for the subreddit.
 
 ## Third-Party Data Sharing & External Communications
 

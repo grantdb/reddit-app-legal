@@ -21,6 +21,8 @@ Mod Dispatch adds shared ownership, live coordination, suggestions, and handoffs
 ## Triggers and Activation
 ### Menu Actions
 - ModAction: Delivered by Reddit event router to endpoint /internal/on-mod-action.
+- PostDelete: Delivered by Reddit event router to endpoint /internal/on-post-delete.
+- CommentDelete: Delivered by Reddit event router to endpoint /internal/on-comment-delete.
 - AppInstall: Delivered by Reddit event router to endpoint /internal/on-app-install.
 - AppUpgrade: Delivered by Reddit event router to endpoint /internal/on-app-install.
 

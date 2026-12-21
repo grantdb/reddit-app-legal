@@ -22,6 +22,7 @@ Professional URL and domain moderation engine with singleton architecture and ha
 - PostCreate: Delivered by Reddit event router to endpoint /internal/trigger/post.
 - PostSubmit: Delivered by Reddit event router to endpoint /internal/trigger/post.
 - PostUpdate: Delivered by Reddit event router to endpoint /internal/trigger/post-update.
+- PostDelete: Delivered by Reddit event router to endpoint /internal/trigger/post-delete.
 - CommentCreate: Delivered by Reddit event router to endpoint /internal/trigger/comment.
 - CommentSubmit: Delivered by Reddit event router to endpoint /internal/trigger/comment.
 - ModAction: Delivered by Reddit event router to endpoint /internal/trigger/modaction.

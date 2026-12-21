@@ -19,7 +19,7 @@ Subreddit post-discovery & manual spotlight moderation engine for Reddit.
 
 ## Triggers and Activation
 ### Menu Actions
-- Not documented yet.
+- PostDelete: Delivered by Reddit event router to endpoint /internal/on-post-delete.
 
 ### Custom Post Types and Entrypoints
 - Features interactive custom post UI or Block views rendered natively on Reddit. (Entrypoint: src/main.ts)
