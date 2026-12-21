@@ -3,7 +3,7 @@
 # Sub Signals
 
 Category: Moderation  
-Version: v0.0.8  
+Version: v0.0.9  
 Visibility: Public  
 Summary: Strictly read-only moderator analytics dashboard tracking live moderation activity, queue health, content trends, and contributor insights.
 
@@ -59,14 +59,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.9 — 2026-12-21
+- Enforce <= 256 KB request body limit in /api/* Hono middleware.
+
 0.0.8 — 2026-12-21
 - Add Cache-Control: no-store, no-cache, must-revalidate and Pragma: no-cache headers to /api/* Hono middleware for Android/tablet WebView freshness.
 
 0.0.7 — 2026-12-19
 - Replace eager 1,000-item .all() pagination in hourly content/mod snapshots with lazy for-await iteration and 25-item consecutive-seen early-exit in mod-snapshot to cut hourly runtime from ~10-15s to ~1-2s.
-
-0.0.6 — 2026-12-16
-- Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/sub-signals/TERMS.md)

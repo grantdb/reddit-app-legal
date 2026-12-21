@@ -2,7 +2,7 @@
 <h1>Sub Signals</h1>
 
 <p>Category: Moderation<br>
-Version: v0.0.8<br>
+Version: v0.0.9<br>
 Visibility: Public<br>
 Summary: Strictly read-only moderator analytics dashboard tracking live moderation activity, queue health, content trends, and contributor insights.</p>
 
@@ -60,12 +60,12 @@ Summary: Strictly read-only moderator analytics dashboard tracking live moderati
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.9 — 2026-12-21<br>
+Enforce <= 256 KB request body limit in /api/* Hono middleware.</p>
 <p>0.0.8 — 2026-12-21<br>
 Add Cache-Control: no-store, no-cache, must-revalidate and Pragma: no-cache headers to /api/* Hono middleware for Android/tablet WebView freshness.</p>
 <p>0.0.7 — 2026-12-19<br>
 Replace eager 1,000-item .all() pagination in hourly content/mod snapshots with lazy for-await iteration and 25-item consecutive-seen early-exit in mod-snapshot to cut hourly runtime from ~10-15s to ~1-2s.</p>
-<p>0.0.6 — 2026-12-16<br>
-Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.</p>
 
 <h2>Links</h2>
 <ul>
