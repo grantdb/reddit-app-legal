@@ -3,7 +3,7 @@
 # Stargate Trivia
 
 Category: Interactive  
-Version: v0.0.136  
+Version: v0.0.137  
 Visibility: Public  
 Summary: Interactive trivia engine with rich UI and global leaderboards.
 
@@ -54,14 +54,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.137 — 2026-12-21
+- Add Cache-Control: no-store, no-cache, must-revalidate and Pragma: no-cache headers to writeJSON responses for Android/tablet WebView freshness.
+
 0.0.136 — 2026-12-17
 - Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.
 
 0.0.135 — 2026-12-14
 - Proactive Devvit review hardening: remove wildcard postMessage('*') exitExpandedModeDirect() and popstate listener from src/client/game.ts (rely solely on official exitExpandedMode), replace leaderboard innerHTML interpolation with textContent DOM nodes in game.ts and inline.ts, bump #btn-game-exit font-size to 12px, require authenticated context.username on score submit (fail closed 401), and stop leaking stack traces in 500 JSON responses.
-
-0.0.134 — 2026-12-13
-- Remove external Google Fonts links from public/game.html and public/inline.html for Zero External Webview Assets compliance.
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/stargate-trivia/TERMS.md)

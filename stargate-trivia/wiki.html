@@ -2,7 +2,7 @@
 <h1>Stargate Trivia</h1>
 
 <p>Category: Interactive<br>
-Version: v0.0.136<br>
+Version: v0.0.137<br>
 Visibility: Public<br>
 Summary: Interactive trivia engine with rich UI and global leaderboards.</p>
 
@@ -55,12 +55,12 @@ Summary: Interactive trivia engine with rich UI and global leaderboards.</p>
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.137 — 2026-12-21<br>
+Add Cache-Control: no-store, no-cache, must-revalidate and Pragma: no-cache headers to writeJSON responses for Android/tablet WebView freshness.</p>
 <p>0.0.136 — 2026-12-17<br>
 Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.</p>
 <p>0.0.135 — 2026-12-14<br>
 Proactive Devvit review hardening: remove wildcard postMessage('*') exitExpandedModeDirect() and popstate listener from src/client/game.ts (rely solely on official exitExpandedMode), replace leaderboard innerHTML interpolation with textContent DOM nodes in game.ts and inline.ts, bump #btn-game-exit font-size to 12px, require authenticated context.username on score submit (fail closed 401), and stop leaking stack traces in 500 JSON responses.</p>
-<p>0.0.134 — 2026-12-13<br>
-Remove external Google Fonts links from public/game.html and public/inline.html for Zero External Webview Assets compliance.</p>
 
 <h2>Links</h2>
 <ul>
