@@ -3,7 +3,7 @@
 # Ring Escape: Serpent Flagship
 
 Category: Interactive  
-Version: v0.0.77  
+Version: v0.0.78  
 Visibility: Unlisted  
 Summary: Stealth infiltration game. Sabotage four systems aboard a Serpent Empire warship and escape through the rings.
 
@@ -54,14 +54,14 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.78 — 2026-12-21
+- Escape username and roster fields in leaderboard.html, enforce <= 256 KB body cap, and add Cache-Control: no-store headers.
+
 0.0.77 — 2026-12-16
 - Remove wildcard postMessage('*') exitExpandedModeDirect() and popstate listeners from webviews/game.html and webviews/leaderboard.html, and derive userId/subredditId exclusively from server-verified Devvit context/headers in src/server/routes/scores.ts.
 
 0.0.76 — 2026-12-16
 - Remove wildcard postMessage('*') exitExpandedModeDirect() and popstate listeners from webviews/game.html and webviews/leaderboard.html, and derive userId/subredditId exclusively from server-verified Devvit context/headers in src/server/routes/scores.ts.
-
-0.0.75 — 2026-12-14
-- Address Devvit review findings: remove wildcard postMessage('*') exitExpandedModeDirect() and popstate listeners from webviews/game.html and webviews/leaderboard.html (rely solely on official exitExpandedMode from @devvit/web/client), and derive userId/subredditId exclusively from server-verified Devvit context/headers in src/server/routes/scores.ts (fail closed 401 when missing).
 
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/ring-escape/TERMS.md)

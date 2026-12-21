@@ -2,7 +2,7 @@
 <h1>Ring Escape: Serpent Flagship</h1>
 
 <p>Category: Interactive<br>
-Version: v0.0.77<br>
+Version: v0.0.78<br>
 Visibility: Unlisted<br>
 Summary: Stealth infiltration game. Sabotage four systems aboard a Serpent Empire warship and escape through the rings.</p>
 
@@ -55,12 +55,12 @@ Summary: Stealth infiltration game. Sabotage four systems aboard a Serpent Empir
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.78 — 2026-12-21<br>
+Escape username and roster fields in leaderboard.html, enforce <= 256 KB body cap, and add Cache-Control: no-store headers.</p>
 <p>0.0.77 — 2026-12-16<br>
 Remove wildcard postMessage('*') exitExpandedModeDirect() and popstate listeners from webviews/game.html and webviews/leaderboard.html, and derive userId/subredditId exclusively from server-verified Devvit context/headers in src/server/routes/scores.ts.</p>
 <p>0.0.76 — 2026-12-16<br>
 Remove wildcard postMessage('*') exitExpandedModeDirect() and popstate listeners from webviews/game.html and webviews/leaderboard.html, and derive userId/subredditId exclusively from server-verified Devvit context/headers in src/server/routes/scores.ts.</p>
-<p>0.0.75 — 2026-12-14<br>
-Address Devvit review findings: remove wildcard postMessage('*') exitExpandedModeDirect() and popstate listeners from webviews/game.html and webviews/leaderboard.html (rely solely on official exitExpandedMode from @devvit/web/client), and derive userId/subredditId exclusively from server-verified Devvit context/headers in src/server/routes/scores.ts (fail closed 401 when missing).</p>
 
 <h2>Links</h2>
 <ul>
