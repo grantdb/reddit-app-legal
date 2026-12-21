@@ -3,7 +3,7 @@
 # GimmeCode Guard
 
 Category: Moderation  
-Version: v0.0.58  
+Version: v0.0.59  
 Visibility: Unlisted  
 Summary: Detects low-effort give me code requests
 
@@ -56,13 +56,13 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.59 — 2026-12-21
+- Remove wildcard postMessage('*') exitExpandedModeDirect() fallback and add Cache-Control: no-store headers to dynamic JSON API responses.
+
 0.0.58 — 2026-12-19
 - Remove routine per-comment/OP-exempt/score-0 chatter and raw u/usernames from console logs (>95% log reduction, Zero-PII compliance) and guard Tier 3 comment removal against admin takedown PERMISSION_DENIED.
 
 0.0.57 — 2026-12-16
-- Adopted full-width sleek slider navigation tab bar with active tab auto-scroll-into-view; eliminated circular flanking arrows (nav-arrow-btn) and floating page scroll controls; implemented fleet standard browser history coordinator (pushState and popstate) with direct platform modal exit dispatch (exitExpandedModeDirect) to prevent accidental webview closure and placeholder flashing inside expanded modal; verified and passed live user playtest on r/word_guard_dev.
-
-0.0.56 — 2026-12-16
 - Adopted full-width sleek slider navigation tab bar with active tab auto-scroll-into-view; eliminated circular flanking arrows (nav-arrow-btn) and floating page scroll controls; implemented fleet standard browser history coordinator (pushState and popstate) with direct platform modal exit dispatch (exitExpandedModeDirect) to prevent accidental webview closure and placeholder flashing inside expanded modal; verified and passed live user playtest on r/word_guard_dev.
 
 ## Links
