@@ -3,7 +3,7 @@
 # RescueGuard
 
 Category: Moderation  
-Version: v0.0.31  
+Version: v0.0.32  
 Visibility: Unlisted  
 Summary: Subreddit post-discovery & manual spotlight moderation engine for Reddit.
 
@@ -53,13 +53,13 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Ensure all required app settings and API keys are properly configured in Mod Tools.
 
 ## Version History
+0.0.32 — 2026-12-21
+- Enforce strict https: permalink sanitization, escape card attributes, and add Cache-Control: no-store headers.
+
 0.0.31 — 2026-12-16
 - Zero Wildcard postMessage('*') compliance: remove exitExpandedModeDirect() fallback from src/client/app.ts and rely solely on official exitExpandedMode(event).
 
 0.0.30 — 2026-12-16
-- Zero Wildcard postMessage('*') compliance: remove exitExpandedModeDirect() fallback from src/client/app.ts and rely solely on official exitExpandedMode(event).
-
-0.0.29 — 2026-12-14
 - Zero Wildcard postMessage('*') compliance: remove exitExpandedModeDirect() fallback from src/client/app.ts and rely solely on official exitExpandedMode(event).
 
 ## Links
