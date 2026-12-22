@@ -2,47 +2,62 @@
 <h1>QueueClue</h1>
 
 <p>Category: Utility<br>
-Version: v0.0.29<br>
+Version: v0.0.30<br>
 Visibility: Public<br>
 Summary: Find the available source and reason behind a queue item.</p>
 
 <h2>Overview</h2>
-<p>- A read-only modal displays the detected filtering source, removal category, timeline in your community time zone, mod notes, and author context.
-- Close the modal to continue moderating from the same spot.
+<p>Moderators often open Needs Review, Removed, or Spam and see an item with no obvious explanation. QueueClue gathers all available evidence on demand into a structured Review Summary answering four core questions:
 
----</p>
+1. What happened to this post or comment?
+2. Who or what performed the action (AutoModerator, a community moderator, a verified Devvit app, Reddit Trust &amp; Safety, or the author)?
+3. Why was the action taken (rule reason, attached removal reason, moderation log details, removal comment, or deletion classification)?
+4. What evidence supports that explanation — and what information is conflicting or unavailable from Reddit?
+
+QueueClue is strictly read-only: it never approves, removes, filters, locks, comments on content, or writes moderation notes.</p>
+
+<h2>Key Features</h2>
+<ul>
+<li>Strictly Read-Only Inspection: Opens a native read-only modal from any post or comment moderator menu and returns you to the exact same queue position when closed.</li>
+<li>Evidence-Classified Review Summary: Separates Summary, Confirmed Evidence, Moderation Timeline, Conflicting Evidence, Possible Explanations, Reports &amp; Signals, Author Context, and Unavailable / Check Details.</li>
+<li>Moderation Log &amp; Removal Reason Correlation: Matches the exact post (<code>t3_</code>) or comment (<code>t1_</code>), prioritizes removal and <code>addremovalreason</code> entries over unrelated edits, resolves removal reason IDs when available, and deduplicates stored trigger events against live moderation logs.</li>
+<li>Devvit App &amp; Actor Identification: Recognizes verified Devvit app accounts (both first-party and third-party) using Reddit's <code>AccountTypeV2</code> metadata on <code>ModAction</code> events, identifies Reddit administrators and AutoModerator, and never guesses bot status from usernames.</li>
+<li>Deletion Event Classification: Captures <code>onPostDelete</code> and <code>onCommentDelete</code> non-content source and reason categories (author deletion, admin removal, spam, legal, explicit content) to fill visibility gaps — especially on comments where Reddit omits <code>removedByCategory</code>.</li>
+<li>Crowd Control vs. Removal Separation: Clearly distinguishes Crowd Control comment collapses from actual removals.</li>
+<li>On-Demand Author Context &amp; Community History: Displays account status (active, deleted, suspended, or unavailable), age at posting, global and subreddit karma, verified email, approved/banned flags, up to 5 recent user mod notes, and optional recent subreddit posts and comments.</li>
+</ul>
 
 <h2>Permissions Used</h2>
 <ul>
-<li>reddit: Reddit API access (moderation actions, post/comment fetching, modmail)</li>
-<li>redis: Redis key-value storage (state tracking, caching, strike memory)</li>
+<li>reddit: Reddit API access declared in devvit.json (see Triggers, Menu Actions, and Automation Capabilities for verified usage)</li>
+<li>redis: Reddit Redis storage declared in devvit.json (see Data Storage for detected operations)</li>
 </ul>
 
 <h2>Triggers and Activation</h2>
 <h3>Event Triggers</h3>
 <ul>
-<li>AutomoderatorFilterPost: Subscribed in main.ts via Devvit.addTrigger({ event: 'AutomoderatorFilterPost' }).</li>
-<li>AutomoderatorFilterComment: Subscribed in main.ts via Devvit.addTrigger({ event: 'AutomoderatorFilterComment' }).</li>
-<li>ModAction: Subscribed in main.ts via Devvit.addTrigger({ event: 'ModAction' }).</li>
+<li>AutomoderatorFilterPost: Declared in devvit.json blocks.triggers for AutomoderatorFilterPost events.</li>
+<li>AutomoderatorFilterComment: Declared in devvit.json blocks.triggers for AutomoderatorFilterComment events.</li>
+<li>ModAction: Declared in devvit.json blocks.triggers for ModAction events.</li>
+<li>PostDelete: Declared in devvit.json blocks.triggers for PostDelete events.</li>
+<li>CommentDelete: Declared in devvit.json blocks.triggers for CommentDelete events.</li>
 </ul>
 <h3>Menu Actions</h3>
 <ul>
-<li>QueueClue: Why filtered?: Find the available source and reason behind a queue item (Location: post)</li>
-<li>QueueClue: Why filtered?: Find the available source and reason behind a queue item (Location: comment)</li>
+<li>QueueClue: Why filtered? — Find the available source and reason behind a queue item (Location: post)</li>
+<li>QueueClue: Why filtered? — Find the available source and reason behind a queue item (Location: comment)</li>
 </ul>
-<h3>Custom Post Types and Entrypoints</h3>
-<p>Features interactive custom post UI or Block views rendered natively on Reddit. Entrypoint: src/main.ts</p>
 
 <h2>Settings Reference</h2>
-<p>Subreddit moderators configure the app in Mod Tools -&gt; App Settings.</p>
+<p>Subreddit moderators configure the app in Mod Tools -&gt; Installed Apps.</p>
 <ul>
-<li>SETTING_ENABLE_POSTS: Enable for posts (boolean, default: true). Allow moderators to open QueueClue on posts.</li>
-<li>SETTING_ENABLE_COMMENTS: Enable for comments (boolean, default: true). Allow moderators to open QueueClue on comments.</li>
-<li>SETTING_SHOW_AUTHOR_CONTEXT: Show author signals and recent mod notes (boolean, default: true). Display author account age, karma, and recent user mod notes during inspection.</li>
-<li>SETTING_SHOW_AUTHOR_HISTORY: Show author's previous posts & comments in this community (boolean, default: true). On-demand lookup of the author’s recent posts and comments in this subreddit (never stored in Redis).</li>
-<li>SETTING_MODLOG_SCAN_LIMIT: Moderation Log Scan Depth (select, default: 50). How many recent moderation log entries to scan on-demand (higher depth helps busier communities).</li>
-<li>SETTING_TIMEZONE: Community Time Zone (select, default: UTC). Select your community’s primary time zone to display local dates and times alongside UTC.</li>
-<li>SETTING_CUSTOM_TIMEZONE: Custom IANA Time Zone Identifier (string, default: ). Only used if Community Time Zone is set to "Custom". Enter any valid IANA identifier (e.g. America/Sao_Paulo).</li>
+<li>Enable for posts (<code>enablePosts</code>, boolean, default: true). Allow moderators to open QueueClue on posts.</li>
+<li>Enable for comments (<code>enableComments</code>, boolean, default: true). Allow moderators to open QueueClue on comments.</li>
+<li>Show author signals and recent mod notes (<code>showAuthorContext</code>, boolean, default: true). Display author account age, karma, and recent user mod notes during inspection.</li>
+<li>Show author's previous posts &amp; comments in this community (<code>showAuthorHistory</code>, boolean, default: true). On-demand lookup of the author’s recent posts and comments in this subreddit (never stored in Redis).</li>
+<li>Moderation Log Scan Depth (<code>modLogScanLimit</code>, select, default: 50). How many recent moderation log entries to scan on-demand (higher depth helps busier communities).</li>
+<li>Community Time Zone (<code>timezone</code>, select, default: UTC). Select your community’s primary time zone to display local dates and times alongside UTC.</li>
+<li>Custom IANA Time Zone Identifier (<code>customTimezone</code>, string, default: (blank)). Only used if Community Time Zone is set to "Custom". Enter any valid IANA identifier (e.g. America/Sao_Paulo).</li>
 </ul>
 
 <h2>Automation Capabilities</h2>
@@ -50,42 +65,48 @@ Summary: Find the available source and reason behind a queue item.</p>
 <li>Submits Automated Comments: No — Does not submit automated comments.</li>
 <li>Attaches Removal Notes: No — Does not attach removal notes.</li>
 <li>Approves Content: No — Does not approve content.</li>
-<li>Removes or Filters Content: Yes — Removes or filters non-compliant submissions.</li>
+<li>Removes or Filters Content: No — Does not remove or filter content.</li>
 <li>Dispatches Modmail Alerts: No — Does not send modmail notifications.</li>
 <li>Updates User or Post Flair: No — Does not update flair.</li>
 </ul>
 
 <h2>Data Storage</h2>
-<p>This app utilizes Reddit Redis storage for state management, caching, and rate limiting.</p>
+<p>This app declares Reddit Redis storage.</p>
 <ul>
-<li>Key-Value Strings (deduplication & cooldown markers)</li>
+<li>Key-Value Strings (get/set operations)</li>
+<li>Key patterns: qc:ev:</li>
 </ul>
 
 <h2>Setup and Usage</h2>
 <ul>
-<li>Add QueueClue to your subreddit from the Reddit App Directory.</li>
-<li>Open your subreddit's Needs Review queue, open the moderator menu on a post or comment, and select QueueClue: Why filtered?**.</li>
-<li>Optional: Open Mod Tools > Installed Apps > QueueClue to enable or disable posts/comments, toggle author context and community history, set Moderation Log Scan Depth (`50` or `100`), or choose your Community Time Zone.</li>
+<li>Open the Reddit App Directory and add QueueClue to your subreddit (requires a moderator account with app installation permissions).</li>
+<li>QueueClue works immediately after installation with defaults enabled for both posts and comments.</li>
+<li>Open your subreddit's Needs Review queue, open the moderator menu (<code>...</code>) on any post or comment, and select QueueClue: Why filtered?.</li>
+<li>Optional: Open Mod Tools &gt; Installed Apps &gt; QueueClue to adjust toggles, scan depth (<code>50</code> or <code>100</code>), or your Community Time Zone.</li>
 </ul>
 
 <h2>Troubleshooting</h2>
 <ul>
-<li>Check console logs via devvit logs &lt;subreddit&gt; for real-time diagnostic output.</li>
-<li>Ensure all required app settings and API keys are properly configured in Mod Tools.</li>
+<li>Moderation log shows no matching action: In active subreddits, older actions may fall beyond the <code>50</code>-entry default scan depth. Switch Moderation Log Scan Depth to <code>100</code> in Mod Tools &gt; Installed Apps &gt; QueueClue. Note that Reddit Trust &amp; Safety (<code>anti_evil_ops</code>), Legal removals, and some Reddit automated removals are never written to the subreddit moderation log.</li>
+<li>Moderation log lookup failed: QueueClue explicitly reports when a moderation log lookup fails rather than saying no action was found. Retry after a moment and verify QueueClue remains installed with moderator permissions.</li>
+<li>AutoModerator filtered an item, but no rule reason appears: Either the AutoModerator rule does not define an <code>action_reason</code>, the item was filtered before QueueClue was installed, the 30-day cache expired, or the author deleted the item (which purges the cached reason). Enable Show author signals and recent mod notes to inspect account age and karma signals alongside the item.</li>
+<li>QueueClue says it is disabled for posts or comments: Open Mod Tools &gt; Installed Apps &gt; QueueClue and verify Enable for posts and Enable for comments are turned on.</li>
+<li>Authorization denied message: Confirm you are signed in to a moderator account with <code>all</code> or <code>posts</code> permissions on the subreddit where the post or comment lives.</li>
+<li>Need additional help: Post in [r/grantdb](https://www.reddit.com/r/grantdb) with the app name (<code>queueclue</code>), what you expected, what happened, and any error details.</li>
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.30 — 2026-12-22<br>
+Improve removal source accuracy, addremovalreason &amp; mod-log correlation, Devvit app/actor identification, onPostDelete/onCommentDelete classification with author-delete cache purge, privacy fix removing author from AutoMod storage, structured evidence-classified Review Summary, and docs v2 validation. [Follow-up noted: port QueueClue detection/privacy improvements to mod360pro later.]</p>
 <p>0.0.29 — 2026-12-21<br>
-Parallelize post/comment menu lookup waves with Promise.all to cut tablet/mobile menu-to-modal latency, bound moderation log scans with listing.get(scanLimit), and add privacy-safe menu_invoked/early_exit/durationMs telemetry.</p>
+Parallelize post/comment menu lookup waves to cut tablet/mobile menu-to-modal latency and bound moderation log scans.</p>
 <p>0.0.28 — 2026-12-17<br>
-Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.</p>
-<p>0.0.27 — 2026-12-10<br>
-Restore strictly read-only modal (remove Quick Add User Mod Note / addModNote write action) and document v0.0.26 read-only features & settings in README for Devvit App Review</p>
+Devvit SDK baseline upgrade to v0.15.8 + documentation updates.</p>
 
 <h2>Links</h2>
 <ul>
+<li><a href="https://www.reddit.com/r/grantdb/wiki/queueclue/">Full User Guide</a></li>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/queueclue/TERMS.md">Terms of Service</a></li>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/queueclue/PRIVACY.md">Privacy Policy</a></li>
-<li><a href="https://github.com/grantdb/queueclue">GitHub Repository</a></li>
 <li><a href="https://www.reddit.com/r/grantdb">Support</a></li>
 </ul>

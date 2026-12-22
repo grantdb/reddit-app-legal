@@ -1,53 +1,141 @@
 <blockquote><p><strong>User Guide &amp; Overview</strong> | <a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/queueclue">View Deep Technical Reference &amp; Settings Spec</a></p></blockquote>
-<h1>QueueClue</h1>
-<blockquote><p><strong>See why a post or comment was filtered or removed — right from your queue.</strong></p></blockquote>
-<p>QueueClue gives moderators a plain-language, read-only summary explaining why a post or comment landed in your subreddit's <strong>Needs Review</strong> queue. Open it from any post or comment moderator menu to inspect AutoModerator rule reasons, recent moderation actions, removal notices, and author context without leaving the queue or changing any moderation state.</p>
+<h1>QueueClue — Full User Guide</h1>
+<p>QueueClue is a strictly read-only moderation assistant for Reddit communities. It inspects available Reddit metadata, subreddit moderation logs, and captured filter/action events to explain why a post or comment was filtered, removed, reported, or collapsed — without altering any moderation state.</p>
 <hr>
-<h2>At a Glance</h2>
-<ul>
-<li><strong>Strictly Read-Only</strong>: Inspects moderation evidence without approving, removing, editing, or writing mod notes.</li>
-<li><strong>Multi-Source Diagnosis</strong>: Combines captured AutoModerator filter reasons, recent moderation action history, on-demand moderation log scans (<code>50</code> or <code>100</code> recent entries), native removal reasons, and correlated removal comments into one view.</li>
-<li><strong>Author Context & Community History</strong>: Shows account age, karma, recent community mod notes, and optional on-demand previous posts and comments in the current subreddit, while clearly reporting deleted, suspended, or unavailable accounts.</li>
-<li><strong>Moderator-Only & Subreddit-Scoped</strong>: Verifies moderator permissions and confirms the target post or comment belongs to the current subreddit before loading any details.</li>
-<li><strong>Preserves Queue Position</strong>: Opens a native read-only modal that closes right back to your place in the queue.</li>
-</ul>
+<h2>Overview</h2>
+<p>Moderators often open <strong>Needs Review</strong>, <strong>Removed</strong>, or <strong>Spam</strong> and see an item with no obvious explanation. QueueClue gathers all available evidence on demand into a structured <strong>Review Summary</strong> answering four core questions:</p>
+<ol>
+<li><strong>What happened</strong> to this post or comment?</li>
+<li><strong>Who or what performed the action</strong> (AutoModerator, a community moderator, a verified Devvit app, Reddit Trust &amp; Safety, or the author)?</li>
+<li><strong>Why</strong> was the action taken (rule reason, attached removal reason, moderation log details, removal comment, or deletion classification)?</li>
+<li><strong>What evidence supports that explanation</strong> — and what information is conflicting or unavailable from Reddit?</li>
+</ol>
+<p>QueueClue is strictly read-only: it never approves, removes, filters, locks, comments on content, or writes moderation notes.</p>
 <hr>
-<h2>How It Works</h2>
-<h3>1. Capture Filter & Moderation Events</h3>
+<h2>Key Features</h2>
 <ul>
-<li>When AutoModerator filters a post or comment, QueueClue records the rule reason so it stays available when a moderator reviews the item later.</li>
-<li>Recent item-level removals, spam markings, and approvals are also tracked in short-term history to build an accurate timeline.</li>
-</ul>
-<h3>2. Inspect on Demand</h3>
-<ul>
-<li>Open the moderator action menu on any post or comment and select <strong>QueueClue: Why filtered?</strong>.</li>
-<li>QueueClue checks that you are a moderator of the subreddit, gathers stored evidence alongside a live moderation log scan, and looks up author context and correlated removal notices.</li>
-</ul>
-<h3>3. Review Summary</h3>
-<ul>
-<li>A read-only modal displays the detected filtering source, removal category, timeline in your community time zone, mod notes, and author context.</li>
-<li>Close the modal to continue moderating from the same spot.</li>
+<li><strong>Strictly Read-Only Inspection</strong>: Opens a native read-only modal from any post or comment moderator menu and returns you to the exact same queue position when closed.</li>
+<li><strong>Evidence-Classified Review Summary</strong>: Separates <strong>Summary</strong>, <strong>Confirmed Evidence</strong>, <strong>Moderation Timeline</strong>, <strong>Conflicting Evidence</strong>, <strong>Possible Explanations</strong>, <strong>Reports &amp; Signals</strong>, <strong>Author Context</strong>, and <strong>Unavailable / Check Details</strong>.</li>
+<li><strong>Moderation Log &amp; Removal Reason Correlation</strong>: Matches the exact post (<code>t3_</code>) or comment (<code>t1_</code>), prioritizes removal and <code>addremovalreason</code> entries over unrelated edits, resolves removal reason IDs when available, and deduplicates stored trigger events against live moderation logs.</li>
+<li><strong>Devvit App &amp; Actor Identification</strong>: Recognizes verified Devvit app accounts (both first-party and third-party) using Reddit's <code>AccountTypeV2</code> metadata on <code>ModAction</code> events, identifies Reddit administrators and AutoModerator, and never guesses bot status from usernames.</li>
+<li><strong>Deletion Event Classification</strong>: Captures <code>onPostDelete</code> and <code>onCommentDelete</code> non-content source and reason categories (author deletion, admin removal, spam, legal, explicit content) to fill visibility gaps — especially on comments where Reddit omits <code>removedByCategory</code>.</li>
+<li><strong>Crowd Control vs. Removal Separation</strong>: Clearly distinguishes Crowd Control comment collapses from actual removals.</li>
+<li><strong>On-Demand Author Context &amp; Community History</strong>: Displays account status (active, deleted, suspended, or unavailable), age at posting, global and subreddit karma, verified email, approved/banned flags, up to 5 recent user mod notes, and optional recent subreddit posts and comments.</li>
 </ul>
 <hr>
 <h2>Quick Setup</h2>
 <ol>
-<li>Add <strong>QueueClue</strong> to your subreddit from the Reddit App Directory.</li>
-<li>Open your subreddit's <strong>Needs Review</strong> queue, open the moderator menu on a post or comment, and select <strong>QueueClue: Why filtered?</strong>.</li>
-<li>Optional: Open <strong>Mod Tools > Installed Apps > QueueClue</strong> to enable or disable posts/comments, toggle author context and community history, set <strong>Moderation Log Scan Depth</strong> (<code>50</code> or <code>100</code>), or choose your <strong>Community Time Zone</strong>.</li>
+<li>Open the Reddit App Directory and add <strong>QueueClue</strong> to your subreddit (requires a moderator account with app installation permissions).</li>
+<li>QueueClue works immediately after installation with defaults enabled for both posts and comments.</li>
+<li>Open your subreddit's <strong>Needs Review</strong> queue, open the moderator menu (<code>...</code>) on any post or comment, and select <strong>QueueClue: Why filtered?</strong>.</li>
+<li>Optional: Open <strong>Mod Tools &gt; Installed Apps &gt; QueueClue</strong> to adjust toggles, scan depth (<code>50</code> or <code>100</code>), or your <strong>Community Time Zone</strong>.</li>
 </ol>
 <hr>
-<h2>Support</h2>
-<p>Need help, found a bug, or have a feature request? Post in <a href="https://www.reddit.com/r/grantdb">r/grantdb</a> with the app name (<code>queueclue</code>), what you expected, what happened, and any error details or screenshots.</p>
+<h2>Configuration and Settings</h2>
+<p>Open <strong>Mod Tools &gt; Installed Apps &gt; QueueClue</strong> to adjust any installation setting:</p>
+<table>
+<thead>
+<tr><th>Setting</th><th>Default</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Enable for posts</strong></td><td><code>true</code></td><td>Allows moderators to run QueueClue on posts and enables post trigger capture.</td></tr>
+<tr><td><strong>Enable for comments</strong></td><td><code>true</code></td><td>Allows moderators to run QueueClue on comments and enables comment trigger capture.</td></tr>
+<tr><td><strong>Show author signals and recent mod notes</strong></td><td><code>true</code></td><td>Displays on-demand account status, account age at posting, karma, subreddit karma, verified email, approved/banned status, and up to 5 recent user mod notes.</td></tr>
+<tr><td><strong>Show author's previous posts &amp; comments in this community</strong></td><td><code>true</code></td><td>Performs an on-demand lookup of the author's recent posts and comments in your subreddit (live vs. removed status; never stored in Redis).</td></tr>
+<tr><td><strong>Moderation Log Scan Depth</strong></td><td><code>50</code></td><td>Choose <code>50</code> recent entries (faster default) or <code>100</code> recent entries (deeper scan for busier communities).</td></tr>
+<tr><td><strong>Community Time Zone</strong></td><td><code>UTC</code></td><td>Displays timestamps in your community's local time alongside UTC and relative elapsed time.</td></tr>
+<tr><td><strong>Custom IANA Time Zone Identifier</strong></td><td><em>(blank)</em></td><td>Used only when <strong>Community Time Zone</strong> is set to <code>Custom</code> (for example, <code>America/Sao_Paulo</code>).</td></tr>
+</tbody>
+</table>
+<h3>Moderator Permissions Required</h3>
+<p>Only moderators of the current subreddit with **<code>all</code><strong> or </strong><code>posts</code>** permissions can open QueueClue. QueueClue verifies your moderator permissions and confirms the target post or comment belongs to your current subreddit before reading any records.</p>
 <hr>
-<h2>Documentation</h2>
+<h2>Using QueueClue on Posts and Comments</h2>
+<ol>
+<li>Navigate to <strong>Mod Tools &gt; Queue</strong> (<strong>Needs Review</strong>, <strong>Reported</strong>, <strong>Removed</strong>, <strong>Spam</strong>, or <strong>Unmoderated</strong>), or open any post or comment directly in your subreddit.</li>
+<li>Open the moderator action menu (<code>...</code>) on the post or comment.</li>
+<li>Select <strong>QueueClue: Why filtered?</strong>.</li>
+<li>Review the read-only <strong>Review Summary</strong> modal and select <strong>Close</strong> to return to your queue.</li>
+</ol>
+<hr>
+<h2>Interpreting Removal Sources</h2>
+<p>QueueClue classifies removal sources strictly according to verified Reddit metadata, moderation logs, and trigger events:</p>
 <ul>
-<li><a href="https://www.reddit.com/r/grantdb/wiki/queueclue/">Full User Guide</a></li>
-<li><a href="https://www.reddit.com/r/grantdb/wiki/index/all-apps/queueclue/">Technical Reference & Settings Spec</a></li>
+<li>**AutoModerator Filter (<code>automod_filtered</code> / AutoModerator trigger)**: Held in Needs Review by an AutoModerator rule using <code>action: filter</code>. When the rule supplies an <code>action_reason</code>, QueueClue displays it verbatim. When no reason is supplied, QueueClue shows author signals (account age, karma) as potential filter triggers.</li>
+<li>**Subreddit Moderator, Devvit App, or Bot (<code>removelink</code> / <code>removecomment</code> / <code>spamlink</code> / <code>spamcomment</code> / <code>moderator</code>)**:
+<ul>
+<li><strong>Confirmed Devvit App</strong>: Displayed with <code>(Confirmed Devvit App)</code> — and app display name when available — only when confirmed by Reddit's <code>ACCOUNT_TYPE_APP</code> metadata on captured <code>ModAction</code> events. Works for both your own apps and third-party Devvit apps.</li>
+<li><strong>Standard Account</strong>: Displayed neutrally as <code>u/&lt;username&gt;</code> (or <code>(Standard account — human moderator or third-party bot)</code>). Reddit does not universally distinguish third-party OAuth/PRAW bots from human moderators, so QueueClue never labels an account as a bot based on its username.</li>
+<li><strong>Unavailable / Masked Identity</strong>: Reported explicitly as <code>Moderator (identity unavailable or masked)</code> if Reddit omits the actor name.</li>
+</ul></li>
+<li>**Reddit Trust &amp; Safety (<code>anti_evil_ops</code>)**: Removed directly by Reddit Trust &amp; Safety for a Content Policy violation. Not logged in the subreddit moderation log and cannot be overturned by community moderators.</li>
+<li>**Reddit Operations (<code>community_ops</code>, <code>legal_operations</code>)**: Actioned directly by Reddit Community or Legal Operations. Internal administrative reasons are not exposed to subreddit apps.</li>
+<li>**Content Policy Takedown (<code>content_takedown</code>) vs. Copyright / DMCA Takedown (<code>copyright_takedown</code>)**: Reported separately so moderators know whether a takedown reflects Content Policy enforcement or a copyright/DMCA notice.</li>
+<li>**Author Self-Deletion (<code>author</code> / <code>PostDelete</code> or <code>CommentDelete</code> with <code>USER</code>)**: The author deleted their own post or comment.</li>
+<li>**Deleted Content or Account (<code>deleted</code>)**: The item or author account was deleted.</li>
+<li>**Reddit Platform / Generic <code>"reddit"</code> Category or Spam Classification**: Reddit uses the generic <code>"reddit"</code> removal category for multiple non-moderator systems and does not expose which specific filter acted. Similarly, a <code>spam</code> metadata flag can reflect Reddit spam filtering or a moderator/app spam action. QueueClue reports what is confirmed and lists Reddit Safety Filters (Reputation Filter, Harassment Filter, Ban Evasion Filter, Mature Content Filter, Crowd Control filtering) strictly under <strong>Possible Explanations</strong>.</li>
+<li><strong>Crowd Control Collapse (Comments)</strong>: When <code>collapsedBecauseCrowdControl</code> is true on a live comment, QueueClue explicitly reports that Crowd Control collapsed the comment for display and that collapse alone is not a removal.</li>
+<li><strong>Unrecognized Removal Category</strong>: Any unknown category string returned by Reddit is shown verbatim without guessing.</li>
 </ul>
 <hr>
-<h2>Legal</h2>
+<h2>Understanding Evidence Classifications</h2>
+<p>Every Review Summary separates information by certainty level so assumptions are never mistaken for confirmed facts:</p>
 <ul>
-<li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/queueclue/TERMS.md">Terms of Service</a></li>
-<li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/queueclue/PRIVACY.md">Privacy Policy</a></li>
+<li><strong>SUMMARY</strong>: Concise answers to <em>What happened</em>, <em>Who / what acted</em>, <em>Why</em>, <em>When</em>, and <em>Current status</em>.</li>
+<li><strong>CONFIRMED EVIDENCE</strong>: Verified facts tagged with their exact source (<code>[AutoModerator trigger]</code>, <code>[Moderation log]</code>, <code>[Removal reason log]</code>, <code>[ModAction trigger]</code>, <code>[PostDelete trigger]</code> / <code>[CommentDelete trigger]</code>, <code>[Item metadata]</code>, <code>[Removal comment]</code>, <code>[Item mod note]</code>).</li>
+<li><strong>MODERATION TIMELINE</strong>: Shown whenever two or more chronological events exist, ordered oldest to newest and deduplicated across stored triggers and live moderation logs.</li>
+<li><strong>CONFLICTING EVIDENCE</strong>: Shown only when verified signals disagree (for example, an administrative takedown alongside a community moderator approval, simultaneous <code>approved</code> and <code>removed</code> flags, an author deletion alongside a moderator removal, or mismatched remover identities).</li>
+<li><strong>POSSIBLE EXPLANATIONS (not confirmed by Reddit)</strong>: Shown only when confirmed evidence is inconclusive (such as generic <code>"reddit"</code> removals, spam-only flags, or unlogged removals).</li>
+<li><strong>REPORTS &amp; SIGNALS</strong>: Strictly separates user reports, moderator reports, AutoModerator reports (which are reports only, not confirmed filter events), spam classification metadata, Crowd Control collapses, and submitted external domains from confirmed removals.</li>
+<li><strong>AUTHOR CONTEXT</strong>: Optional on-demand account signals, prior mod notes, and recent subreddit history.</li>
+<li><strong>UNAVAILABLE / CHECK DETAILS</strong>: Distinguishes a successful moderation log check that found no match (including whether the scan depth limit was reached) from a failed moderation log lookup, plus any temporary cache notice.</li>
 </ul>
-<p>*Built for Reddit's moderator community.*</p>
+<hr>
+<h2>Moderation Timelines and Subsequent Actions</h2>
+<p>When an item experiences multiple moderation actions, QueueClue correlates and deduplicates stored trigger events and live moderation log entries into one chronological timeline (oldest to newest):</p>
+<ul>
+<li><strong>Original action</strong>: Marked <code>[Original action]</code> on the first recorded filter or removal event.</li>
+<li><strong>Removal reason attachment</strong>: Correlated <code>addremovalreason</code> entries appear in sequence alongside the removal they explain.</li>
+<li><strong>Subsequent approvals and reversals</strong>: Only marked <code>[Subsequent approval]</code> (and summarized as a later approval) when verified timestamps confirm the approval occurred after the removal or filter. If timestamps are unavailable, QueueClue reports neutrally that an approval is recorded without claiming its order.</li>
+<li><strong>Re-removals</strong>: If an item was filtered or removed, approved, and later removed again, both the approval and subsequent removal are preserved in the timeline and reflected in <strong>Current status</strong>.</li>
+</ul>
+<hr>
+<h2>Practical Examples</h2>
+<h3>Example 1: AutoModerator Filter Followed by Approval</h3>
+<ul>
+<li><strong>Summary</strong>: Shows AutoModerator filtered the item earlier, quotes the exact <code>action_reason</code>, shows the timestamp in your community time zone, and notes <code>Current status: A later approval was recorded by u/mod_name.</code></li>
+<li><strong>Moderation Timeline</strong>: Lists <code>[1] [Original action] AutoModerator filtered (...)</code> followed by <code>[2] [Subsequent approval] Post approval by u/mod_name</code>.</li>
+</ul>
+<h3>Example 2: Third-Party Devvit App Removal with Removal Comment and Reason</h3>
+<ul>
+<li><strong>Summary</strong>: Identifies the acting account as <code>App Name (u/app-slug — Confirmed Devvit App)</code> and displays the correlated <code>addremovalreason</code> or removal log detail under <strong>Why</strong>.</li>
+<li><strong>Confirmed Evidence</strong>: Merges the deduplicated <code>[ModAction trigger + Moderation log]</code> removal entry, the <code>[Removal reason log]</code>, the correlated <code>[Removal comment]</code>, and any <code>[Item mod note]</code>.</li>
+</ul>
+<h3>Example 3: Generic <code>"reddit"</code> Removal on a Post</h3>
+<ul>
+<li><strong>Summary</strong>: States <code>Removed or filtered by Reddit platform systems (category: "reddit")</code> and <code>Why: Specific filter or trigger reason is not exposed by Reddit.</code></li>
+<li><strong>Possible Explanations</strong>: Notes that Reddit spam filtering, sitewide link/domain filtering, or an enabled Safety Filter (Reputation, Harassment, Ban Evasion, Mature Content, or Crowd Control) may have acted, while confirming Reddit does not expose the specific filter name.</li>
+</ul>
+<h3>Example 4: Comment Collapsed by Crowd Control</h3>
+<ul>
+<li><strong>Summary</strong>: States <code>Comment collapsed by Crowd Control (not removed)</code> and <code>Current status: Collapsed by Crowd Control (still live; not removed).</code></li>
+</ul>
+<hr>
+<h2>Known Limitations</h2>
+<ul>
+<li><strong>Reddit Safety Filter Granularity</strong>: Devvit APIs do not expose whether Reputation Filter, Harassment Filter, Ban Evasion Filter, Mature Content Filter, or Reddit's spam filter triggered a specific removal.</li>
+<li>**Comments Lack <code>removedByCategory</code>**: Reddit's Devvit <code>Comment</code> API does not provide <code>removedByCategory</code> or <code>removedBy</code>. Capture of <code>onCommentDelete</code> helps classify admin, legal, spam, explicit content, and author deletions occurring after installation.</li>
+<li><strong>Third-Party OAuth Bots</strong>: Non-Devvit bots run on standard Reddit user accounts and cannot be reliably distinguished from human moderators via Reddit's API.</li>
+<li><strong>Moderation Log Window</strong>: Live log scans are bounded to <code>50</code> or <code>100</code> recent entries to keep desktop, tablet, and mobile response times fast. Very old actions outside that window will not appear in live log scans.</li>
+<li><strong>Pre-Installation Events</strong>: Trigger-based evidence (AutoModerator filter reasons, <code>ModAction</code> account types, and <code>PostDelete</code>/<code>CommentDelete</code> classifications) is only captured after QueueClue is installed.</li>
+</ul>
+<hr>
+<h2>Troubleshooting</h2>
+<ul>
+<li><strong>Moderation log shows no matching action</strong>: In active subreddits, older actions may fall beyond the <code>50</code>-entry default scan depth. Switch <strong>Moderation Log Scan Depth</strong> to <code>100</code> in <strong>Mod Tools &gt; Installed Apps &gt; QueueClue</strong>. Note that Reddit Trust &amp; Safety (<code>anti_evil_ops</code>), Legal removals, and some Reddit automated removals are never written to the subreddit moderation log.</li>
+<li><strong>Moderation log lookup failed</strong>: QueueClue explicitly reports when a moderation log lookup fails rather than saying no action was found. Retry after a moment and verify QueueClue remains installed with moderator permissions.</li>
+<li><strong>AutoModerator filtered an item, but no rule reason appears</strong>: Either the AutoModerator rule does not define an <code>action_reason</code>, the item was filtered before QueueClue was installed, the 30-day cache expired, or the author deleted the item (which purges the cached reason). Enable <strong>Show author signals and recent mod notes</strong> to inspect account age and karma signals alongside the item.</li>
+<li><strong>QueueClue says it is disabled for posts or comments</strong>: Open <strong>Mod Tools &gt; Installed Apps &gt; QueueClue</strong> and verify <strong>Enable for posts</strong> and <strong>Enable for comments</strong> are turned on.</li>
+<li><strong>Authorization denied message</strong>: Confirm you are signed in to a moderator account with <code>all</code> or <code>posts</code> permissions on the subreddit where the post or comment lives.</li>
+<li><strong>Need additional help</strong>: Post in <a href="https://www.reddit.com/r/grantdb">r/grantdb</a> with the app name (<code>queueclue</code>), what you expected, what happened, and any error details.</li>
+</ul>
