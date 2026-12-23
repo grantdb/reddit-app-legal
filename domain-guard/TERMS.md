@@ -1,12 +1,20 @@
-# Terms of Service for domain-guard
+# Terms of Service - DomainGuard
 
-Last updated: May 6, 2026
+Last Updated: December 22, 2026
 
-## Acceptance of Terms
-By installing and using this Devvit application, you agree to these Terms of Service.
+## 1. Acceptance of Terms
+By installing or using **DomainGuard** ("the Application") on Reddit, you agree to be bound by these Terms of Service.
 
-## Usage
-This application is provided "as is" and is designed to run within the Reddit Developer Platform (Devvit). You must comply with Reddit's overall Terms of Service and Developer policies when using this app.
+## 2. Description of Service
+DomainGuard is a subreddit moderation application built on the Reddit Developer Platform (Devvit) that helps moderators enforce configurable URL and domain allowlist, required-link, and blocklist policies, test rules safely in Test Mode, and automatically recheck held posts after author edits.
 
-## Liability
-The developer is not responsible for any actions taken by this application within your subreddit, including but not limited to content removal or moderation actions. Use at your own risk.
+## 3. Moderator Access & Compliance
+- You must comply with Reddit's User Agreement, Content Policy, Developer Terms, and Moderator Code of Conduct.
+- Dashboard access and rule management are restricted to authorized moderators of the installed subreddit.
+- Moderators are solely responsible for the rules, actions, comment templates, and Modmail notices configured within their community.
+
+## 4. Limitation of Liability
+The Application is provided "as is" without warranties of any kind. The developer is not liable for any damages, unintended moderation actions, or losses arising from the use or configuration of the Application.
+
+## 5. Contact & Support
+For support, bug reports, or inquiries, post in [r/grantdb](https://www.reddit.com/r/grantdb).

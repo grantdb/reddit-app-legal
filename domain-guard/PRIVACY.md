@@ -1,14 +1,31 @@
-# Privacy Policy for domain-guard
+# Privacy Policy - DomainGuard
 
-Last updated: May 6, 2026
+Last Updated: December 22, 2026
 
-This Privacy Policy describes how this Devvit application collects, uses, and shares information.
+## 1. Information Processed
+When installed in a subreddit and triggered by post/comment submissions, post edits, post deletions, moderation actions, scheduled rechecks, or moderator dashboard requests, **DomainGuard** reads only the Reddit data necessary to enforce your subreddit's configured domain rules:
+- Post and comment identifiers (`t3_...`, `t1_...`), subreddit ID and name, titles, URLs, body text, post flair text, and permalinks.
+- Author username and, when a rule uses **Max Risk Score**, on-demand author profile signals (account age, subreddit karma, recent community mod notes, and up to 10 recent user posts) used solely to compute a numeric risk score (`0–100`).
+- Subreddit moderator membership (to verify dashboard access and enforce **Moderators Exempt**).
+- Moderation action metadata (`approvelink`, `approvecomment`, `removelink`, `spamlink`) to sync moderator approvals and queue state.
 
-## Information Collection
-This application operates on the Reddit platform and may process public data within the context of its authorized subreddit installations. It does not collect or store persistent Personal Identifiable Information (PII) beyond what is necessary to fulfill its moderation and utility functions (e.g., caching domain rules and match logs).
+## 2. Storage & Security
+DomainGuard stores operational state exclusively inside Reddit's subreddit-scoped Devvit Redis storage:
+- **Rules & Settings**: Subreddit domain rules, allowlist/blocklist patterns, notification templates, and lifecycle settings saved by moderators.
+- **Activity Log**: Up to 500 recent match entries per subreddit (content ID, content type, author username, matched rule, matched domain, violation type, action executed, timestamp, and permalink).
+- **Tracked Held Posts**: Up to 500 active submissions held via `Filter` or `Silent Temp Remove` (post ID, author username, matched rule/domain, post title, permalink, notification comment ID, and grace-period timestamps).
+- **Approved-Domain Baselines**: Approved item markers and normalized domain lists for moderator-approved or auto-approved items, automatically expiring after 30 days.
+- **Operational Caches & Counters**: Event deduplication markers (1 hour TTL), short trigger locks (15 seconds + optional post check delay), moderator list cache (5 minutes TTL), numeric risk-score cache (15 minutes TTL), repeat-strike counters (7 days TTL), Test Mode Modmail throttle counters (2 hours TTL), and last scheduled recheck summary (30 days TTL).
 
-## Data Usage
-Data is used solely for the purpose of the app's functionality (e.g., matching domains and executing moderation actions).
+DomainGuard makes **zero external HTTP requests** and never transmits, exports, or sells any data to third-party servers or external databases. All dashboard endpoints enforce server-side moderator verification.
 
-## Contact
-If you have questions about this privacy policy, please contact the developer via Reddit.
+## 3. Data Retention & Deletion
+- Tracked held-post entries are removed automatically when a post is approved, manually removed, expires after its grace period, or is deleted (`onPostDelete`).
+- All caches, approval baselines, strike counters, and deduplication markers expire automatically via Redis TTLs.
+- Rules, logs, and settings are isolated per subreddit installation and are cleared by Reddit when the app is uninstalled or when subreddit data is purged.
+
+## 4. Updates to This Policy
+This Privacy Policy may be updated periodically to reflect application improvements or Reddit platform policy updates.
+
+## 5. Contact
+For privacy questions or support, post in [r/grantdb](https://www.reddit.com/r/grantdb).
