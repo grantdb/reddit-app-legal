@@ -3,39 +3,42 @@
 # DomainGuard
 
 Category: Security  
-Version: v0.0.186  
+Version: v0.0.187  
 Visibility: Unlisted  
 Summary: Professional URL and domain moderation engine with singleton architecture and hardened API gates.
 
 ## Overview
-Professional URL and domain moderation engine with singleton architecture and hardened API gates.
+Professional URL and domain moderation engine with singleton architecture and hardened API gates. See the Full User Guide for complete installation steps, practical examples, and troubleshooting.
 
 ## Key Features
-- Not documented yet.
+- See the Full User Guide (https://www.reddit.com/r/grantdb/wiki/domain-guard/) for a full overview of features and workflows.
 
 ## Permissions Used
-- reddit: Reddit API access (moderation actions, post/comment fetching, modmail)
-- redis: Redis key-value storage (state tracking, caching, strike memory)
+- reddit: Reddit API access (declared in devvit.json; source uses Reddit read and moderation/write methods — see Automation Capabilities)
+- redis: Reddit Redis storage (declared in devvit.json and verified in source; see Data Storage for categories and retention)
 
 ## Triggers and Activation
+### Event Triggers
+- PostCreate: Routed via devvit.json triggers to /internal/trigger/post.
+- PostSubmit: Routed via devvit.json triggers to /internal/trigger/post.
+- PostUpdate: Routed via devvit.json triggers to /internal/trigger/post-update.
+- PostDelete: Routed via devvit.json triggers to /internal/trigger/post-delete.
+- CommentCreate: Routed via devvit.json triggers to /internal/trigger/comment.
+- CommentSubmit: Routed via devvit.json triggers to /internal/trigger/comment.
+- ModAction: Routed via devvit.json triggers to /internal/trigger/modaction.
+- AppInstall: Routed via devvit.json triggers to /internal/on-app-install.
+- AppUpgrade: Routed via devvit.json triggers to /internal/on-app-install.
+
 ### Menu Actions
-- PostCreate: Delivered by Reddit event router to endpoint /internal/trigger/post.
-- PostSubmit: Delivered by Reddit event router to endpoint /internal/trigger/post.
-- PostUpdate: Delivered by Reddit event router to endpoint /internal/trigger/post-update.
-- PostDelete: Delivered by Reddit event router to endpoint /internal/trigger/post-delete.
-- CommentCreate: Delivered by Reddit event router to endpoint /internal/trigger/comment.
-- CommentSubmit: Delivered by Reddit event router to endpoint /internal/trigger/comment.
-- ModAction: Delivered by Reddit event router to endpoint /internal/trigger/modaction.
-- AppInstall: Delivered by Reddit event router to endpoint /internal/on-app-install.
-- AppUpgrade: Delivered by Reddit event router to endpoint /internal/on-app-install.
+- DomainGuard Dashboard: Open the domain moderation dashboard. (Location: subreddit)
 
 ### Custom Post Types and Entrypoints
-- Features interactive custom post UI or Block views rendered natively on Reddit. (Entrypoint: src/main.ts)
+- Features interactive custom post UI rendered natively on Reddit. (Entrypoint: index.html)
 
 ## Settings Reference
-Subreddit moderators configure the app in Mod Tools -> App Settings.
+Subreddit moderators configure the app in Mod Tools -> Installed Apps.
 
-- droidappshowcase: Paused (success, default: -). Paused
+- No custom app settings.
 
 ## Automation Capabilities
 - Submits Automated Comments: Yes — Posts automated comments on target submissions.
@@ -46,25 +49,23 @@ Subreddit moderators configure the app in Mod Tools -> App Settings.
 - Updates User or Post Flair: No — Does not update flair.
 
 ## Data Storage
-This app utilizes Reddit Redis storage for state management, caching, and rate limiting.
+This app declares Reddit Redis storage.
 
-- Key-Value Strings (deduplication & cooldown markers)
-- Hashes (structured records & alias indices)
-- Sorted Sets (time-series audit logs)
-- Key patterns: t3_post1:edit:1, t1_comment1:create:1, t3_dm_blocked:create:1, t3_quiet_remove:create:1, t3_temp_post:create:1, t3_dryrun_rule:create:1
+- Storage category: Subreddit-scoped key-value records (get/set operations)
+- Storage category: Structured hash records (hGet/hSet operations)
+- Storage category: Time- or score-indexed sorted sets (zAdd/zRange operations)
+- Retention: Automatic Redis key expiration verified in source (7/30 day(s), 6 hour(s) TTL detected; see Privacy Policy for per-category retention).
+- Deletion behavior: Verified Redis key deletion/pruning operations (del/hDel/zRem) in source.
 
 ## Setup and Usage
-- Add DomainGuard to your subreddit from the Reddit App Directory.
-- Open your subreddit menu (`...`) and select DomainGuard Dashboard to create your allowlist or blocklist rules and adjust settings.
-- Test your rules in the built-in Test Console or Test Mode (Log Only)**, then switch to Live Mode.
+- See the Full User Guide (https://www.reddit.com/r/grantdb/wiki/domain-guard/) for complete setup, configuration, and usage instructions.
 
 ## Troubleshooting
-- Check app console logs via devvit logs <subreddit> for real-time diagnostic output.
-- Ensure all required app settings and API keys are properly configured in Mod Tools.
+- Full Guide: See the Full User Guide (https://www.reddit.com/r/grantdb/wiki/domain-guard/) for troubleshooting and practical examples.
 
 ## Version History
 0.0.186 — 2026-12-21
-- Bound fallback post.comments scan to 50 comments via .get(50) and add Cache-Control: no-store headers.
+- Bound fallback post.comments scan to 50 comments via.get(50) and add Cache-Control: no-store headers.
 
 0.0.185 — 2026-12-19
 - Guard admin takedowns (removedByCategory pre-check + 7 PERMISSION_DENIED [ADMIN_TAKEDOWN_SKIP] handler in executeAction/recheck), trim per-request/dedup/debug/0-post recheck log spam (>90% reduction), and remove raw u/usernames from routine logs.
@@ -73,7 +74,7 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 - Add configurable minutes/hours Time Between Checks with Devvit Web scheduler task registration, ignore self-triggered filter spamlink modactions, add subreddit modmail fallback for DM-restricted users, omit SPAM_WARNING label on non-spam removals, and fix deleteRule resurrection bug.
 
 ## Links
+- [Full User Guide](https://www.reddit.com/r/grantdb/wiki/domain-guard/)
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/domain-guard/TERMS.md)
 - [Privacy Policy](https://github.com/grantdb/reddit-app-legal/blob/main/domain-guard/PRIVACY.md)
-- [GitHub Repository](https://github.com/grantdb/domain-guard)
 - [Support](https://www.reddit.com/r/grantdb)

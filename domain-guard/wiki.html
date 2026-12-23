@@ -2,40 +2,43 @@
 <h1>DomainGuard</h1>
 
 <p>Category: Security<br>
-Version: v0.0.186<br>
+Version: v0.0.187<br>
 Visibility: Unlisted<br>
 Summary: Professional URL and domain moderation engine with singleton architecture and hardened API gates.</p>
 
 <h2>Overview</h2>
-<p>Professional URL and domain moderation engine with singleton architecture and hardened API gates.</p>
+<p>Professional URL and domain moderation engine with singleton architecture and hardened API gates. See the Full User Guide for complete installation steps, practical examples, and troubleshooting.</p>
+
+<h2>Key Features</h2>
+<ul>
+<li>See the Full User Guide (https://www.reddit.com/r/grantdb/wiki/domain-guard/) for a full overview of features and workflows.</li>
+</ul>
 
 <h2>Permissions Used</h2>
 <ul>
-<li>reddit: Reddit API access (moderation actions, post/comment fetching, modmail)</li>
-<li>redis: Redis key-value storage (state tracking, caching, strike memory)</li>
+<li>reddit: Reddit API access (declared in devvit.json; source uses Reddit read and moderation/write methods — see Automation Capabilities)</li>
+<li>redis: Reddit Redis storage (declared in devvit.json and verified in source; see Data Storage for categories and retention)</li>
 </ul>
 
 <h2>Triggers and Activation</h2>
 <h3>Event Triggers</h3>
 <ul>
-<li>PostCreate: Delivered by Reddit event router to endpoint /internal/trigger/post.</li>
-<li>PostSubmit: Delivered by Reddit event router to endpoint /internal/trigger/post.</li>
-<li>PostUpdate: Delivered by Reddit event router to endpoint /internal/trigger/post-update.</li>
-<li>PostDelete: Delivered by Reddit event router to endpoint /internal/trigger/post-delete.</li>
-<li>CommentCreate: Delivered by Reddit event router to endpoint /internal/trigger/comment.</li>
-<li>CommentSubmit: Delivered by Reddit event router to endpoint /internal/trigger/comment.</li>
-<li>ModAction: Delivered by Reddit event router to endpoint /internal/trigger/modaction.</li>
-<li>AppInstall: Delivered by Reddit event router to endpoint /internal/on-app-install.</li>
-<li>AppUpgrade: Delivered by Reddit event router to endpoint /internal/on-app-install.</li>
+<li>PostCreate: Routed via devvit.json triggers to /internal/trigger/post.</li>
+<li>PostSubmit: Routed via devvit.json triggers to /internal/trigger/post.</li>
+<li>PostUpdate: Routed via devvit.json triggers to /internal/trigger/post-update.</li>
+<li>PostDelete: Routed via devvit.json triggers to /internal/trigger/post-delete.</li>
+<li>CommentCreate: Routed via devvit.json triggers to /internal/trigger/comment.</li>
+<li>CommentSubmit: Routed via devvit.json triggers to /internal/trigger/comment.</li>
+<li>ModAction: Routed via devvit.json triggers to /internal/trigger/modaction.</li>
+<li>AppInstall: Routed via devvit.json triggers to /internal/on-app-install.</li>
+<li>AppUpgrade: Routed via devvit.json triggers to /internal/on-app-install.</li>
+</ul>
+<h3>Menu Actions</h3>
+<ul>
+<li>DomainGuard Dashboard: Open the domain moderation dashboard. (Location: subreddit)</li>
 </ul>
 <h3>Custom Post Types and Entrypoints</h3>
-<p>Features interactive custom post UI or Block views rendered natively on Reddit. Entrypoint: src/main.ts</p>
-
-<h2>Settings Reference</h2>
-<p>Subreddit moderators configure the app in Mod Tools -&gt; App Settings.</p>
-<ul>
-<li>droidappshowcase: Paused (success, default: -). Paused</li>
-</ul>
+<p>Features interactive custom post UI rendered natively on Reddit. Entrypoint: index.html</p>
 
 <h2>Automation Capabilities</h2>
 <ul>
@@ -48,39 +51,37 @@ Summary: Professional URL and domain moderation engine with singleton architectu
 </ul>
 
 <h2>Data Storage</h2>
-<p>This app utilizes Reddit Redis storage for state management, caching, and rate limiting.</p>
+<p>This app declares Reddit Redis storage.</p>
 <ul>
-<li>Key-Value Strings (deduplication & cooldown markers)</li>
-<li>Hashes (structured records & alias indices)</li>
-<li>Sorted Sets (time-series audit logs)</li>
-<li>Key patterns: t3_post1:edit:1, t1_comment1:create:1, t3_dm_blocked:create:1, t3_quiet_remove:create:1, t3_temp_post:create:1, t3_dryrun_rule:create:1</li>
+<li>Storage category: Subreddit-scoped key-value records (get/set operations)</li>
+<li>Storage category: Structured hash records (hGet/hSet operations)</li>
+<li>Storage category: Time- or score-indexed sorted sets (zAdd/zRange operations)</li>
+<li>Retention: Automatic Redis key expiration verified in source (7/30 day(s), 6 hour(s) TTL detected; see Privacy Policy for per-category retention).</li>
+<li>Deletion behavior: Verified Redis key deletion/pruning operations (del/hDel/zRem) in source.</li>
 </ul>
 
 <h2>Setup and Usage</h2>
 <ul>
-<li>Add DomainGuard to your subreddit from the Reddit App Directory.</li>
-<li>Open your subreddit menu (`...`) and select DomainGuard Dashboard to create your allowlist or blocklist rules and adjust settings.</li>
-<li>Test your rules in the built-in Test Console or Test Mode (Log Only)**, then switch to Live Mode.</li>
+<li>See the Full User Guide (https://www.reddit.com/r/grantdb/wiki/domain-guard/) for complete setup, configuration, and usage instructions.</li>
 </ul>
 
 <h2>Troubleshooting</h2>
 <ul>
-<li>Check console logs via devvit logs &lt;subreddit&gt; for real-time diagnostic output.</li>
-<li>Ensure all required app settings and API keys are properly configured in Mod Tools.</li>
+<li>Full Guide: See the Full User Guide (https://www.reddit.com/r/grantdb/wiki/domain-guard/) for troubleshooting and practical examples.</li>
 </ul>
 
 <h2>Version History</h2>
 <p>0.0.186 — 2026-12-21<br>
-Bound fallback post.comments scan to 50 comments via .get(50) and add Cache-Control: no-store headers.</p>
+Bound fallback post.comments scan to 50 comments via.get(50) and add Cache-Control: no-store headers.</p>
 <p>0.0.185 — 2026-12-19<br>
-Guard admin takedowns (removedByCategory pre-check + 7 PERMISSION_DENIED [ADMIN_TAKEDOWN_SKIP] handler in executeAction/recheck), trim per-request/dedup/debug/0-post recheck log spam (>90% reduction), and remove raw u/usernames from routine logs.</p>
+Guard admin takedowns (removedByCategory pre-check + 7 PERMISSION_DENIED [ADMIN_TAKEDOWN_SKIP] handler in executeAction/recheck), trim per-request/dedup/debug/0-post recheck log spam (&gt;90% reduction), and remove raw u/usernames from routine logs.</p>
 <p>0.0.184 — 2026-12-16<br>
 Add configurable minutes/hours Time Between Checks with Devvit Web scheduler task registration, ignore self-triggered filter spamlink modactions, add subreddit modmail fallback for DM-restricted users, omit SPAM_WARNING label on non-spam removals, and fix deleteRule resurrection bug.</p>
 
 <h2>Links</h2>
 <ul>
+<li><a href="https://www.reddit.com/r/grantdb/wiki/domain-guard/">Full User Guide</a></li>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/domain-guard/TERMS.md">Terms of Service</a></li>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/domain-guard/PRIVACY.md">Privacy Policy</a></li>
-<li><a href="https://github.com/grantdb/domain-guard">GitHub Repository</a></li>
 <li><a href="https://www.reddit.com/r/grantdb">Support</a></li>
 </ul>
