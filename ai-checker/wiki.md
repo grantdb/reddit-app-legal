@@ -5,17 +5,17 @@
 Category: Security  
 Version: v0.0.94  
 Visibility: Public  
-Summary: Moderator-triggered AI detection engine. Upgraded to native Gemini 1.5 Flash for high-speed analysis.
+Summary: Zero-API local forensics and smart hybrid multi-provider AI content detection engine (Local Forensics, Gemini 3.5 Flash-Lite, Sightengine, Hive, GPTZero).
 
 ## Overview
-Moderator-triggered AI detection engine. Upgraded to native Gemini 1.5 Flash for high-speed analysis.
+Zero-API local forensics and smart hybrid multi-provider AI content detection engine (Local Forensics, Gemini 3.5 Flash-Lite, Sightengine, Hive, GPTZero).
 
 ## Key Features
 - Not documented yet.
 
 ## Permissions Used
 - reddit: Reddit API access (moderation actions, post/comment fetching, modmail)
-- redis: Redis key-value storage (state tracking, caching, strike memory)
+- redis: Redis key-value storage (deduplication locks, hourly rate-limit counters, short-TTL moderator list cache)
 - http: External HTTP Fetch access [Domains: generativelanguage.googleapis.com, api.gptzero.me, api.sightengine.com, api.thehive.ai, i.redd.it, preview.redd.it, external-preview.redd.it, i.imgur.com]
 
 ## Triggers and Activation
@@ -57,7 +57,7 @@ Subreddit moderators configure the app in Mod Tools -> App Settings.
 - Submits Automated Comments: Yes — Posts automated comments on target submissions.
 - Attaches Removal Notes: No — Does not attach removal notes.
 - Approves Content: No — Does not approve content.
-- Removes or Filters Content: Yes — Removes or filters non-compliant submissions.
+- Removes or Filters Content: No - Does not automatically remove or filter submissions.
 - Dispatches Modmail Alerts: Yes — Sends modmail notifications.
 - Updates User or Post Flair: No — Does not update flair.
 
@@ -89,5 +89,4 @@ This app utilizes Reddit Redis storage for state management, caching, and rate l
 ## Links
 - [Terms of Service](https://github.com/grantdb/reddit-app-legal/blob/main/ai-checker/TERMS.md)
 - [Privacy Policy](https://github.com/grantdb/reddit-app-legal/blob/main/ai-checker/PRIVACY.md)
-- [GitHub Repository](https://github.com/grantdb/ai-checker)
 - [Support](https://www.reddit.com/r/grantdb)

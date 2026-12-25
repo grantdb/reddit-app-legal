@@ -1,16 +1,16 @@
 # Terms of Service for AI Checker
 
-Effective Date: April 28, 2026
+Effective Date: December 25, 2026
 
 ## 1. Acceptance of Terms
 By installing the `ai-checker` Devvit application on a subreddit you moderate, you agree to be bound by these Terms of Service and the Reddit User Agreement.
 
 ## 2. Description of Service
-`ai-checker` is a moderator tool that provides automated AI detection indicators for Reddit posts using third-party APIs.
+`ai-checker` is a moderator tool that provides AI content detection indicators for Reddit posts using built-in local forensics and optional third-party APIs.
 
 - **Indicative Only:** The results provided by the app are automated indicators and do not constitute a final moderation decision.
-- **Third-Party Dependency:** The app relies on external services (GPTZero, Sightengine, Hive). We are not responsible for the uptime or accuracy of these third-party providers.
-- **Manual Trigger:** The app is manually triggered by moderators and does not perform automated removals.
+- **Local & Optional Third-Party Engines:** The app runs built-in local metadata/text forensics and optionally connects to moderator-configured external services (Google Gemini, GPTZero, Sightengine, Hive). We are not responsible for the uptime or accuracy of third-party providers.
+- **Trigger Modes:** Moderators can run scans manually from the post menu or optionally enable delayed automated scanning on new posts. The app does not perform automated removals or bans.
 
 ## 3. Usage Restrictions
 - You may not use this app to harass users or violate Reddit's Content Policy.
@@ -23,4 +23,4 @@ The app developer is not liable for any incorrect detection results, false posit
 The developer reserves the right to update or discontinue the service to maintain compliance with Reddit platform standards.
 
 ## 6. Contact
-For support or feedback, please contact the developer via Reddit.
+For support or feedback, post in [r/grantdb](https://www.reddit.com/r/grantdb).

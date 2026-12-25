@@ -4,15 +4,15 @@
 <p>Category: Security<br>
 Version: v0.0.94<br>
 Visibility: Public<br>
-Summary: Moderator-triggered AI detection engine. Upgraded to native Gemini 1.5 Flash for high-speed analysis.</p>
+Summary: Zero-API local forensics and smart hybrid multi-provider AI content detection engine (Local Forensics, Gemini 3.5 Flash-Lite, Sightengine, Hive, GPTZero).</p>
 
 <h2>Overview</h2>
-<p>Moderator-triggered AI detection engine. Upgraded to native Gemini 1.5 Flash for high-speed analysis.</p>
+<p>Zero-API local forensics and smart hybrid multi-provider AI content detection engine (Local Forensics, Gemini 3.5 Flash-Lite, Sightengine, Hive, GPTZero).</p>
 
 <h2>Permissions Used</h2>
 <ul>
 <li>reddit: Reddit API access (moderation actions, post/comment fetching, modmail)</li>
-<li>redis: Redis key-value storage (state tracking, caching, strike memory)</li>
+<li>redis: Redis key-value storage (deduplication locks, hourly rate-limit counters, short-TTL moderator list cache)</li>
 <li>http: External HTTP Fetch access [Domains: generativelanguage.googleapis.com, api.gptzero.me, api.sightengine.com, api.thehive.ai, i.redd.it, preview.redd.it, external-preview.redd.it, i.imgur.com]</li>
 </ul>
 
@@ -62,7 +62,7 @@ Summary: Moderator-triggered AI detection engine. Upgraded to native Gemini 1.5 
 <li>Submits Automated Comments: Yes — Posts automated comments on target submissions.</li>
 <li>Attaches Removal Notes: No — Does not attach removal notes.</li>
 <li>Approves Content: No — Does not approve content.</li>
-<li>Removes or Filters Content: Yes — Removes or filters non-compliant submissions.</li>
+<li>Removes or Filters Content: No - Does not automatically remove or filter submissions.</li>
 <li>Dispatches Modmail Alerts: Yes — Sends notifications or summaries to modmail.</li>
 <li>Updates User or Post Flair: No — Does not update flair.</li>
 </ul>
@@ -99,6 +99,5 @@ Add zero-API LocalForensicAdapter (C2PA, Stable Diffusion/ComfyUI/Midjourney/Fir
 <ul>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/ai-checker/TERMS.md">Terms of Service</a></li>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/ai-checker/PRIVACY.md">Privacy Policy</a></li>
-<li><a href="https://github.com/grantdb/ai-checker">GitHub Repository</a></li>
 <li><a href="https://www.reddit.com/r/grantdb">Support</a></li>
 </ul>
