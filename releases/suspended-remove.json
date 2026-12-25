@@ -1,16 +1,16 @@
 {
   "slug": "suspended-remove",
   "title": "Suspended Remove",
-  "version": "1.0.114",
-  "date": "2026-12-21",
+  "version": "1.0.115",
+  "date": "2026-12-25",
   "category": "Security",
   "description": "High-precision account purification engine. Fleet-wide security infrastructure.",
   "visibility": "Public",
-  "notes": "- Scrub raw u/authorName interpolation from routine console logs (Zero-PII compliance).",
-  "postTitle": "[App Update] Suspended Remove v1.0.114 Released",
-  "postBody": "# Suspended Remove v1.0.114 is Now Available\n\n> **High-precision account purification engine. Fleet-wide security infrastructure.**\n\n---\n\n### What's New in v1.0.114\n- Scrub raw u/authorName interpolation from routine console logs (Zero-PII compliance).\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Security\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/suspended-remove)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/suspended-remove)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Suspended Remove** and click **Update** (or verify it displays `v1.0.114`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
+  "notes": "- Improved removal reason and queue note reliability by re-attaching notes after Reddit finishes recording delayed removals.; Improved internal diagnostics for removal reason attachment outcomes.",
+  "noteSource": "explicit_public_release_notes",
+  "postTitle": "[App Update] Suspended Remove v1.0.115 Released",
+  "postBody": "# Suspended Remove v1.0.115 is Now Available\n\n> **High-precision account purification engine. Fleet-wide security infrastructure.**\n\n---\n\n### What's New in v1.0.115\n- Improved removal reason and queue note reliability by re-attaching notes after Reddit finishes recording delayed removals.; Improved internal diagnostics for removal reason attachment outcomes.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Security\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/suspended-remove)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/suspended-remove)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** -> **Installed Apps**.\n2. Find **Suspended Remove** and click **Update** (or verify it displays `v1.0.115`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
   "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/suspended-remove",
-  "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/suspended-remove-flowchart.png",
   "directoryUrl": "https://developers.reddit.com/apps/suspended-remove",
-  "generatedAt": "2026-12-21T04:57:28.456Z"
+  "generatedAt": "2026-12-25T11:58:50.590Z"
 }
