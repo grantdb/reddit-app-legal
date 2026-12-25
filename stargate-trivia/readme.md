@@ -17,6 +17,14 @@ Stargate Trivia lets moderators publish an interactive trivia challenge directly
 
 ---
 
+## Quick Setup
+
+1. Add **Stargate Trivia** to your subreddit from the Reddit App Directory.
+2. Open the subreddit menu (`...`) and select **Create Stargate Trivia Post**.
+3. Players can tap the post right away to play and compete on the leaderboard.
+
+---
+
 ## How It Works
 
 ### 1. Launch a Trivia Post
@@ -30,14 +38,6 @@ Stargate Trivia lets moderators publish an interactive trivia challenge directly
 ### 3. Save High Scores
 
 - Completed rounds validate and record each player's personal best score on the post's live leaderboard, and players can immediately view rankings or play another round.
-
----
-
-## Quick Setup
-
-1. Add **Stargate Trivia** to your subreddit from the Reddit App Directory.
-2. Open the subreddit menu (`...`) and select **Create Stargate Trivia Post**.
-3. Players can tap the post right away to play and compete on the leaderboard.
 
 ---
 

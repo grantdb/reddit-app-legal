@@ -2,70 +2,83 @@
 <h1>Stargate Trivia</h1>
 
 <p>Category: Interactive<br>
-Version: v0.0.138<br>
+Version: v0.0.139<br>
 Visibility: Public<br>
 Summary: Interactive trivia engine with rich UI and global leaderboards.</p>
 
 <h2>Overview</h2>
 <p>Interactive trivia engine with rich UI and global leaderboards.</p>
 
+<h2>Key Features</h2>
+<ul>
+<li>Curated Stargate Question Pool: Randomized 10-question rounds drawn from a franchise trivia library for both casual viewers and deep lore fans.</li>
+<li>Persistent Post Leaderboards: Tracks personal bests and top community scores per trivia post with paginated rankings.</li>
+<li>Feed Card to Full View: Clean non-scrolling Feed Card launches directly into full-screen gameplay on desktop and mobile.</li>
+<li>Zero Ongoing Upkeep: Sessions, answer feedback, score validation, and leaderboard updates run automatically once the post is launched.</li>
+</ul>
+
 <h2>Permissions Used</h2>
 <ul>
-<li>reddit: Reddit API access (moderation actions, post/comment fetching, modmail)</li>
-<li>redis: Redis key-value storage (state tracking, caching, strike memory)</li>
+<li>reddit: Reddit API access (declared in devvit.json; source verified as read-only Reddit lookups with no automated moderation writes)</li>
+<li>redis: Reddit Redis storage (declared in devvit.json and verified in source; see Data Storage for categories and retention)</li>
 </ul>
 
 <h2>Triggers and Activation</h2>
 <h3>Event Triggers</h3>
 <ul>
-<li>AppInstall: Delivered by Reddit event router to endpoint /internal/on-app-install.</li>
+<li>AppInstall: Routed via devvit.json triggers to /internal/on-app-install.</li>
+</ul>
+<h3>Menu Actions</h3>
+<ul>
+<li>Create Stargate Trivia Post: Launch a new Stargate Trivia challenge post (Location: subreddit)</li>
 </ul>
 <h3>Custom Post Types and Entrypoints</h3>
-<p>Features interactive custom post UI or Block views rendered natively on Reddit. Entrypoint: src/main.ts</p>
+<p>Features interactive custom post UI rendered natively on Reddit. Entrypoint: inline.html</p>
 
 <h2>Automation Capabilities</h2>
 <ul>
 <li>Submits Automated Comments: No — Does not submit automated comments.</li>
 <li>Attaches Removal Notes: No — Does not attach removal notes.</li>
 <li>Approves Content: No — Does not approve content.</li>
-<li>Removes or Filters Content: Yes — Removes or filters non-compliant submissions.</li>
+<li>Removes or Filters Content: No — Does not remove or filter content.</li>
 <li>Dispatches Modmail Alerts: No — Does not send modmail notifications.</li>
 <li>Updates User or Post Flair: No — Does not update flair.</li>
 </ul>
 
 <h2>Data Storage</h2>
-<p>This app utilizes Reddit Redis storage for state management, caching, and rate limiting.</p>
+<p>This app declares Reddit Redis storage.</p>
 <ul>
-<li>Key-Value Strings (deduplication & cooldown markers)</li>
-<li>Sorted Sets (time-series audit logs)</li>
-<li>Key patterns: node:http, node:events</li>
+<li>Storage category: Subreddit-scoped key-value records (get/set operations)</li>
+<li>Storage category: Time- or score-indexed sorted sets (zAdd/zRange operations)</li>
+<li>Retention: Automatic Redis key expiration (expire/TTL) verified in source (see Privacy Policy for exact retention durations).</li>
+<li>Deletion behavior: Verified Redis key deletion/pruning operations (del/hDel/zRem) in source.</li>
 </ul>
 
 <h2>Setup and Usage</h2>
 <ul>
 <li>Add Stargate Trivia to your subreddit from the Reddit App Directory.</li>
-<li>Open the subreddit menu (`...`) and select Create Stargate Trivia Post.</li>
+<li>Open the subreddit menu (<code>...</code>) and select Create Stargate Trivia Post.</li>
 <li>Players can tap the post right away to play and compete on the leaderboard.</li>
 </ul>
 
 <h2>Troubleshooting</h2>
 <ul>
-<li>Check console logs via devvit logs &lt;subreddit&gt; for real-time diagnostic output.</li>
-<li>Ensure all required app settings and API keys are properly configured in Mod Tools.</li>
+<li>Check console logs via <code>devvit logs &lt;subreddit&gt;</code> for real-time diagnostic output.</li>
+<li>Verify app settings in Mod Tools -&gt; Installed Apps.</li>
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.139 — 2026-12-24<br>
+Return structured HTTP 400 (SESSION_EXPIRED) and HTTP 409 (SESSION_ALREADY_USED) responses with console.warn logging instead of throwing uncaught errors on invalid or duplicate score submissions, consume session tokens only after score validation, refresh session tokens on Play Again, guard against double submissions, and fix mobile Leaderboard bottom controls clipping out of view across Feed Card and Full View.</p>
 <p>0.0.138 — 2026-12-21<br>
-Consume one-time session token via redis.del() upon score submission.</p>
+Consume one-time session token via redis.del upon score submission.</p>
 <p>0.0.137 — 2026-12-21<br>
 Add Cache-Control: no-store, no-cache, must-revalidate and Pragma: no-cache headers to writeJSON responses for Android/tablet WebView freshness.</p>
-<p>0.0.136 — 2026-12-17<br>
-Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.</p>
 
 <h2>Links</h2>
 <ul>
+<li><a href="https://www.reddit.com/r/grantdb/wiki/stargate-trivia/">Full User Guide</a></li>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/stargate-trivia/TERMS.md">Terms of Service</a></li>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/stargate-trivia/PRIVACY.md">Privacy Policy</a></li>
-<li><a href="https://github.com/grantdb/stargate-trivia">GitHub Repository</a></li>
 <li><a href="https://www.reddit.com/r/grantdb">Support</a></li>
 </ul>
