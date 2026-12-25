@@ -1,16 +1,16 @@
 {
   "slug": "stargate-trivia",
   "title": "Stargate Trivia",
-  "version": "0.0.138",
-  "date": "2026-12-21",
+  "version": "0.0.139",
+  "date": "2026-12-24",
   "category": "Interactive",
   "description": "Interactive trivia engine with rich UI and global leaderboards.",
   "visibility": "Public",
-  "notes": "- Consume one-time session token via redis.del() upon score submission.",
-  "postTitle": "[App Update] Stargate Trivia v0.0.138 Released",
-  "postBody": "# Stargate Trivia v0.0.138 is Now Available\n\n> **Interactive trivia engine with rich UI and global leaderboards.**\n\n---\n\n### What's New in v0.0.138\n- Consume one-time session token via redis.del() upon score submission.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Interactive\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/stargate-trivia)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/stargate-trivia)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** → **Installed Apps**.\n2. Find **Stargate Trivia** and click **Update** (or verify it displays `v0.0.138`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
+  "notes": "- Fixed an issue where expired or repeated score submissions could fail unexpectedly.; Added a clear session-expired notice and Play Again recovery when starting a new round.; Prevented duplicate score submissions from rapid taps.; Fixed Leaderboard pagination and bottom action buttons getting clipped on mobile screens.",
+  "noteSource": "explicit_public_release_notes",
+  "postTitle": "[App Update] Stargate Trivia v0.0.139 Released",
+  "postBody": "# Stargate Trivia v0.0.139 is Now Available\n\n> **Interactive trivia engine with rich UI and global leaderboards.**\n\n---\n\n### What's New in v0.0.139\n- Fixed an issue where expired or repeated score submissions could fail unexpectedly.; Added a clear session-expired notice and Play Again recovery when starting a new round.; Prevented duplicate score submissions from rapid taps.; Fixed Leaderboard pagination and bottom action buttons getting clipped on mobile screens.\n\n---\n\n### Key Capabilities & Highlights\n- **Category**: Interactive\n- **Visibility**: Public\n- **Documentation**: [r/grantdb Wiki Guide](https://www.reddit.com/r/grantdb/wiki/index/all-apps/stargate-trivia)\n- **Directory Listing**: [Reddit App Directory](https://developers.reddit.com/apps/stargate-trivia)\n\n---\n\n### How to Update\n1. Open your subreddit's **Mod Tools** -> **Installed Apps**.\n2. Find **Stargate Trivia** and click **Update** (or verify it displays `v0.0.139`).\n3. Check **App Settings** to review any new toggles or rules.\n\n*Need help or experiencing issues? Submit a new post with the `Support` flair.*\n",
   "wikiUrl": "https://www.reddit.com/r/grantdb/wiki/index/all-apps/stargate-trivia",
-  "flowchartUrl": "https://raw.githubusercontent.com/grantdb/reddit-app-legal/main/assets/flowcharts/stargate-trivia-flowchart.png",
   "directoryUrl": "https://developers.reddit.com/apps/stargate-trivia",
-  "generatedAt": "2026-12-21T05:00:27.598Z"
+  "generatedAt": "2026-12-25T06:28:34.854Z"
 }
