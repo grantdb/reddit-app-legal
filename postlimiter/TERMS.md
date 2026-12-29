@@ -1,4 +1,4 @@
-# Terms of Service — PostLimiter
+# Terms of Service - PostLimiter
 
 **Effective Date:** 2026-11-23
 

@@ -1,4 +1,4 @@
-# Privacy Policy — PostLimiter
+# Privacy Policy - PostLimiter
 
 **Effective Date:** 2026-11-23
 
@@ -18,8 +18,9 @@ When PostLimiter is installed on a subreddit, it stores the following operationa
 ## 2. Data Retention
 
 - Active quota tracking records expire automatically after the configured rolling time window plus a short grace period and are pruned by a recurring scheduled cleanup job.
+- When a post is deleted by its author (`PostDelete`), raw post title, normalized title, and URL text are scrubbed immediately; if **Count Posts Deleted by Author** is enabled, only irreversible subreddit-salted SHA-256 digests are retained until the rolling window expires.
 - Decision logs, duplicate-title index entries, and moderator audit logs expire automatically after 30 days.
-- Temporary user exemptions expire automatically at their configured duration.
+- Temporary user exemptions expire automatically at their configured duration; moderator-granted permanent exemptions remain stored until removed by a moderator.
 - No data is exported to external databases or third-party services.
 
 ## 3. Contact & Support
