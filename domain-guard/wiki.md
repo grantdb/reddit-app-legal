@@ -3,18 +3,18 @@
 # DomainGuard
 
 Category: Security  
-Version: v0.0.187  
+Version: v0.0.189  
 Visibility: Unlisted  
 Summary: Professional URL and domain moderation engine with singleton architecture and hardened API gates.
 
 ## Overview
-Professional URL and domain moderation engine with singleton architecture and hardened API gates. See the Full User Guide for complete installation steps, practical examples, and troubleshooting.
+Technical specification for DomainGuard covering declared permissions (reddit, redis), 9 event trigger(s), 1 menu action(s), 2 scheduler task(s), an interactive custom-post UI, configuration surface, data storage, and release history. See the Full User Guide linked in the header and Links section for setup walkthroughs, examples, and troubleshooting.
 
 ## Key Features
-- See the Full User Guide (https://www.reddit.com/r/grantdb/wiki/domain-guard/) for a full overview of features and workflows.
+- See the Full User Guide (linked in the header and Links section) for a full overview of features and workflows.
 
 ## Permissions Used
-- reddit: Reddit API access (declared in devvit.json; source uses Reddit read and moderation/write methods — see Automation Capabilities)
+- reddit: Reddit API access (declared in devvit.json; source uses Reddit read and moderation/write methods; see Automation Capabilities)
 - redis: Reddit Redis storage (declared in devvit.json and verified in source; see Data Storage for categories and retention)
 
 ## Triggers and Activation
@@ -38,7 +38,7 @@ Professional URL and domain moderation engine with singleton architecture and ha
 ## Settings Reference
 Subreddit moderators configure the app in Mod Tools -> Installed Apps.
 
-- No custom app settings.
+- In-App Dashboard Settings (in-app dashboard, default: managed in dashboard UI). Configured inside DomainGuard Dashboard (subreddit menu) rather than native Devvit Mod Tools app settings. See the Full User Guide for all configurable options and defaults.
 
 ## Automation Capabilities
 - Submits Automated Comments: Yes — Posts automated comments on target submissions.
@@ -58,20 +58,20 @@ This app declares Reddit Redis storage.
 - Deletion behavior: Verified Redis key deletion/pruning operations (del/hDel/zRem) in source.
 
 ## Setup and Usage
-- See the Full User Guide (https://www.reddit.com/r/grantdb/wiki/domain-guard/) for complete setup, configuration, and usage instructions.
+- See the Full User Guide (linked in the header and Links section) for complete setup, configuration, and usage instructions.
 
 ## Troubleshooting
-- Full Guide: See the Full User Guide (https://www.reddit.com/r/grantdb/wiki/domain-guard/) for troubleshooting and practical examples.
+- Full Guide: See the Full User Guide (linked in the header and Links section) for troubleshooting and practical examples.
 
 ## Version History
+0.0.189 — 2026-12-31
+- Attached real subreddit Removal Reasons (such as DomainGuard: Missing Link and DomainGuard: Restricted Link) alongside plain-English mod notes and post-linked user ModNotes so Reddit desktop and mobile no longer show a bare Add removal reason button.; Eliminated duplicate removals and redundant Action History entries when temp-removed posts expire or when posts are deleted or approved, preserving the original specific violation reason.; Automatically stripped external domain endings (.com, .app, .link, .co.uk, etc.) from all DomainGuard reply comments and author Modmail notices so Reddit's URL filter does not remove bot notifications, while preserving full hostnames in moderator logs.; Extended submission deduplication locking to stop duplicate delayed post checks arriving 3 minutes apart, skipped deleted legacy post edits on PostUpdate, improved Activity Log reason display, and updated documentation.
+
+0.0.188 — 2026-12-25
+- Fixed temporary removals being untracked before grace-period expiration when Reddit sends a removal delete event.; Automatically clears posts deleted by their authors from the Filtered Queue during rechecks.; Shortened final removal notes to clearly show "Removed after recheck (2h)" / "Removed by moderator" and added matching Activity Log entries.; Improved queue removal note reliability with a deferred re-attach check and better error logging.; Dashboard launcher now automatically creates a fresh Control Center post when the old one is removed, deleted, or uses an outdated title.; Fixed line wrapping on the TEMP REMOVE badge in the Activity Log.
+
 0.0.186 — 2026-12-21
-- Bound fallback post.comments scan to 50 comments via.get(50) and add Cache-Control: no-store headers.
-
-0.0.185 — 2026-12-19
-- Guard admin takedowns (removedByCategory pre-check + 7 PERMISSION_DENIED [ADMIN_TAKEDOWN_SKIP] handler in executeAction/recheck), trim per-request/dedup/debug/0-post recheck log spam (>90% reduction), and remove raw u/usernames from routine logs.
-
-0.0.184 — 2026-12-16
-- Add configurable minutes/hours Time Between Checks with Devvit Web scheduler task registration, ignore self-triggered filter spamlink modactions, add subreddit modmail fallback for DM-restricted users, omit SPAM_WARNING label on non-spam removals, and fix deleteRule resurrection bug.
+- Bound fallback post.comments scan to 50 comments via .get(50) and add Cache-Control: no-store headers.
 
 ## Links
 - [Full User Guide](https://www.reddit.com/r/grantdb/wiki/domain-guard/)

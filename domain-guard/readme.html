@@ -101,6 +101,12 @@
 </ul></li>
 <li><strong>Send Modmail Notice</strong>: Optionally sends a subreddit Modmail conversation to the author. Automatically skipped for deleted, removed, or unavailable accounts.</li>
 </ul>
+<h3>Viewable Queue Attribution &amp; Safe Comment Links</h3>
+<ul>
+<li><strong>Labeled Subreddit Removal Reasons</strong>: On removals, DomainGuard lazily creates and caches concise subreddit Removal Reasons (<code>DomainGuard: Missing Link</code>, <code>DomainGuard: Restricted Link</code>, <code>DomainGuard: Link Policy</code>, <code>DomainGuard: Spam Link</code>, <code>DomainGuard: Needs Review</code>, <code>DomainGuard: Mod Removal</code>) so Reddit desktop and mobile show a clear label instead of a bare "Add removal reason" button, alongside a plain-English <code>DomainGuard:</code> mod note and a post-linked user ModNote.</li>
+<li><strong>Clean Action History on Grace-Period Expiry</strong>: When a <code>Silent Temp Remove</code> post is already removed and its grace period expires without edits, DomainGuard untracks it cleanly while preserving the original specific Removal Reason instead of issuing a second removal.</li>
+<li><strong>Automatic Domain-Ending Filter in Bot Comments &amp; Author Modmail</strong>: Every rendered reply comment and author Modmail notice automatically strips trailing TLD endings (such as <code>.com</code>, <code>.app</code>, <code>.link</code>, <code>.co.uk</code>, <code>.com.au</code>) from external domains and URLs so Reddit's site-wide URL filter does not auto-remove DomainGuard's own notices (while keeping <code>reddit.com</code> links intact and recording full hostnames in moderator-only logs and queues).</li>
+</ul>
 <h3>Step 5: Review &amp; Safety</h3>
 <ul>
 <li><strong>Dry Run Mode</strong>: Test an individual rule in log-only mode even while the rest of the app is in <strong>Live Mode</strong>.</li>

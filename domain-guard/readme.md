@@ -94,6 +94,12 @@ Open **Rules > Add Rule** (or edit an existing rule) to walk through the 5-step 
   - `{{requiredDomains}}` — Preview of required domains (up to 4 listed)
 - **Send Modmail Notice**: Optionally sends a subreddit Modmail conversation to the author. Automatically skipped for deleted, removed, or unavailable accounts.
 
+### Viewable Queue Attribution & Safe Comment Links
+
+- **Labeled Subreddit Removal Reasons**: On removals, DomainGuard lazily creates and caches concise subreddit Removal Reasons (`DomainGuard: Missing Link`, `DomainGuard: Restricted Link`, `DomainGuard: Link Policy`, `DomainGuard: Spam Link`, `DomainGuard: Needs Review`, `DomainGuard: Mod Removal`) so Reddit desktop and mobile show a clear label instead of a bare "Add removal reason" button, alongside a plain-English `DomainGuard:` mod note and a post-linked user ModNote.
+- **Clean Action History on Grace-Period Expiry**: When a `Silent Temp Remove` post is already removed and its grace period expires without edits, DomainGuard untracks it cleanly while preserving the original specific Removal Reason instead of issuing a second removal.
+- **Automatic Domain-Ending Filter in Bot Comments & Author Modmail**: Every rendered reply comment and author Modmail notice automatically strips trailing TLD endings (such as `.com`, `.app`, `.link`, `.co.uk`, `.com.au`) from external domains and URLs so Reddit's site-wide URL filter does not auto-remove DomainGuard's own notices (while keeping `reddit.com` links intact and recording full hostnames in moderator-only logs and queues).
+
 ### Step 5: Review & Safety
 - **Dry Run Mode**: Test an individual rule in log-only mode even while the rest of the app is in **Live Mode**.
 - **Moderators Exempt** *(default: On)*: Skips enforcement on content submitted by subreddit moderators.
