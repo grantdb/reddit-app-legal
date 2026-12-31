@@ -3,21 +3,23 @@
 <p>PostLimiter helps subreddit moderators prevent flooding while keeping separate topics, games, apps, or categories active.</p>
 <h2>Quick Setup (Zero-Config Auto-Topic Mode)</h2>
 <ol>
-<li>Open <strong>Mod Tools > Installed Apps > PostLimiter</strong>.</li>
-<li>Under <strong>Quick Setup</strong>, configure:</li>
-</ol>
+<li>Open <strong>Mod Tools &gt; Installed Apps &gt; PostLimiter</strong>.</li>
+<li>Under <strong>Quick Setup</strong>, configure:
 <ul>
 <li><strong>Enable PostLimiter</strong>: On</li>
-<li><strong>Quota Mode</strong>:</li>
-<li><strong>Auto-Detect Topic (Recommended)</strong>: Works immediately with no subject list. Blocks repeat posts about the same topic or link while allowing unrelated topics (for example, posting *"hey I like this app"* twice is blocked, while posting *"this is a great fishing boat"* and then *"I like this sports car"* is allowed).</li>
+<li><strong>Quota Mode</strong>:
+<ul>
+<li><strong>Auto-Detect Topic (Recommended)</strong>: Works immediately with no subject list. Blocks repeat posts about the same topic or link while allowing unrelated topics (for example, posting <em>"hey I like this app"</em> twice is blocked, while posting <em>"this is a great fishing boat"</em> and then <em>"I like this sports car"</em> is allowed).</li>
 <li><strong>Per-Flair Auto-Quota</strong>: Gives every Reddit post flair its own independent limit without configuring flair names.</li>
 <li><strong>Custom Subject Rules (Advanced)</strong>: Enforces custom per-subject limits defined in <strong>Advanced: Custom Subject Rules</strong>.</li>
+</ul></li>
 <li><strong>Who Does the Topic Limit Apply To?</strong>: <strong>Same User Only (Default)</strong> or <strong>All Users (Subreddit-Wide Topic Limit)</strong>.</li>
 <li><strong>Max Posts Per Topic / Subject</strong>, <strong>Rolling Time Window</strong>, <strong>Time Unit</strong> (<code>Hours</code> / <code>Days</code>), <strong>Action</strong>, and <strong>Topic Matching Sensitivity</strong> (<code>Strict</code>, <code>Balanced</code>, <code>Broad</code>).</li>
 <li><strong>Max Overall Posts Per User (0 = Unlimited)</strong>: Optional hard cap on total posts per user across all topics within an overall rolling window (e.g. <code>3</code> posts per <code>24 Hours</code>).</li>
-</ul>
-<h2>Per-Type Removal Messages & Placeholders</h2>
-<p>Under <strong>User Messages & Comments (Per Removal Type)</strong>, configure distinct removal reasons and user-facing messages for:</p>
+</ul></li>
+</ol>
+<h2>Per-Type Removal Messages &amp; Placeholders</h2>
+<p>Under <strong>User Messages &amp; Comments (Per Removal Type)</strong>, configure distinct removal reasons and user-facing messages for:</p>
 <ul>
 <li><strong>Too Many Overall Posts</strong>: Shown when a user reaches <strong>Max Overall Posts Per User</strong> across any topics.</li>
 <li><strong>Duplicate / Similar Title</strong>: Shown when a post matches an active post with an identical or near-identical title.</li>
@@ -25,47 +27,52 @@
 <li><strong>Subject / Flair Quota</strong>: Shown in <strong>Per-Flair</strong> and <strong>Custom Subject Rules</strong> modes (per-subject overrides supported).</li>
 </ul>
 <p>Supported placeholders: <code>{subject}</code>, <code>{matchedTitle}</code>, <code>{maxPosts}</code>, <code>{window}</code>, <code>{remainingTime}</code>, <code>{author}</code>, <code>{subreddit}</code>, <code>{rulesUrl}</code>.</p>
+<h3>Viewable Queue Attribution</h3>
+<ul>
+<li>**Needs Review (<code>Filter + Comment</code> / <code>Filter Only</code>)**: Reddit displays <code>Filtered by postlimiter. Reason: &lt;reason&gt;</code> with the matched title and quota summary (without repeating <code>PostLimiter:</code>).</li>
+<li>**Removed Queue (<code>Remove</code> actions)**: PostLimiter lazily creates and caches concise subreddit Removal Reasons (<code>PostLimiter: Same Topic</code>, <code>PostLimiter: Duplicate Title</code>, <code>PostLimiter: Overall Limit</code>, <code>PostLimiter: Subject Quota</code>, <code>PostLimiter: Unmatched Post</code>) so desktop and mobile cards display a clear label alongside an internal <code>PostLimiter:</code> mod note instead of a bare "Add removal reason" button.</li>
+<li>**Reported Queue (<code>Report</code> actions)**: Report reasons always start with <code>PostLimiter:</code> so moderators can identify automated quota flags immediately.</li>
+<li><strong>Action-Aware Default Comments</strong>: Default comments automatically match the configured action (for example, stating that a post was held for moderator review in <code>Filter + Comment</code> mode rather than removed), while preserving any custom moderator text verbatim.</li>
+</ul>
 <h2>Multi-Subject Configuration Example (Custom Subject Mode)</h2>
-<p>```json</p>
-<p>[</p>
-<p>{</p>
-<p>"name": "Game A",</p>
-<p>"slug": "game-a",</p>
-<p>"priority": 1,</p>
-<p>"flairs": ["Game A"],</p>
-<p>"css": ["game-a"],</p>
-<p>"prefixes": ["[Game A]"],</p>
-<p>"tags": ["[Game A]"],</p>
-<p>"max": 1,</p>
-<p>"window": 24,</p>
-<p>"unit": "hours",</p>
-<p>"action": "remove_comment"</p>
-<p>},</p>
-<p>{</p>
-<p>"name": "Game B",</p>
-<p>"slug": "game-b",</p>
-<p>"priority": 2,</p>
-<p>"flairs": ["Game B"],</p>
-<p>"prefixes": ["[Game B]"],</p>
-<p>"max": 3,</p>
-<p>"window": 7,</p>
-<p>"unit": "days",</p>
-<p>"action": "remove_comment"</p>
-<p>},</p>
-<p>{</p>
-<p>"name": "App X",</p>
-<p>"slug": "app-x",</p>
-<p>"priority": 3,</p>
-<p>"flairs": ["App X"],</p>
-<p>"prefixes": ["[App X]"],</p>
-<p>"max": 2,</p>
-<p>"window": 7,</p>
-<p>"unit": "days",</p>
-<p>"action": "report"</p>
-<p>}</p>
-<p>]</p>
-<p>```</p>
-<h3>Overlapping Rules & Conflict Resolution</h3>
+<pre><code>[
+  {
+    "name": "Game A",
+    "slug": "game-a",
+    "priority": 1,
+    "flairs": ["Game A"],
+    "css": ["game-a"],
+    "prefixes": ["[Game A]"],
+    "tags": ["[Game A]"],
+    "max": 1,
+    "window": 24,
+    "unit": "hours",
+    "action": "remove_comment"
+  },
+  {
+    "name": "Game B",
+    "slug": "game-b",
+    "priority": 2,
+    "flairs": ["Game B"],
+    "prefixes": ["[Game B]"],
+    "max": 3,
+    "window": 7,
+    "unit": "days",
+    "action": "remove_comment"
+  },
+  {
+    "name": "App X",
+    "slug": "app-x",
+    "priority": 3,
+    "flairs": ["App X"],
+    "prefixes": ["[App X]"],
+    "max": 2,
+    "window": 7,
+    "unit": "days",
+    "action": "report"
+  }
+]</code></pre>
+<h3>Overlapping Rules &amp; Conflict Resolution</h3>
 <ul>
 <li><strong>Strictest Rule Wins (Default)</strong>: Lowest effective posting rate (<code>maxPosts / windowMs</code>), breaking ties by lowest <code>maxPosts</code>, longest window, then alphabetical slug.</li>
 <li><strong>First Matching Rule Wins</strong>: Highest-priority subject (lowest <code>priority</code> number, or earliest in configuration order).</li>
@@ -75,11 +82,11 @@
 <h2>Moderator Action Guide</h2>
 <p>Open <strong>Check PostLimiter Quotas</strong> from the subreddit moderator menu:</p>
 <ul>
-<li><strong>View User Quotas & History</strong>: Inspect active counts, rolling windows, expiration timers, matched rules, expired/excluded posts, and recent audit entries.</li>
+<li><strong>View User Quotas &amp; History</strong>: Inspect active counts, rolling windows, expiration timers, matched rules, expired/excluded posts, and recent audit entries.</li>
 <li><strong>Manually Exclude / Restore a Post</strong>: Enter a Post ID (<code>t3_...</code>), optional reason, and check confirmation.</li>
 <li><strong>Reset User Quota (Single Subject or All Subjects)</strong>: Clear active quota slots for a user with confirmation.</li>
-<li><strong>Temporary & Permanent Exemptions</strong>: Grant timed per-subject exemptions or add/remove permanent subreddit exemptions with confirmation.</li>
-<li><strong>Decision Logs, Metrics & Config Summary</strong>: Review recent post decisions, operational counters, audit trail, validation errors, and copyable JSON.</li>
+<li><strong>Temporary &amp; Permanent Exemptions</strong>: Grant timed per-subject exemptions or add/remove permanent subreddit exemptions with confirmation.</li>
+<li><strong>Decision Logs, Metrics &amp; Config Summary</strong>: Review recent post decisions, operational counters, audit trail, validation errors, and copyable JSON.</li>
 <li><strong>PostLimiter: Test Rule Match</strong>: Dry-run any sample title and flair against your live configuration.</li>
 </ul>
 <h2>Troubleshooting</h2>
@@ -89,7 +96,7 @@
 <li><strong>User still blocked after deleting a post</strong>: Ensure <strong>Count Posts Deleted by Author</strong> is OFF (default) under <strong>Post Lifecycle Counting Policies</strong>, or use <strong>Check PostLimiter Quotas</strong> to exclude/reset.</li>
 <li><strong>Settings size limit</strong>: <code>additionalSubjectsJson</code> supports up to <strong>16,384 bytes</strong> and <strong>50 subject rules</strong>.</li>
 </ul>
-<h2>Privacy & Data Retention</h2>
+<h2>Privacy &amp; Data Retention</h2>
 <ul>
 <li>All data is stored exclusively inside Reddit's subreddit-scoped Devvit Redis storage; no external databases or third-party services are used.</li>
 <li>Active quota records expire automatically after the configured rolling window plus a 24-hour grace period, and a bounded 6-hour scheduled cleanup job prunes expired sets without scanning the Redis keyspace.</li>

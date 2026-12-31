@@ -26,6 +26,13 @@ Under **User Messages & Comments (Per Removal Type)**, configure distinct remova
 
 Supported placeholders: `{subject}`, `{matchedTitle}`, `{maxPosts}`, `{window}`, `{remainingTime}`, `{author}`, `{subreddit}`, `{rulesUrl}`.
 
+### Viewable Queue Attribution
+
+- **Needs Review (`Filter + Comment` / `Filter Only`)**: Reddit displays `Filtered by postlimiter. Reason: <reason>` with the matched title and quota summary (without repeating `PostLimiter:`).
+- **Removed Queue (`Remove` actions)**: PostLimiter lazily creates and caches concise subreddit Removal Reasons (`PostLimiter: Same Topic`, `PostLimiter: Duplicate Title`, `PostLimiter: Overall Limit`, `PostLimiter: Subject Quota`, `PostLimiter: Unmatched Post`) so desktop and mobile cards display a clear label alongside an internal `PostLimiter:` mod note instead of a bare "Add removal reason" button.
+- **Reported Queue (`Report` actions)**: Report reasons always start with `PostLimiter:` so moderators can identify automated quota flags immediately.
+- **Action-Aware Default Comments**: Default comments automatically match the configured action (for example, stating that a post was held for moderator review in `Filter + Comment` mode rather than removed), while preserving any custom moderator text verbatim.
+
 ## Multi-Subject Configuration Example (Custom Subject Mode)
 
 ```json

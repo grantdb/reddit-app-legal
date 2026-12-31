@@ -2,105 +2,108 @@
 <h1>PostLimiter</h1>
 
 <p>Category: Moderation<br>
-Version: v0.0.10<br>
+Version: v0.0.11<br>
 Visibility: Public<br>
 Summary: Configurable independent per-user, per-subject rolling post quota engine for Reddit moderators.</p>
 
 <h2>Overview</h2>
-<p>Configurable independent per-user, per-subject rolling post quota engine for Reddit moderators.</p>
+<p>Technical specification for PostLimiter covering declared permissions (reddit, redis), 8 event trigger(s), 2 menu action(s), 75 scheduler task(s), configuration surface, data storage, and release history. See the Full User Guide linked in the header and Links section for setup walkthroughs, examples, and troubleshooting.</p>
+
+<h2>Key Features</h2>
+<ul>
+<li>See the Full User Guide (linked in the header and Links section) for a full overview of features and workflows.</li>
+</ul>
 
 <h2>Permissions Used</h2>
 <ul>
-<li>reddit: Reddit API access (moderation actions, post/comment fetching, modmail)</li>
-<li>redis: Redis key-value storage (state tracking, caching, strike memory)</li>
+<li>reddit: Reddit API access (declared in devvit.json; source uses Reddit read and moderation/write methods; see Automation Capabilities)</li>
+<li>redis: Reddit Redis storage (declared in devvit.json and verified in source; see Data Storage for categories and retention)</li>
 </ul>
 
 <h2>Triggers and Activation</h2>
 <h3>Event Triggers</h3>
 <ul>
-<li>AppInstall: Subscribed in main.ts via Devvit.addTrigger({ event: 'AppInstall' }).</li>
-<li>AppUpgrade: Subscribed in main.ts via Devvit.addTrigger({ event: 'AppUpgrade' }).</li>
-<li>PostCreate: Subscribed in main.ts via Devvit.addTrigger({ event: 'PostCreate' }).</li>
-<li>PostDelete: Subscribed in main.ts via Devvit.addTrigger({ event: 'PostDelete' }).</li>
-<li>PostUpdate: Subscribed in main.ts via Devvit.addTrigger({ event: 'PostUpdate' }).</li>
-<li>PostFlairUpdate: Subscribed in main.ts via Devvit.addTrigger({ event: 'PostFlairUpdate' }).</li>
-<li>ModAction: Subscribed in main.ts via Devvit.addTrigger({ event: 'ModAction' }).</li>
-<li>PostSubmit: Subscribed in main.ts via Devvit.addTrigger({ event: 'PostSubmit' }).</li>
+<li>PostSubmit: Declared in devvit.json blocks.triggers with a matching Devvit.addTrigger handler in source.</li>
+<li>PostCreate: Declared in devvit.json blocks.triggers with a matching Devvit.addTrigger handler in source.</li>
+<li>PostDelete: Declared in devvit.json blocks.triggers with a matching Devvit.addTrigger handler in source.</li>
+<li>PostUpdate: Declared in devvit.json blocks.triggers with a matching Devvit.addTrigger handler in source.</li>
+<li>PostFlairUpdate: Declared in devvit.json blocks.triggers with a matching Devvit.addTrigger handler in source.</li>
+<li>ModAction: Declared in devvit.json blocks.triggers with a matching Devvit.addTrigger handler in source.</li>
+<li>AppInstall: Subscribed in source via Devvit.addTrigger({ event: 'AppInstall' }).</li>
+<li>AppUpgrade: Subscribed in source via Devvit.addTrigger({ event: 'AppUpgrade' }).</li>
 </ul>
 <h3>Menu Actions</h3>
 <ul>
 <li>PostLimiter: Test Rule Match: Preview which subject and quota rule would apply for a sample title and flair. (Location: subreddit)</li>
 <li>Check PostLimiter Quotas: Inspect quotas, exclude/restore posts, reset limits, manage exemptions, and view logs. (Location: subreddit)</li>
 </ul>
-<h3>Custom Post Types and Entrypoints</h3>
-<p>Features interactive custom post UI or Block views rendered natively on Reddit. Entrypoint: src/main.tsx</p>
 
 <h2>Settings Reference</h2>
-<p>Subreddit moderators configure the app in Mod Tools -&gt; App Settings.</p>
+<p>Subreddit moderators configure the app in Mod Tools -&gt; Installed Apps.</p>
 <ul>
-<li>enabled: Enable PostLimiter (boolean, default: true). Master toggle for quota checks on new posts.</li>
-<li>quotaMode: Quota Mode (select, default: auto_topic). Auto-Detect Topic works for any topic automatically (same topic = limited, different topic = allowed). Per-Flair gives each post flair its own limit automatically. Custom Subject Rules uses the advanced rules below.</li>
-<li>topicScope: Who Does the Topic Limit Apply To? (Auto-Detect Mode) (select, default: same_user). Same User Only tracks each user independently. All Users limits the same topic across the entire subreddit.</li>
-<li>defaultMaxPosts: Max Posts Per Topic / Subject (number, default: 1). Maximum posts allowed about the same topic within the rolling window (e.g. 1).</li>
-<li>defaultWindowValue: Rolling Time Window (number, default: 24). Rolling cooldown duration (e.g. 24 hours or 7 days).</li>
-<li>defaultTimeUnit: Time Unit (select, default: hours). Time Unit</li>
-<li>defaultAction: Action When Limit Exceeded (select, default: filter_comment). Action When Limit Exceeded</li>
-<li>topicSensitivity: Topic Matching Sensitivity (Auto-Detect Mode) (select, default: balanced). Balanced (default) catches same-topic reposts while allowing different topics (e.g. fishing boat vs sports car).</li>
-<li>overallMaxPosts: Max Overall Posts Per User (0 = Unlimited) (number, default: 0). Hard cap on total posts per user across ALL topics/subjects within the overall window (e.g. 3 posts per 24 hours). Set to 0 to disable.</li>
-<li>overallWindowValue: Overall Limit Rolling Window (number, default: 24). Rolling window for Max Overall Posts Per User (e.g. 24 hours or 7 days).</li>
-<li>overallTimeUnit: Overall Limit Time Unit (select, default: hours). Overall Limit Time Unit</li>
-<li>overallAction: Action When Overall Limit Exceeded (select, default: filter_comment). Action When Overall Limit Exceeded</li>
-<li>overallLimitReason: Too Many Overall Posts - Removal / Report Reason (string, default: DEFAULT_REMOVAL_MESSAGES.overallLimitReason). Placeholders: {maxPosts}, {window}, {remainingTime}, {author}, {subreddit}.</li>
-<li>overallLimitMessage: Too Many Overall Posts - User Message (paragraph, default: DEFAULT_REMOVAL_MESSAGES.overallLimitMessage). Shown when a user hits Max Overall Posts Per User across any topics.</li>
-<li>duplicateTitleReason: Duplicate / Similar Title - Removal / Report Reason (string, default: DEFAULT_REMOVAL_MESSAGES.duplicateTitleReason). Placeholders: {matchedTitle}, {maxPosts}, {window}, {remainingTime}, {author}, {subreddit}.</li>
-<li>duplicateTitleMessage: Duplicate / Similar Title - User Message (paragraph, default: DEFAULT_REMOVAL_MESSAGES.duplicateTitleMessage). Shown when a post is removed for having an identical or very similar title.</li>
-<li>sameTopicReason: Same Topic / Same Link - Removal / Report Reason (string, default: DEFAULT_REMOVAL_MESSAGES.sameTopicReason). Placeholders: {matchedTitle}, {maxPosts}, {window}, {remainingTime}, {author}, {subreddit}.</li>
-<li>sameTopicMessage: Same Topic / Same Link - User Message (paragraph, default: DEFAULT_REMOVAL_MESSAGES.sameTopicMessage). Shown when a post matches an active topic by shared keywords or same external link URL.</li>
-<li>defaultRemovalReason: Subject / Flair Quota - Removal / Report Reason (string, default: DEFAULT_REMOVAL_REASON). Used in Per-Flair and Custom Subject modes. Placeholders: {subject}, {maxPosts}, {window}, {remainingTime}, {author}, {subreddit}, {rulesUrl}.</li>
-<li>defaultUserMessage: Subject / Flair Quota - User Message (paragraph, default: DEFAULT_USER_MESSAGE). Used in Per-Flair and Custom Subject modes. Supports {subject}, {maxPosts}, {window}, {remainingTime}, {author}, {subreddit}, {rulesUrl}.</li>
-<li>subredditRulesUrl: Subreddit Rules / Wiki Link (Optional) (string, default: ). Optional URL automatically linked in user-facing quota messages.</li>
-<li>commentBehavior: Distinguished Mod Comment Behavior (select, default: always). Controls when PostLimiter posts a distinguished moderator comment.</li>
-<li>exemptModerators: Exempt Subreddit Moderators (boolean, default: true). Exempt Subreddit Moderators</li>
-<li>exemptAutoModerator: Exempt AutoModerator (boolean, default: true). Exempt AutoModerator</li>
-<li>exemptUsers: Exempt Usernames (paragraph, default: ). Comma- or newline-separated usernames (with or without u/ prefix).</li>
-<li>exemptUserFlairs: Exempt User Flairs (string, default: ). Comma-separated user flair texts exempt from quotas (case-insensitive).</li>
-<li>exemptPostFlairs: Exempt Post Flairs (string, default: ). Comma-separated post flair texts exempt from quotas (case-insensitive).</li>
-<li>defaultCountRemovedPosts: Count Posts Removed by PostLimiter (boolean, default: false). Recommended OFF: posts removed by PostLimiter do not extend wait time.</li>
-<li>countRemovedByPostLimiter: Keep PostLimiter-Removed Posts Counted (boolean, default: false). Default OFF.</li>
-<li>countRemovedByModerator: Count Posts Removed by Moderators (boolean, default: false). Default OFF: enable if moderator-removed posts should keep counting.</li>
-<li>countRemovedByAutoModerator: Count Posts Removed by AutoModerator (boolean, default: false). Default OFF.</li>
-<li>countDeletedByAuthor: Count Posts Deleted by Author (boolean, default: false). Default OFF: deleting a post frees the user quota slot. Turn ON to block delete-and-repost bypasses (deleted post text is still scrubbed for privacy compliance).</li>
-<li>countMarkedAsSpam: Count Posts Marked as Spam (boolean, default: false). Default OFF.</li>
-<li>recountOnModApproval: Restore Counted Status When Approved by Moderator (boolean, default: true). Restore Counted Status When Approved by Moderator</li>
-<li>reevaluateOnFlairChange: Re-Attribute Subject on Post Flair Change (boolean, default: true). Re-Attribute Subject on Post Flair Change</li>
-<li>primarySubjectName: Primary Subject Name (Optional) (string, default: ). Optional named subject (e.g. "Game A"). Leave blank for Auto-Detect Topic mode.</li>
-<li>primarySubjectSlug: Primary Subject Slug (string, default: ). Primary Subject Slug</li>
-<li>primarySubjectFlairTexts: Matching Post Flair Text(s) (string, default: ). Matching Post Flair Text(s)</li>
-<li>primarySubjectFlairCss: Matching Post Flair CSS Class(es) (string, default: ). Matching Post Flair CSS Class(es)</li>
-<li>primarySubjectTitlePrefixes: Matching Title Prefix(es) (string, default: ). Matching Title Prefix(es)</li>
-<li>primarySubjectTitleTags: Matching Title Tag(s) Anywhere in Title (string, default: ). Matching Title Tag(s) Anywhere in Title</li>
-<li>primarySubjectMaxPosts: Primary Subject Max Posts (number, default: 1). Primary Subject Max Posts</li>
-<li>primarySubjectWindowValue: Primary Subject Rolling Window (number, default: 24). Primary Subject Rolling Window</li>
-<li>primarySubjectTimeUnit: Primary Subject Time Unit (select, default: hours). Primary Subject Time Unit</li>
-<li>primarySubjectAction: Primary Subject Action (select, default: filter_comment). Primary Subject Action</li>
-<li>primarySubjectRemovalReason: Primary Subject Custom Removal Reason (string, default: ). Primary Subject Custom Removal Reason</li>
-<li>primarySubjectMessage: Primary Subject Custom Message (paragraph, default: ). Primary Subject Custom Message</li>
-<li>primarySubjectCountRemoved: Count Removed Posts for Primary Subject (boolean, default: false). Count Removed Posts for Primary Subject</li>
-<li>additionalSubjectsJson: Additional Subject Rules JSON Array (paragraph, default: []). Optional compact JSON array (max MAX_SUBJECT_RULES rules, max MAX_SUBJECTS_JSON_BYTES bytes).</li>
-<li>conflictResolution: Multi-Subject Conflict Resolution (select, default: strictest). Multi-Subject Conflict Resolution</li>
-<li>primaryConflictSubjectSlug: Designated Primary Subject Slug (string, default: ). Designated Primary Subject Slug</li>
-<li>enableRegexMatching: Enable Optional Regex Title Matching (Off by Default) (boolean, default: false). Enable Optional Regex Title Matching (Off by Default)</li>
-<li>fallbackBehavior: Unmatched Post Behavior (Custom Subject / Per-Flair Modes) (select, default: allow). Unmatched Post Behavior (Custom Subject / Per-Flair Modes)</li>
-<li>fallbackRemovalReason: Fallback Removal / Report Reason (string, default: DEFAULT_FALLBACK_REMOVAL_REASON). Fallback Removal / Report Reason</li>
-<li>fallbackMessage: Fallback User Message (paragraph, default: DEFAULT_FALLBACK_MESSAGE). Fallback User Message</li>
-<li>duplicateTitleDetectionEnabled: Enable Duplicate-Title Enforcement (Custom Mode - Off by Default) (boolean, default: false). Only applies in Custom Subject / Per-Flair modes. Auto-Detect Topic mode handles same-topic detection automatically.</li>
-<li>duplicateTitleScope: Duplicate-Title Scope (select, default: same_user). Duplicate-Title Scope</li>
-<li>duplicateTitleSimilarityThreshold: Title Similarity Threshold (0.50 to 1.00) (number, default: 0.85). Title Similarity Threshold (0.50 to 1.00)</li>
-<li>duplicateTitleWindowValue: Duplicate-Title Lookback Window (number, default: 24). Duplicate-Title Lookback Window</li>
-<li>duplicateTitleTimeUnit: Duplicate-Title Time Unit (select, default: hours). Duplicate-Title Time Unit</li>
-<li>duplicateTitleAction: Duplicate-Title Action (select, default: allow). Duplicate-Title Action</li>
-<li>logLevel: Logging Level (select, default: info). Logging Level</li>
-<li>legal_docs: Terms & Privacy (string, default: See help text for official documentation links.). LEGAL_DOCS_URL</li>
+<li>Enable PostLimiter (<code>enabled</code>, boolean, default: true). Master toggle for quota checks on new posts.</li>
+<li>Quota Mode (<code>quotaMode</code>, select, default: auto_topic). Auto-Detect Topic works for any topic automatically (same topic = limited, different topic = allowed). Per-Flair gives each post flair its own limit automatically. Custom Subject Rules uses the advanced rules below.</li>
+<li>Who Does the Topic Limit Apply To? (Auto-Detect Mode) (<code>topicScope</code>, select, default: same_user). Same User Only tracks each user independently. All Users limits the same topic across the entire subreddit.</li>
+<li>Max Posts Per Topic / Subject (<code>defaultMaxPosts</code>, number, default: 1). Maximum posts allowed about the same topic within the rolling window (e.g. 1).</li>
+<li>Rolling Time Window (<code>defaultWindowValue</code>, number, default: 24). Rolling cooldown duration (e.g. 24 hours or 7 days).</li>
+<li>Time Unit (<code>defaultTimeUnit</code>, select, default: hours). Time Unit</li>
+<li>Action When Limit Exceeded (<code>defaultAction</code>, select, default: filter_comment). Action When Limit Exceeded</li>
+<li>Topic Matching Sensitivity (Auto-Detect Mode) (<code>topicSensitivity</code>, select, default: balanced). Balanced (default) catches same-topic reposts while allowing different topics (e.g. fishing boat vs sports car).</li>
+<li>Max Overall Posts Per User (0 = Unlimited) (<code>overallMaxPosts</code>, number, default: 0). Hard cap on total posts per user across ALL topics/subjects within the overall window (e.g. 3 posts per 24 hours). Set to 0 to disable.</li>
+<li>Overall Limit Rolling Window (<code>overallWindowValue</code>, number, default: 24). Rolling window for Max Overall Posts Per User (e.g. 24 hours or 7 days).</li>
+<li>Overall Limit Time Unit (<code>overallTimeUnit</code>, select, default: hours). Overall Limit Time Unit</li>
+<li>Action When Overall Limit Exceeded (<code>overallAction</code>, select, default: filter_comment). Action When Overall Limit Exceeded</li>
+<li>Too Many Overall Posts - Removal / Report Reason (<code>overallLimitReason</code>, string, default: DEFAULT_REMOVAL_MESSAGES.overallLimitReason). Placeholders: {maxPosts}, {window}, {remainingTime}, {author}, {subreddit}.</li>
+<li>Too Many Overall Posts - User Message (<code>overallLimitMessage</code>, paragraph, default: DEFAULT_REMOVAL_MESSAGES.overallLimitMessage). Shown when a user hits Max Overall Posts Per User across any topics.</li>
+<li>Duplicate / Similar Title - Removal / Report Reason (<code>duplicateTitleReason</code>, string, default: DEFAULT_REMOVAL_MESSAGES.duplicateTitleReason). Placeholders: {matchedTitle}, {maxPosts}, {window}, {remainingTime}, {author}, {subreddit}.</li>
+<li>Duplicate / Similar Title - User Message (<code>duplicateTitleMessage</code>, paragraph, default: DEFAULT_REMOVAL_MESSAGES.duplicateTitleMessage). Shown when a post is removed for having an identical or very similar title.</li>
+<li>Same Topic / Same Link - Removal / Report Reason (<code>sameTopicReason</code>, string, default: DEFAULT_REMOVAL_MESSAGES.sameTopicReason). Placeholders: {matchedTitle}, {maxPosts}, {window}, {remainingTime}, {author}, {subreddit}.</li>
+<li>Same Topic / Same Link - User Message (<code>sameTopicMessage</code>, paragraph, default: DEFAULT_REMOVAL_MESSAGES.sameTopicMessage). Shown when a post matches an active topic by shared keywords or same external link URL.</li>
+<li>Subject / Flair Quota - Removal / Report Reason (<code>defaultRemovalReason</code>, string, default: DEFAULT_REMOVAL_REASON). Used in Per-Flair and Custom Subject modes. Placeholders: {subject}, {maxPosts}, {window}, {remainingTime}, {author}, {subreddit}, {rulesUrl}.</li>
+<li>Subject / Flair Quota - User Message (<code>defaultUserMessage</code>, paragraph, default: DEFAULT_USER_MESSAGE). Used in Per-Flair and Custom Subject modes. Supports {subject}, {maxPosts}, {window}, {remainingTime}, {author}, {subreddit}, {rulesUrl}.</li>
+<li>Subreddit Rules / Wiki Link (Optional) (<code>subredditRulesUrl</code>, string, default: (blank)). Optional URL automatically linked in user-facing quota messages.</li>
+<li>Distinguished Mod Comment Behavior (<code>commentBehavior</code>, select, default: always). Controls when PostLimiter posts a distinguished moderator comment.</li>
+<li>Exempt Subreddit Moderators (<code>exemptModerators</code>, boolean, default: true). Exempt Subreddit Moderators</li>
+<li>Exempt AutoModerator (<code>exemptAutoModerator</code>, boolean, default: true). Exempt AutoModerator</li>
+<li>Exempt Usernames (<code>exemptUsers</code>, paragraph, default: (blank)). Comma- or newline-separated usernames (with or without u/ prefix).</li>
+<li>Exempt User Flairs (<code>exemptUserFlairs</code>, string, default: (blank)). Comma-separated user flair texts exempt from quotas (case-insensitive).</li>
+<li>Exempt Post Flairs (<code>exemptPostFlairs</code>, string, default: (blank)). Comma-separated post flair texts exempt from quotas (case-insensitive).</li>
+<li>Count Posts Removed by PostLimiter (<code>defaultCountRemovedPosts</code>, boolean, default: false). Recommended OFF: posts removed by PostLimiter do not extend wait time.</li>
+<li>Keep PostLimiter-Removed Posts Counted (<code>countRemovedByPostLimiter</code>, boolean, default: false). Default OFF.</li>
+<li>Count Posts Removed by Moderators (<code>countRemovedByModerator</code>, boolean, default: false). Default OFF: enable if moderator-removed posts should keep counting.</li>
+<li>Count Posts Removed by AutoModerator (<code>countRemovedByAutoModerator</code>, boolean, default: false). Default OFF.</li>
+<li>Count Posts Deleted by Author (<code>countDeletedByAuthor</code>, boolean, default: false). Default OFF: deleting a post frees the user quota slot. Turn ON to block delete-and-repost bypasses (deleted post text is still scrubbed for privacy compliance).</li>
+<li>Count Posts Marked as Spam (<code>countMarkedAsSpam</code>, boolean, default: false). Default OFF.</li>
+<li>Restore Counted Status When Approved by Moderator (<code>recountOnModApproval</code>, boolean, default: true). Restore Counted Status When Approved by Moderator</li>
+<li>Re-Attribute Subject on Post Flair Change (<code>reevaluateOnFlairChange</code>, boolean, default: true). Re-Attribute Subject on Post Flair Change</li>
+<li>Primary Subject Name (Optional) (<code>primarySubjectName</code>, string, default: (blank)). Optional named subject (e.g. "Game A"). Leave blank for Auto-Detect Topic mode.</li>
+<li>Primary Subject Slug (<code>primarySubjectSlug</code>, string, default: (blank)). Primary Subject Slug</li>
+<li>Matching Post Flair Text(s) (<code>primarySubjectFlairTexts</code>, string, default: (blank)). Matching Post Flair Text(s)</li>
+<li>Matching Post Flair CSS Class(es) (<code>primarySubjectFlairCss</code>, string, default: (blank)). Matching Post Flair CSS Class(es)</li>
+<li>Matching Title Prefix(es) (<code>primarySubjectTitlePrefixes</code>, string, default: (blank)). Matching Title Prefix(es)</li>
+<li>Matching Title Tag(s) Anywhere in Title (<code>primarySubjectTitleTags</code>, string, default: (blank)). Matching Title Tag(s) Anywhere in Title</li>
+<li>Primary Subject Max Posts (<code>primarySubjectMaxPosts</code>, number, default: 1). Primary Subject Max Posts</li>
+<li>Primary Subject Rolling Window (<code>primarySubjectWindowValue</code>, number, default: 24). Primary Subject Rolling Window</li>
+<li>Primary Subject Time Unit (<code>primarySubjectTimeUnit</code>, select, default: hours). Primary Subject Time Unit</li>
+<li>Primary Subject Action (<code>primarySubjectAction</code>, select, default: filter_comment). Primary Subject Action</li>
+<li>Primary Subject Custom Removal Reason (<code>primarySubjectRemovalReason</code>, string, default: (blank)). Primary Subject Custom Removal Reason</li>
+<li>Primary Subject Custom Message (<code>primarySubjectMessage</code>, paragraph, default: (blank)). Primary Subject Custom Message</li>
+<li>Count Removed Posts for Primary Subject (<code>primarySubjectCountRemoved</code>, boolean, default: false). Count Removed Posts for Primary Subject</li>
+<li>Additional Subject Rules JSON Array (<code>additionalSubjectsJson</code>, paragraph, default: []). Optional compact JSON array (max MAX_SUBJECT_RULES rules, max MAX_SUBJECTS_JSON_BYTES bytes).</li>
+<li>Multi-Subject Conflict Resolution (<code>conflictResolution</code>, select, default: strictest). Multi-Subject Conflict Resolution</li>
+<li>Designated Primary Subject Slug (<code>primaryConflictSubjectSlug</code>, string, default: (blank)). Designated Primary Subject Slug</li>
+<li>Enable Optional Regex Title Matching (Off by Default) (<code>enableRegexMatching</code>, boolean, default: false). Enable Optional Regex Title Matching (Off by Default)</li>
+<li>Unmatched Post Behavior (Custom Subject / Per-Flair Modes) (<code>fallbackBehavior</code>, select, default: allow). Unmatched Post Behavior (Custom Subject / Per-Flair Modes)</li>
+<li>Fallback Removal / Report Reason (<code>fallbackRemovalReason</code>, string, default: DEFAULT_FALLBACK_REMOVAL_REASON). Fallback Removal / Report Reason</li>
+<li>Fallback User Message (<code>fallbackMessage</code>, paragraph, default: DEFAULT_FALLBACK_MESSAGE). Fallback User Message</li>
+<li>Enable Duplicate-Title Enforcement (Custom Mode - Off by Default) (<code>duplicateTitleDetectionEnabled</code>, boolean, default: false). Only applies in Custom Subject / Per-Flair modes. Auto-Detect Topic mode handles same-topic detection automatically.</li>
+<li>Duplicate-Title Scope (<code>duplicateTitleScope</code>, select, default: same_user). Duplicate-Title Scope</li>
+<li>Title Similarity Threshold (0.50 to 1.00) (<code>duplicateTitleSimilarityThreshold</code>, number, default: 0.85). Title Similarity Threshold (0.50 to 1.00)</li>
+<li>Duplicate-Title Lookback Window (<code>duplicateTitleWindowValue</code>, number, default: 24). Duplicate-Title Lookback Window</li>
+<li>Duplicate-Title Time Unit (<code>duplicateTitleTimeUnit</code>, select, default: hours). Duplicate-Title Time Unit</li>
+<li>Duplicate-Title Action (<code>duplicateTitleAction</code>, select, default: allow). Duplicate-Title Action</li>
+<li>Logging Level (<code>logLevel</code>, select, default: info). Logging Level</li>
+<li>Terms &amp; Privacy (<code>legal_docs</code>, string, default: See help text for official documentation links.). https://github.com/grantdb/reddit-app-legal/blob/main/postlimiter/TERMS.md</li>
 </ul>
 
 <h2>Automation Capabilities</h2>
@@ -114,46 +117,41 @@ Summary: Configurable independent per-user, per-subject rolling post quota engin
 </ul>
 
 <h2>Data Storage</h2>
-<p>This app utilizes Reddit Redis storage for state management, caching, and rate limiting.</p>
+<p>This app declares Reddit Redis storage.</p>
 <ul>
-<li>Key-Value Strings (deduplication & cooldown markers)</li>
-<li>Sorted Sets (time-series audit logs)</li>
+<li>Storage category: Subreddit-scoped key-value records (get/set operations)</li>
+<li>Storage category: Time- or score-indexed sorted sets (zAdd/zRange operations)</li>
+<li>Retention: Automatic Redis key expiration verified in source (30 day(s) TTL detected; see Privacy Policy for per-category retention).</li>
+<li>Deletion behavior: Verified Redis cleanup operations (del/hDel/zRem) alongside PostDelete/CommentDelete lifecycle triggers.</li>
 </ul>
 
 <h2>Setup and Usage</h2>
 <ul>
-<li>Open Mod Tools > Installed Apps > PostLimiter.</li>
-<li>Under Quick Setup, configure:</li>
-<li>Enable PostLimiter: On</li>
-<li>Quota Mode:</li>
-<li>Auto-Detect Topic (Recommended)**: Works immediately with no subject list. Blocks repeat posts about the same topic or link while allowing unrelated topics (for example, posting *"hey I like this app"* twice is blocked, while posting *"this is a great fishing boat"* and then *"I like this sports car"* is allowed).</li>
-<li>Per-Flair Auto-Quota: Gives every Reddit post flair its own independent limit without configuring flair names.</li>
-<li>Custom Subject Rules (Advanced)**: Enforces custom per-subject limits defined in Advanced: Custom Subject Rules.</li>
-<li>Who Does the Topic Limit Apply To?**: Same User Only (Default)** or All Users (Subreddit-Wide Topic Limit)**.</li>
-<li>Max Posts Per Topic / Subject, Rolling Time Window, Time Unit (`Hours` / `Days`), Action, and Topic Matching Sensitivity (`Strict`, `Balanced`, `Broad`).</li>
-<li>Max Overall Posts Per User (0 = Unlimited)**: Optional hard cap on total posts per user across all topics within an overall rolling window (e.g. `3` posts per `24 Hours`).</li>
+<li>See the Full User Guide (linked in the header and Links section) for complete setup, configuration, and usage instructions.</li>
+</ul>
+
+<h2>Operational Notes</h2>
+<ul>
+<li>Uses Devvit Scheduler background tasks or one-shot timers.</li>
 </ul>
 
 <h2>Troubleshooting</h2>
 <ul>
-<li>Test posts by a moderator are not blocked: Toggle Exempt Subreddit Moderators OFF under Exemptions while testing, then re-enable it afterward.</li>
-<li>Subject not matching expected posts: Run PostLimiter: Test Rule Match from the subreddit menu to inspect matching results and validation errors.</li>
-<li>User still blocked after deleting a post: Ensure Count Posts Deleted by Author is OFF (default) under Post Lifecycle Counting Policies, or use Check PostLimiter Quotas to exclude/reset.</li>
-<li>Settings size limit: `additionalSubjectsJson` supports up to 16,384 bytes and 50 subject rules.</li>
+<li>Full Guide: See the Full User Guide (linked in the header and Links section) for troubleshooting and practical examples.</li>
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.11 — 2026-12-29<br>
+Improved viewable queue notes: removed the duplicate PostLimiter prefix from Needs Review filter banners, added matched-title context to Auto-Topic and duplicate-title reasons, attached labeled subreddit Removal Reasons in the Removed Queue, and ensured all report reasons carry clear PostLimiter attribution.; Made default user comments match the configured action (for example, explaining that a post is held for moderator review in Filter + Comment mode instead of saying it was removed) while keeping custom messages unchanged.; Extended Check PostLimiter Quotas, Test Rule Match, and moderator approval handling to support Auto-Detect Topic, Per-Flair, and Overall Posting Limit modes, and fixed Per-Flair flair-change reassignment and comment-free fallback removals.; Batched Redis quota lookups for faster evaluation on busy subreddits and updated documentation.</p>
 <p>0.0.10 — 2026-12-17<br>
-Devvit SDK baseline upgrade to v0.15.8 + code-driven compact README.</p>
+Devvit SDK baseline upgrade to v0.15.8 + documentation updates.</p>
 <p>0.0.9 — 2026-12-13<br>
 Fix PostFlairUpdate orphaning __auto_topic__ posts in Auto-Detect Topic mode, add actorType and keptCounted fields to lifecycle_mod_action logs, and promote to public release.</p>
-<p>0.0.8 — 2026-12-10<br>
-Stage 1 delete-and-repost fix: filter PostDelete by event.source (ignore mod/admin removals), protect deleted_by_author slots from subsequent removelink overwrites, compliance-safe SHA-256 scrubbed TopicSignatureRecord matching + duplicateTitlesKey cleanup, enhanced PostDelete logging, and regression unit tests</p>
 
 <h2>Links</h2>
 <ul>
+<li><a href="https://www.reddit.com/r/grantdb/wiki/postlimiter/">Full User Guide</a></li>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/postlimiter/TERMS.md">Terms of Service</a></li>
 <li><a href="https://github.com/grantdb/reddit-app-legal/blob/main/postlimiter/PRIVACY.md">Privacy Policy</a></li>
-<li><a href="https://github.com/grantdb/postlimiter">GitHub Repository</a></li>
 <li><a href="https://www.reddit.com/r/grantdb">Support</a></li>
 </ul>
