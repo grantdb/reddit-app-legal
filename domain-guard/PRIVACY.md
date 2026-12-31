@@ -1,6 +1,6 @@
 # Privacy Policy - DomainGuard
 
-Last Updated: December 22, 2026
+Last Updated: December 31, 2026
 
 ## 1. Information Processed
 When installed in a subreddit and triggered by post/comment submissions, post edits, post deletions, moderation actions, scheduled rechecks, or moderator dashboard requests, **DomainGuard** reads only the Reddit data necessary to enforce your subreddit's configured domain rules:
@@ -15,7 +15,7 @@ DomainGuard stores operational state exclusively inside Reddit's subreddit-scope
 - **Activity Log**: Up to 500 recent match entries per subreddit (content ID, content type, author username, matched rule, matched domain, violation type, action executed, timestamp, and permalink).
 - **Tracked Held Posts**: Up to 500 active submissions held via `Filter` or `Silent Temp Remove` (post ID, author username, matched rule/domain, post title, permalink, notification comment ID, and grace-period timestamps).
 - **Approved-Domain Baselines**: Approved item markers and normalized domain lists for moderator-approved or auto-approved items, automatically expiring after 30 days.
-- **Operational Caches & Counters**: Event deduplication markers (1 hour TTL), short trigger locks (15 seconds + optional post check delay), moderator list cache (5 minutes TTL), numeric risk-score cache (15 minutes TTL), repeat-strike counters (7 days TTL), Test Mode Modmail throttle counters (2 hours TTL), and last scheduled recheck summary (30 days TTL).
+- **Operational Caches & Counters**: Event deduplication markers (1 hour TTL), submission trigger locks (10 minutes + optional post check delay; 60 seconds for comments), cached subreddit Removal Reason IDs (24 hours TTL), temporary deferred removal-note re-attach entries (24 hours TTL, cleared immediately on deletion, approval, or completion), moderator list cache (5 minutes TTL), numeric risk-score cache (15 minutes TTL), repeat-strike counters (7 days TTL), Test Mode Modmail throttle counters (2 hours TTL), and last scheduled recheck summary (30 days TTL).
 
 DomainGuard makes **zero external HTTP requests** and never transmits, exports, or sells any data to third-party servers or external databases. All dashboard endpoints enforce server-side moderator verification.
 
