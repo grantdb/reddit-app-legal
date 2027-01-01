@@ -95,7 +95,7 @@ Open **Rules > Add Rule** (or edit an existing rule) to walk through the 5-step 
 ### Viewable Queue Attribution & Safe Comment Links
 
 - **Labeled Subreddit Removal Reasons**: On removals, DomainGuard lazily creates and caches concise subreddit Removal Reasons (`DomainGuard: Missing Link`, `DomainGuard: Restricted Link`, `DomainGuard: Link Policy`, `DomainGuard: Spam Link`, `DomainGuard: Needs Review`, `DomainGuard: Mod Removal`) so Reddit desktop and mobile show a clear label instead of a bare "Add removal reason" button, alongside a plain-English `DomainGuard:` mod note and a post-linked user ModNote.
-- **Clean Action History on Grace-Period Expiry**: When a `Silent Temp Remove` post is already removed and its grace period expires without edits, DomainGuard untracks it cleanly while preserving the original specific Removal Reason instead of issuing a second removal.
+- **Clean Action History on Grace-Period Expiry**: When a `Silent Temp Remove` post is already removed and its grace period expires without edits, DomainGuard skips issuing a second removal while updating the visible removal note to `Grace period expired` (preserving the specific Removal Reason category) and recording an expiry ModNote before untracking.
 - **Automatic Domain-Ending Filter in Bot Comments & Author Modmail**: Every rendered reply comment and author Modmail notice automatically strips trailing TLD endings (such as `.com`, `.app`, `.link`, `.co.uk`, `.com.au`) from external domains and URLs so Reddit's site-wide URL filter does not auto-remove DomainGuard's own notices (while keeping `reddit.com` links intact and recording full hostnames in moderator-only logs and queues).
 
 ### Step 5: Review & Safety
@@ -111,7 +111,7 @@ Open **DomainGuard Dashboard > Settings** to configure subreddit-wide behavior:
 | Setting | Default | Range / Options | Description |
 |---|---|---|---|
 | **Moderation Mode** | `Test Mode (Log Only)` | `Test Mode (Log Only)` / `Live Mode` | In Test Mode, matches are logged and up to 10 throttled Modmail Inbox previews per hour are sent without moderating user content. |
-| **Delayed Post Check** | `0s` (Immediate) | `0–300` seconds (`Off`, `15s`, `30s`, `60s`, `120s`) | Waits before checking new submissions so AutoModerator and companion bots run first. Skips posts already removed, spammed, admin-removed, or approved during the delay. |
+| **Delayed Post Check** | `0s` (Immediate) | `0–300` seconds (`Off`, `15s`, `30s`, `60s`, `120s`) | Waits before checking new submissions so AutoModerator and companion bots run first. Skips posts already removed, spammed, author-deleted, admin-removed, or approved during the delay. |
 | **Automated Re-Check on Edit & Schedule** | `Enabled` | `Enabled` / `Disabled` | Tracks submissions held by `Filter` or `Silent Temp Remove` and rechecks them immediately on edit and on the recurring schedule. |
 | **Time Between Checks** | `15 Minutes` | `5–55` minutes or `1–24` hours | Controls how often the scheduled background sweep re-evaluates tracked posts and expires overdue items. |
 | **When Author Removes Restricted Link** | `Auto-Approve` | `Auto-Approve`, `Send to Review Queue`, `ModNote & Queue Only` | Action taken once a held post passes all rules after being edited. |

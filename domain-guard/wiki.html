@@ -2,7 +2,7 @@
 <h1>DomainGuard</h1>
 
 <p>Category: Security<br>
-Version: v0.0.189<br>
+Version: v0.0.190<br>
 Visibility: Unlisted<br>
 Summary: Professional URL and domain moderation engine with singleton architecture and hardened API gates.</p>
 
@@ -83,12 +83,12 @@ Summary: Professional URL and domain moderation engine with singleton architectu
 </ul>
 
 <h2>Version History</h2>
+<p>0.0.190 — 2027-01-01<br>
+Updated expired Silent Temp Remove posts to replace the temporary queue note with a final Grace period expired note and user ModNote while keeping the specific Removal Reason category and avoiding duplicate removals.; Skipped author-deleted posts during delayed post checks so deleted submissions no longer receive bot replies or enter the Filtered Queue.; Used standard removal wording instead of Temp-removed on removed comments (since comments are not auto-rechecked) and updated the Activity Log Dry Run badge to Test Mode.</p>
 <p>0.0.189 — 2026-12-31<br>
 Attached real subreddit Removal Reasons (such as DomainGuard: Missing Link and DomainGuard: Restricted Link) alongside plain-English mod notes and post-linked user ModNotes so Reddit desktop and mobile no longer show a bare Add removal reason button.; Eliminated duplicate removals and redundant Action History entries when temp-removed posts expire or when posts are deleted or approved, preserving the original specific violation reason.; Automatically stripped external domain endings (.com, .app, .link, .co.uk, etc.) from all DomainGuard reply comments and author Modmail notices so Reddit's URL filter does not remove bot notifications, while preserving full hostnames in moderator logs.; Extended submission deduplication locking to stop duplicate delayed post checks arriving 3 minutes apart, skipped deleted legacy post edits on PostUpdate, improved Activity Log reason display, and updated documentation.</p>
 <p>0.0.188 — 2026-12-25<br>
 Fixed temporary removals being untracked before grace-period expiration when Reddit sends a removal delete event.; Automatically clears posts deleted by their authors from the Filtered Queue during rechecks.; Shortened final removal notes to clearly show "Removed after recheck (2h)" / "Removed by moderator" and added matching Activity Log entries.; Improved queue removal note reliability with a deferred re-attach check and better error logging.; Dashboard launcher now automatically creates a fresh Control Center post when the old one is removed, deleted, or uses an outdated title.; Fixed line wrapping on the TEMP REMOVE badge in the Activity Log.</p>
-<p>0.0.186 — 2026-12-21<br>
-Bound fallback post.comments scan to 50 comments via .get(50) and add Cache-Control: no-store headers.</p>
 
 <h2>Links</h2>
 <ul>
